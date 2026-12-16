@@ -47,3 +47,115 @@
   #panel-tunnel .canvas-wrap.bond canvas { height: 200px; }
 }
 #panel-tunnel .tu-k { text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+/* ── Sachtext 2 · Atombindung ─────────────────────────────────── */
+#panel-tunnel .sb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+#panel-tunnel .sb-kicker::before {
+  content: "";
+  width: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+#panel-tunnel .sb-prose p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+#panel-tunnel .sb-prose p strong { color: var(--text); }
+#panel-tunnel .sb-prose .note.ok {
+  margin: 12px 0 0;
+  padding: 10px 13px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 10px 10px 0;
+  background: rgba(52, 211, 153, .07);
+  color: #a7d9c5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#panel-tunnel .sb-prose .note.sb-hint {
+  margin: 10px 0 0;
+  padding: 9px 13px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(56, 189, 248, .06);
+  color: #a9d7ef;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#panel-tunnel .sb-prose .note strong { color: var(--text); }
+#panel-tunnel .sb-prose .analogy { margin-top: 10px; }
+
+/* ── Abbildungen B1–B3 ────────────────────────────────────────── */
+#panel-tunnel .sb-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+#panel-tunnel .sb-fig {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--panel), var(--panel-2));
+  box-shadow: var(--shadow);
+}
+#panel-tunnel .sb-fig.wide { grid-column: 1 / -1; }
+#panel-tunnel .sb-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  font-family: var(--sans);
+}
+#panel-tunnel .sb-fig figcaption {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(56, 189, 248, .45);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+#panel-tunnel .sb-fig.b2 figcaption { border-left-color: rgba(251, 191, 36, .5); }
+#panel-tunnel .sb-fig.b3 figcaption { border-left-color: rgba(167, 139, 250, .55); }
+
+/* ── Interaktiv: gemeinsame Wellenfunktion ────────────────────── */
+#panel-tunnel .sb-interactive { margin-top: 14px; }
+#panel-tunnel .sb-interactive-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+#panel-tunnel .sb-interactive-label .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 12px var(--violet);
+}
+
+@media (max-width: 700px) {
+  #panel-tunnel .sb-figs { grid-template-columns: 1fr; }
+  #panel-tunnel .sb-fig.wide { grid-column: auto; }
+}

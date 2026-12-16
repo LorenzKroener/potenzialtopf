@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenzialtopfmodell – Interaktive Visualisierung</title>
+<meta name="description" content="Interaktive Diagramme zum eindimensionalen Potenzialtopfmodell, Tunneleffekt, Wasserstoffspektrum und Farbstoffmolekülen.">
+<style>
+/* @@STYLES@@ */
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">Physik · Quantenphysik · Kapitel 2.1</div>
+  <h1>Eindimensionales<br>Potenzialtopfmodell</h1>
+  <p class="lede">
+    Worum es geht, wozu der Quantentopf da ist und wo er in der Technik steckt – dazu fünf
+    interaktive Module vom unendlich hohen Kasten über den endlichen Topf und den Tunneleffekt
+    bis zum Coulombpotenzial des Wasserstoffatoms und den Farbstoffen.
+  </p>
+  <div class="hero-meta">
+    <span class="pill"><b>Überblick</b> &amp; Anwendungen</span>
+    <span class="pill"><b>5</b> interaktive Module</span>
+    <span class="pill"><b>interaktive</b> Diagramme</span>
+    <span class="pill"><b>Ψ &amp; |Ψ|²</b> live</span>
+    <span class="pill"><b>Spektrallinien</b> in Farbe</span>
+    <span class="pill">Lehrbuchkapitel <b>2.1</b></span>
+  </div>
+</header>
+
+<nav class="tab-nav" aria-label="Module">
+  <div class="tab-nav-inner" id="tabNav">
+    <button class="tab-btn active" data-tab="ueberblick"><span class="tab-num">00</span> Überblick &amp; Anwendungen</button>
+    <button class="tab-btn" data-tab="unendlich"><span class="tab-num">01</span> Unendlicher Potenzialtopf</button>
+    <button class="tab-btn" data-tab="endlich"><span class="tab-num">02</span> Endlicher Potenzialtopf</button>
+    <button class="tab-btn" data-tab="tunnel"><span class="tab-num">03</span> Tunneleffekt</button>
+    <button class="tab-btn" data-tab="wasserstoff"><span class="tab-num">04</span> Wasserstoffatom</button>
+    <button class="tab-btn" data-tab="farbstoffe"><span class="tab-num">05</span> Farbstoffe &amp; Ionen</button>
+  </div>
+</nav>
+
+<main id="main">
+<!-- @@SECTIONS@@ -->
+</main>
+
+<footer class="site-footer">
+  <strong>Didaktischer Hinweis:</strong> Die Simulationen verwenden das Elektron als Quantenobjekt
+  (m<sub>e</sub> = 9,109·10<sup>−31</sup> kg, h = 6,626·10<sup>−34</sup> J·s, c = 2,998·10<sup>8</sup> m/s)
+  und die in Kapitel 2.1 beschriebenen Modelle. Kinetische Energie ist hier kein klassischer
+  Bewegungsbegriff, sondern die Differenz aus Gesamtenergie und potenzieller Energie.
+</footer>
+
+<script>
+/* @@SCRIPTS@@ */
+</script>
+<script>
+/* ── Tab-Navigation & Modul-Lebenszyklus ─────────────────────── */
+(function () {
+  const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = {};
+  document.querySelectorAll('.tab-panel').forEach(p => { panels[p.id.replace('panel-', '')] = p; });
+
+  function activate(id, pushHash = true) {
+    if (!panels[id]) id = 'ueberblick';
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    Object.entries(panels).forEach(([k, p]) => p.classList.toggle('active', k === id));
+    const activeBtn = buttons.find(b => b.dataset.tab === id);
+    if (activeBtn && activeBtn.scrollIntoView) {
+      try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) { /* ältere Browser */ }
+    }
+    const sec = window.BoxSections && window.BoxSections[id];
+    if (sec) {
+      if (!sec._initialized) {
+        try { sec.init && sec.init(panels[id]); } catch (err) { console.error('Init ' + id, err); }
+        sec._initialized = true;
+      }
+      try { sec.show && sec.show(panels[id]); } catch (err) { console.error('Show ' + id, err); }
+    }
+    if (pushHash) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// in manchen Browsern */ }
+    }
+    window.dispatchEvent(new CustomEvent('tabchange', { detail: { id } }));
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const initial = (location.hash || '').replace('#', '');
+    activate(panels[initial] ? initial : 'ueberblick', false);
+  });
+  if (document.readyState !== 'loading') {
+    const initial = (location.hash || '').replace('#', '');
+    activate(panels[initial] ? initial : 'ueberblick', false);
+  }
+})();
+</script>
+</body>
+</html>

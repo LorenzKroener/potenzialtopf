@@ -1,0 +1,261 @@
+<section class="tab-panel" id="panel-tunnel">
+  <div class="panel-head">
+    <h2>Tunneleffekt</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Ein Ball, der gegen einen Hügel rollt, kommt nur hinüber, wenn er genug Schwung hat. Ein Quantenteilchen
+        wie ein Elektron kann dagegen mit etwas Glück durch den Hügel hindurchgehen, obwohl seine Energie nicht
+        reicht – als hätte der Hügel einen geheimen Durchgang. Man nennt das Tunneleffekt. Je breiter und höher
+        der Wall ist, desto unwahrscheinlicher wird das Durchkommen; je mehr Energie das Elektron hat, desto
+        leichter klappt es. Ohne diesen Effekt gäbe es kein Sonnenlicht.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> Du wirfst einen Ball gegen eine Wand – normalerweise prallt er ab. Beim
+        Tunneleffekt ist es, als würde er mit kleiner Wahrscheinlichkeit auf der anderen Seite wieder auftauchen,
+        nicht durch ein Loch, sondern weil seine Welle durch die Wand „durchschmuggelt“.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Ein Quantenobjekt kann eine Barriere durchdringen, obwohl seine Energie kleiner ist als
+          die Barrierenhöhe (E &lt; V<sub>0</sub>). Die Wahrscheinlichkeit dafür sinkt exponentiell
+          mit der Barrierenbreite a und der Höhe V<sub>0</sub> – und steigt mit der Energie E.
+          Genau dieser Effekt ermöglicht die Ionisation von Atomen und die kovalente Bindung.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren</h3>
+      <p>Barrierenbreite a, Höhe V₀ und Energie E verschieben – die Welle und die Tunnelwahrscheinlichkeit reagieren sofort.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="canvas-wrap">
+        <canvas id="tuCanvas" role="img" aria-label="Rechteckbarriere mit einlaufender, exponentiell abfallender und transmittierter Welle"></canvas>
+      </div>
+      <div class="canvas-hint">einlaufende Welle (Amplitude 1) · Einhüllende im Wall e<sup>−κx</sup> · rechts Amplitude √T · Animation pausiert im verborgenen Tab</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span class="dot amber"></span>Steuerung</div>
+        <div class="controls">
+          <div class="control">
+            <label for="tuA">Barrierenbreite a <span class="val" id="tuAVal">0,50 nm</span></label>
+            <input type="range" id="tuA" min="0.1" max="2" step="0.01" value="0.5">
+          </div>
+          <div class="control">
+            <label for="tuV"><span>Barrierenhöhe V<sub>0</sub></span> <span class="val" id="tuVVal">2,0 eV</span></label>
+            <input type="range" id="tuV" min="1" max="10" step="0.1" value="2">
+          </div>
+          <div class="control">
+            <label for="tuE">Elektronenenergie E <span class="val" id="tuEVal">1,00 eV</span></label>
+            <input type="range" id="tuE" min="0.1" max="9.5" step="0.05" value="1">
+          </div>
+        </div>
+        <p class="note">
+          Es gilt stets E &lt; V<sub>0</sub> − 0,05 eV. Wird V<sub>0</sub> verkleinert, wird E
+          automatisch unter die Barriere abgesenkt.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot green"></span>Ergebnis auf einen Blick</div>
+        <div class="tu-res">
+          <div>
+            <div class="tu-res-k">Transmission T</div>
+            <div class="tu-res-v" id="tuT">–</div>
+            <div class="tu-res-s" id="tuTs">–</div>
+          </div>
+          <div class="tu-res-side">
+            <div class="tu-res-k">Reflexion R</div>
+            <div class="tu-res-r" id="tuR">–</div>
+            <div class="tu-res-s">R = 1 − T</div>
+          </div>
+        </div>
+        <div class="tu-split" aria-hidden="true">
+          <span id="tuSplitT"></span><span id="tuSplitR"></span>
+        </div>
+        <div class="tu-split-legend">
+          <span><i class="t"></i>tunnelt (T)</span>
+          <span><i class="r"></i>prallt ab (R)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet</h3>
+      <p>Von der Höhendifferenz über κ zum Exponenten κ·a – und am Ende steht die Wahrscheinlichkeit T. Alle Zahlen folgen deinen Reglern.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Wie wahrscheinlich tunnelt das Elektron?</h4>
+      </div>
+      <div class="given-chips">
+        <span class="chip accent">a = <b id="tu-k-a">0,50 nm</b></span>
+        <span class="chip amber">V₀ = <b id="tu-k-V0">2,0 eV</b></span>
+        <span class="chip">E = <b id="tu-k-E">1,00 eV</b></span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig">
+          <svg viewBox="0 0 440 246" role="img" aria-label="Skizze: Rechteckbarriere mit Energie E und durchlaufender Welle">
+            <rect x="180" y="48" width="76" height="140" rx="3" fill="rgba(52,211,153,.12)" stroke="#34d399" stroke-width="1.8"/>
+            <polyline points="30,188 180,188 180,48 256,48 256,188 410,188" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round" opacity=".85"/>
+            <line id="tu-fig-eline" x1="30" y1="118" x2="410" y2="118" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <text id="tu-fig-E" x="34" y="108" style="fill:#fbbf24">E = 1,00 eV</text>
+            <text id="tu-fig-V0" x="218" y="38" text-anchor="middle" style="fill:#6ee7b7">V₀ = 2,0 eV</text>
+            <g stroke="#64748b" stroke-width="1.2">
+              <line x1="180" y1="200" x2="180" y2="210"/>
+              <line x1="256" y1="200" x2="256" y2="210"/>
+              <line x1="180" y1="205" x2="256" y2="205"/>
+            </g>
+            <text id="tu-fig-a" x="218" y="224" text-anchor="middle">a = 0,50 nm</text>
+            <text x="32" y="224">einlaufend</text>
+            <text x="408" y="224" text-anchor="end">transmittiert</text>
+            <g id="tu-fig-wave" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></g>
+          </svg>
+        </div>
+        <div class="tu-log">
+          <div class="tu-loghead"><span>T auf logarithmischer Skala</span><span>10⁻¹² … 1</span></div>
+          <div class="tu-logbar"><span class="tu-marker" id="tuMarker"></span></div>
+          <div class="tu-logscale"><span>10⁻¹²</span><span>10⁻⁸</span><span>10⁻⁴</span><span>1</span></div>
+        </div>
+        <div class="calc-note">
+          <strong>Anschaulich:</strong> κ beschreibt, wie schnell die Welle im Wall abklingt. Nach der Strecke a ist
+          nur noch der Faktor e<sup>−κa</sup> übrig – deshalb sinkt T so stark mit Breite und Höhe.
+          Die Wellenamplitude rechts ist in der Skizze zur Sichtbarkeit vergrößert.
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Wie hoch liegt die Barriere über dem Elektron?</h4>
+            <div class="eq">
+              <div class="eq-line">V₀ − E</div>
+              <div class="eq-line">= <span class="n" id="tu-k-dvplug">2,0 eV − 1,00 eV</span></div>
+              <div class="eq-res">V₀ − E = <b id="tu-k-dv">1,00 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Abklingkonstante κ im Wall</h4>
+            <div class="eq">
+              <div class="eq-line">κ = √(2 · mₑ · (V₀ − E)) / ħ = √((V₀ − E) / 0,0381 eV·nm²)</div>
+              <div class="eq-line">= √(<span class="n" id="tu-k-kapplug">1,00 / 0,0381</span>) nm⁻¹</div>
+              <div class="eq-res">κ = <b id="tu-k-kap">5,12 nm⁻¹</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>Wie dick ist der Wall in „κ-Einheiten“?</h4>
+            <div class="eq">
+              <div class="eq-line">κ · a</div>
+              <div class="eq-line">= <span class="n" id="tu-k-kaplug">5,12 nm⁻¹ · 0,50 nm</span></div>
+              <div class="eq-res">κ · a = <b id="tu-k-ka">2,56</b></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">κ·a ist dimensionslos. Große Werte bedeuten: Die Welle wird im Wall fast vollständig ausgebremst.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>In die Transmissionsformel einsetzen</h4>
+            <div class="eq">
+              <div class="eq-line">T = [ 1 + V₀² · sinh²(κa) / (4 · E · (V₀ − E)) ]<sup>−1</sup></div>
+              <div class="eq-line">sinh(<span id="tu-k-sinharg">2,56</span>) = <span class="n" id="tu-k-sinh">6,42</span></div>
+              <div class="eq-line">T = [ 1 + <span class="n" id="tu-k-Tplug">(2,0)² · (6,42)² / (4 · 1,00 · 1,00)</span> ]<sup>−1</sup></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Wahrscheinlichkeit ablesen</h4>
+            <div class="eq">
+              <div class="eq-res">T = <b id="tu-k-Tpct">2,35 %</b> · R = 1 − T = <b id="tu-k-R">97,65 %</b></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Probe für eine dicke Barriere (κa ≫ 1): T ≈ 16·E·(V₀−E)/V₀² · e<sup>−2κa</sup> = <span id="tu-k-approx">4,00 · e⁻⁵·¹² ≈ 2,39 %</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── 3 · Tunneleffekt & Atombindung ───────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">3</span>
+    <div>
+      <h3>Warum das Atome zusammenhält</h3>
+      <p>Derselbe Effekt steckt in der kovalenten Bindung – hier am Beispiel von H₂.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tu-bond-grid">
+      <div>
+        <h4 class="tu-bond-h">Zwei Töpfe, ein gemeinsamer Wall</h4>
+        <p class="tu-bond-p">
+          Nähern sich zwei Wasserstoffatome, bilden ihre Potenziale zwei benachbarte Töpfe, getrennt durch einen
+          schmalen Wall. Reicht die Energie der Elektronen nicht über den Wall, tunneln sie dennoch hindurch:
+          Die beiden Wellenfunktionen überlappen und verschmelzen zu einer <strong>gemeinsamen, symmetrischen
+          Wellenfunktion</strong> über beide Kerne. Diese Überlappung senkt die Energie – daraus entsteht die
+          kovalente Bindung.
+        </p>
+        <div class="legend">
+          <span><i class="green"></i>Potenzial der beiden Atomkerne</span>
+          <span><i class="violet"></i>gemeinsame Wellenfunktion Ψ</span>
+        </div>
+      </div>
+      <div class="canvas-wrap bond">
+        <canvas id="tuBond" role="img" aria-label="Zwei benachbarte Töpfe mit gemeinsamer, symmetrischer Wellenfunktion"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary>Formeln &amp; Annahmen<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="formula">
+        T = [ 1 + V<sub>0</sub>² · sinh²(κa) / (4 E (V<sub>0</sub> − E)) ]<sup>−1</sup><br>
+        κ = √(2 m<sub>e</sub> (V<sub>0</sub> − E)) / ħ
+      </div>
+      <p class="note" style="margin-top:0">
+        Gültig für E &lt; V<sub>0</sub> an einer rechteckigen Barriere. Mit ħ²/(2m<sub>e</sub>) = 0,0381 eV·nm²
+        folgt κ = √((V<sub>0</sub> − E) / 0,0381 eV·nm²) in nm⁻¹. Für eine dicke Barriere
+        (κa ≫ 1) gilt näherungsweise T ≈ 16·E·(V<sub>0</sub> − E)/V<sub>0</sub>² · e<sup>−2κa</sup>.
+        In echten Bauteilen gibt es zusätzlich Streuung, Wechselwirkungen und keine exakt rechteckige Barriere.
+      </p>
+    </div>
+  </details>
+</section>

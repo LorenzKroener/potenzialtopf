@@ -1,0 +1,235 @@
+<section class="tab-panel" id="panel-endlich">
+  <div class="panel-head">
+    <h2>Endlicher Potenzialtopf</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Jetzt sind die Wände der Kiste nicht mehr unendlich hoch, sondern nur noch endlich hoch – wie bei
+        einer Schale mit niedrigem Rand. Klassisch müsste ein Ball am Rand einfach zurückrollen, wenn er zu
+        langsam ist. In der Quantenwelt gilt das nicht ganz: Die Welle des Elektrons darf ein kleines Stück in
+        die Wand hineinragen. Dadurch liegen die erlaubten Energien etwas tiefer als bei der unendlich hohen
+        Kiste – und je näher eine Stufe an der Wandhöhe liegt, desto weiter reicht ihr Ausläufer.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> In einer Wasserschale schwappt eine Welle bis an den Rand und läuft dort
+        ein Stück hoch, statt schlagartig null zu sein. Genau dieses „Hinausragen“ zeigen die Wellenkurven an den
+        grünen Wandlinien.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Die Wände sind nur so hoch wie die Ionisierungsenergie V<sub>0</sub> des Teilchens.
+          Die Wellenfunktion muss an der Wand nicht verschwinden: Sie dringt in den klassisch
+          verbotenen Bereich ein und fällt dort exponentiell ab. Deshalb liegen alle gebundenen
+          Energien unter den Werten des unendlich hohen Topfs – je näher ein Niveau an V<sub>0</sub>
+          liegt, desto weiter reicht sein Ausläufer.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren</h3>
+      <p>Topflänge L und Wandhöhe V₀ verändern – das Diagramm zeigt sofort, wie viele Zustände gebunden sind.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="canvas-wrap tall">
+        <canvas id="enCanvas" role="img" aria-label="Potenzialprofil und gebundene Zustände des endlichen Potenzialtopfs"></canvas>
+      </div>
+      <div class="metric-grid four en-stats">
+        <div class="metric">
+          <div class="k">Gebundene Zustände</div>
+          <div class="v green" id="enCount">–</div>
+          <div class="s">0 &lt; Eₙ &lt; V₀</div>
+        </div>
+        <div class="metric">
+          <div class="k">Grundenergie E₁</div>
+          <div class="v accent" id="enE1">–</div>
+          <div class="s">in eV</div>
+        </div>
+        <div class="metric">
+          <div class="k">E₂</div>
+          <div class="v" id="enE2">–</div>
+          <div class="s">in eV</div>
+        </div>
+        <div class="metric">
+          <div class="k">Wandhöhe V₀</div>
+          <div class="v amber" id="enV0">–</div>
+          <div class="s">in eV</div>
+        </div>
+      </div>
+      <div class="canvas-hint">Niveau im Diagramm oder in der Tabelle anklicken zum Hervorheben · Amplituden zur Darstellung skaliert</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Steuerung</div>
+        <div class="controls">
+          <div class="control">
+            <label for="enL">Topflänge L <span class="val" id="enLVal">1,00 nm</span></label>
+            <input type="range" id="enL" min="0.3" max="3" step="0.01" value="1">
+          </div>
+          <div class="control">
+            <label for="enV"><span>Wandhöhe V<sub>0</sub></span> <span class="val" id="enVVal">10,0 eV</span></label>
+            <input type="range" id="enV" min="2" max="20" step="0.1" value="10">
+          </div>
+          <div class="row between">
+            <div class="seg" id="enMode" role="group" aria-label="Darstellung">
+              <button type="button" class="seg-btn active" data-mode="psi">Ψ</button>
+              <button type="button" class="seg-btn" data-mode="psi2">|Ψ|²</button>
+            </div>
+            <button type="button" class="btn" id="enHigh" title="Grenzfall: sehr hohe Wand">V₀ → 20 eV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot amber"></span>Gebundene Zustände</div>
+        <div class="table-wrap en-table-wrap">
+          <table class="data" id="enTable">
+            <thead>
+              <tr>
+                <th>n</th>
+                <th class="num">E<sub>n</sub> in eV</th>
+                <th class="num">E<sub>n</sub>/V<sub>0</sub></th>
+              </tr>
+            </thead>
+            <tbody id="enTbody"></tbody>
+          </table>
+        </div>
+        <p class="note">Zeile anklicken, um das Niveau im Diagramm hervorzuheben.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet</h3>
+      <p>Beim endlichen Topf gibt es keine fertige Formel für E₁ – aber einen klaren Weg über eine Hilfsgröße und eine Gleichung, die man im Schaubild ablesen kann.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Vom Topf zum gebundenen Zustand</h4>
+      </div>
+      <div class="given-chips">
+        <span class="chip accent">L = <b id="en-k-L">1,00 nm</b></span>
+        <span class="chip amber">V₀ = <b id="en-k-V0">10,0 eV</b></span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig" id="en-calc-fig"></div>
+        <div class="calc-note">
+          <strong>Grafisch lösen:</strong> Die steigende Kurve z·tan z und der Kreisbogen √(z₀² − z²) schneiden
+          sich genau dort, wo der Grundzustand liegt. Verschiebe V₀ oder L – der Schnittpunkt wandert mit.
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Vergleichswert bei unendlich hohen Wänden</h4>
+            <div class="eq">
+              <div class="eq-line">E₁<sup>∞</sup> = h² / (8 · mₑ · L²)</div>
+              <div class="eq-line">= <span class="n" id="en-k-E1infplug">0,376 eV·nm² / (1,00 nm)²</span></div>
+              <div class="eq-res">E₁<sup>∞</sup> = <b id="en-k-E1inf">0,376 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Wie viele Zustände passen in den Topf?</h4>
+            <div class="eq">
+              <div class="eq-line">n<sub>max</sub> = ⌈√(V₀ / E₁<sup>∞</sup>)⌉</div>
+              <div class="eq-line">= ⌈√(<span id="en-k-ratiovals">10,0 / 0,376</span>)⌉ = ⌈<span class="n" id="en-k-ratio">5,16</span>⌉</div>
+              <div class="eq-res">n<sub>max</sub> = <b id="en-k-nmax">6</b> gebundene Zustände</div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Aufrunden, weil schon der nächste halbe Wellenzug nicht mehr in den Topf passt.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>Hilfsgröße z₀</h4>
+            <div class="eq">
+              <div class="eq-line">z₀ = (π/2) · √(V₀ / E₁<sup>∞</sup>)</div>
+              <div class="eq-line">= (π/2) · <span class="n" id="en-k-sqrtv">5,16</span></div>
+              <div class="eq-res">z₀ = <b id="en-k-z0">8,10</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>Gleichung lösen → Grundenergie E₁</h4>
+            <p class="step-hint">Für den Grundzustand (gerade Symmetrie) gilt <strong>z · tan z = √(z₀² − z²)</strong>. Die Lösung ist der Schnittpunkt links im Schaubild.</p>
+            <div class="eq">
+              <div class="eq-line">z₁ = <span class="n" id="en-k-z1plug">1,397</span></div>
+              <div class="eq-line">E₁ = V₀ · (z₁ / z₀)² = <span class="n" id="en-k-E1plug">10,0 eV · (1,397 / 8,10)²</span></div>
+              <div class="eq-res">E₁ = <b id="en-k-E1">0,298 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Eindringtiefe in die Wand</h4>
+            <p class="step-hint">Weil E₁ &lt; V₀ ist, fällt die Welle außerhalb exponentiell ab: Ψ ∝ e<sup>−κx</sup>. Die Länge 1/κ zeigt, wie weit sie in die Wand hineinragt.</p>
+            <div class="eq">
+              <div class="eq-line">κ₁ = √((V₀ − E₁) / 0,0381 eV·nm²)</div>
+              <div class="eq-line">= √(<span class="n" id="en-k-kapplug">9,70 / 0,0381</span>) nm⁻¹</div>
+              <div class="eq-res">κ₁ = <b id="en-k-kap">15,96 nm⁻¹</b> · 1/κ₁ = <b id="en-k-depth">0,063 nm</b></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="calc-foot" id="en-k-foot"></div>
+  </div>
+
+  <!-- ── Vertiefung: Modell & Formeln ─────────────────────────── -->
+  <details class="fold">
+    <summary>Modell &amp; Formeln<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="formula">
+        E<sub>n</sub> = V<sub>0</sub> · (z<sub>n</sub> / z<sub>0</sub>)²,
+        &nbsp; z<sub>0</sub> = (π/2)·√(V<sub>0</sub> / E<sub>1</sub><sup>∞</sup>)<br>
+        gerade: z·tan z = √(z<sub>0</sub>² − z²)<br>
+        ungerade: −z·cot z = √(z<sub>0</sub>² − z²)<br>
+        κ = √(2 m<sub>e</sub> (V<sub>0</sub> − E<sub>n</sub>)) / ħ
+      </div>
+      <p class="note" style="margin-top:0">
+        Stetigkeit von Ψ und Ψ′ an den Wänden x = 0 und x = L liefert die beiden
+        Bestimmungsgleichungen; jede Wurzel z<sub>n</sub> ∈ (0, z<sub>0</sub>) gehört zu
+        einem gebundenen Zustand. Gerade Zustände haben ein Maximum bei x = L/2
+        (Ψ ∝ cos), ungerade eine Nullstelle dort (Ψ ∝ sin). Außerhalb des Topfs fällt
+        Ψ exponentiell mit e<sup>−κ(|x − L/2| − L/2)</sup> ab – ohne Sprung am Rand.
+        Je näher E<sub>n</sub> an V<sub>0</sub> liegt, desto größer ist die Eindringtiefe
+        1/κ. Im Grenzfall V<sub>0</sub> → ∞ verschwinden die Ausläufer und es ergibt sich wieder
+        E<sub>n</sub> = E<sub>1</sub>·n² mit E<sub>1</sub> = h²/(8 m<sub>e</sub> L²).
+      </p>
+    </div>
+  </details>
+</section>

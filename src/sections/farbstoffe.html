@@ -1,0 +1,630 @@
+<section class="tab-panel" id="panel-farbstoffe">
+
+  <!-- ══════════════ TEIL A · Farbstoffe ══════════════ -->
+  <div class="panel-head fs-part-head">
+    <div class="fs-eyebrow">Teil A · Lernaufgabe 2</div>
+    <h2>Farbstoffe im Kastenmodell</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Farbstoffe fallen uns auf, weil sie bestimmte Farben aus dem Licht „herausfischen“: Was sie schlucken,
+        fehlt uns im Spiegelbild des Lichts – übrig bleibt die Komplementärfarbe. β-Carotin etwa schluckt Blau
+        und erscheint uns deshalb orange. Im einfachen Modell denken wir uns die beweglichen Elektronen eines
+        Farbstoffmoleküls als freie Teilchen in einer langen Kiste. Die Länge dieser Kiste bestimmt, wie groß
+        die Energiesprünge sind – und damit, welche Lichtfarbe absorbiert wird.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> Die Kiste ist wie ein Xylophon: Je länger die Platte, desto tiefer der
+        Ton. Bei Molekülen gilt: Je länger das Elektronen-Kastenstück, desto kleiner der Energiesprung und desto
+        langwelliger (rötlicher) das geschluckte Licht. Aber Vorsicht: Das Modell ist eine grobe Vereinfachung –
+        wir vergleichen seine Vorhersage gleich ehrlich mit der echten Farbe des Farbstoffs.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Farbstoffmoleküle wie β-Carotin besitzen ein ausgedehntes System konjugierter
+          Doppelbindungen. Im Modell bewegen sich die π-Elektronen frei in einem eindimensionalen
+          Kasten der Länge <em>L</em>; die Absorption eines Photons hebt ein Elektron vom HOMO
+          ins LUMO. Wähle einen Farbstoff oder stelle mit dem Regler ein eigenes Modellmolekül ein –
+          und vergleiche die Modellvorhersage anschließend ehrlich mit der Realität.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── A1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren · Farbstoff-Modell</h3>
+      <p>Farbstoff wählen oder k mit dem Regler ändern – Niveauschema, Kennwerte und Farbvergleich aktualisieren sich sofort.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="card-title"><span><span class="dot green"></span>&nbsp; Energieniveaus &amp; HOMO→LUMO-Übergang</span><span class="tag green" id="fs-a-canvas-tag">β-Carotin</span></div>
+      <div class="canvas-wrap">
+        <canvas id="fs-a-canvas" role="img" aria-label="Schematisches Energieniveauschema der π-Elektronen mit HOMO und LUMO"></canvas>
+      </div>
+      <div class="legend">
+        <span><i></i> besetzt (je 2 π-Elektronen)</span>
+        <span><i class="green"></i> HOMO (n = k)</span>
+        <span><i class="dashed amber"></i> LUMO (n = k+1, unbesetzt)</span>
+        <span><i class="pink"></i> Photon HOMO→LUMO</span>
+      </div>
+      <div class="canvas-hint">Schematische Leiter – Abstände nicht maßstäblich; der HOMO→LUMO-Abstand ist vergrößert gezeichnet.</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span><span class="dot"></span>&nbsp; Farbstoff wählen</span><span class="tag" id="fs-a-mode-tag">Modell</span></div>
+        <div class="table-wrap">
+          <table class="data" id="fs-a-dye-table">
+            <thead>
+              <tr><th>Farbstoff</th><th class="num">k</th><th class="num">N = 2k</th><th>Farbeindruck</th></tr>
+            </thead>
+            <tbody id="fs-a-dye-tbody"></tbody>
+          </table>
+        </div>
+        <div class="controls fs-controls-gap">
+          <div class="control">
+            <label for="fs-a-k">Eigenes Modellmolekül · k <span class="val" id="fs-a-k-val">11</span></label>
+            <input type="range" id="fs-a-k" min="3" max="15" step="1" value="11" aria-label="Anzahl konjugierter Doppelbindungen k">
+          </div>
+        </div>
+        <p class="note" id="fs-a-k-note">k = 11 entspricht β-Carotin.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span><span class="dot amber"></span>&nbsp; Kennwerte live</span></div>
+        <div class="metric-grid">
+          <div class="metric"><div class="k">Kastenlänge L</div><div class="v accent" id="fs-a-L">–</div><div class="s">L = k · 250 pm</div></div>
+          <div class="metric"><div class="k">Grundenergie E<sub>1</sub></div><div class="v" id="fs-a-E1">–</div><div class="s">E<sub>1</sub> = h²/(8m<sub>e</sub>L²)</div></div>
+          <div class="metric"><div class="k">HOMO</div><div class="v green" id="fs-a-Ehomo">–</div><div class="s" id="fs-a-Ehomo-s">–</div></div>
+          <div class="metric"><div class="k">LUMO</div><div class="v amber" id="fs-a-Elumo">–</div><div class="s" id="fs-a-Elumo-s">–</div></div>
+          <div class="metric"><div class="k">Anregung ΔE</div><div class="v accent" id="fs-a-dE">–</div><div class="s" id="fs-a-dE-s">ΔE = E<sub>1</sub>·(2k+1)</div></div>
+          <div class="metric"><div class="k">λ<sub>Modell</sub> = hc/ΔE</div><div class="v" id="fs-a-lam">–</div><div class="s"><span class="tag" id="fs-a-range">–</span></div></div>
+        </div>
+
+        <div class="fs-swatch-list">
+          <div class="fs-swatch-pair">
+            <div class="color-line">
+              <span class="swatch" id="fs-a-swatch-abs"></span>
+              <div class="txt">
+                <strong>Modell: absorbiert</strong>
+                <div class="fs-muted" id="fs-a-abs-txt">–</div>
+              </div>
+            </div>
+            <div class="color-line">
+              <span class="swatch" id="fs-a-swatch-comp"></span>
+              <div class="txt">
+                <strong>Modell: erscheint (Komplementär)</strong>
+                <div class="fs-muted" id="fs-a-comp-txt">–</div>
+              </div>
+            </div>
+          </div>
+          <div class="color-line">
+            <span class="swatch" id="fs-a-swatch-real"></span>
+            <div class="txt">
+              <strong>Realer Farbeindruck</strong>
+              <div class="fs-muted" id="fs-a-real-txt">–</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── A2 · So wird gerechnet ───────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet · vom k zur Modell-Wellenlänge</h3>
+      <p>Sechs Schritte mit den aktuellen Zahlen. Wähle oben einen Farbstoff oder verschiebe k – der Rechenweg läuft live mit.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Vom Modellmolekül zum absorbierten Licht</h4>
+      </div>
+      <div class="given-chips">
+        <span class="chip accent">k = <b id="fs-a-k-k">11</b></span>
+        <span class="chip green">L = <b id="fs-a-k-L">2,75 nm</b></span>
+        <span class="chip amber">ΔE = <b id="fs-a-k-dEchip">1,143 eV</b></span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig">
+          <svg viewBox="0 0 440 280" role="img" aria-label="Skizze: langer Kasten mit stehender Elektronenwelle, Maß L und absorbiertem Photon">
+            <rect x="40" y="40" width="270" height="88" rx="4" fill="rgba(52,211,153,.07)" stroke="#fbbf24" stroke-width="2"/>
+            <path id="fs-a-fig-wave" d="" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+            <text id="fs-a-fig-k" x="175" y="66" text-anchor="middle" style="fill:#6ee7b7;font-weight:700">k = 11 Doppelbindungen</text>
+            <g stroke="#64748b" stroke-width="1.2">
+              <line x1="40" y1="136" x2="40" y2="148"/>
+              <line x1="310" y1="136" x2="310" y2="148"/>
+              <line x1="40" y1="142" x2="310" y2="142"/>
+            </g>
+            <text id="fs-a-fig-L" x="175" y="162" text-anchor="middle" style="fill:#cbd5e1;font-weight:700">L = 2,75 nm</text>
+            <g id="fs-a-fig-photon-g">
+              <path id="fs-a-fig-photon" d="M 70 200 q 12 -16 24 0 q 12 16 24 0 q 12 -16 24 0 q 12 16 24 0 q 12 -16 24 0 q 12 16 24 0 q 12 -16 24 0" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon id="fs-a-fig-photonhead" points="286,200 270,192 270,208" fill="#a78bfa"/>
+            </g>
+            <text id="fs-a-fig-lam" x="175" y="232" text-anchor="middle" style="fill:#e8eefc;font-weight:700">λ(Modell) = 1084 nm</text>
+            <text id="fs-a-fig-range" x="175" y="250" text-anchor="middle">Infrarot · im Modell unsichtbar</text>
+          </svg>
+        </div>
+        <div class="fs-swatch-pair calc-swatch-pair">
+          <div class="color-line">
+            <span class="swatch" id="fs-a-k-swatch-abs"></span>
+            <div class="txt">
+              <strong>Modell: absorbiert</strong>
+              <div class="fs-muted" id="fs-a-k-abs-txt">–</div>
+            </div>
+          </div>
+          <div class="color-line">
+            <span class="swatch" id="fs-a-k-swatch-real"></span>
+            <div class="txt">
+              <strong>Real: erscheint</strong>
+              <div class="fs-muted" id="fs-a-k-real-txt">–</div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-note">
+          <strong>Ehrlich vergleichen:</strong> Das Modell trifft den Trend (längeres k → kleinere Anregung →
+          längere Wellenlänge), aber nicht die absoluten Farben. Deshalb stehen hier Modell-Farbe und echte
+          Farbe nebeneinander.
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Kastenlänge L aus k</h4>
+            <div class="eq">
+              <div class="eq-line">L = k · 250 pm = k · 0,25 nm</div>
+              <div class="eq-line">= <span class="n" id="fs-a-k-Lplug">11 · 0,25 nm</span></div>
+              <div class="eq-res">L = <b id="fs-a-k-L2">2,75 nm</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Grundenergie E₁</h4>
+            <div class="eq">
+              <div class="eq-line">E₁ = h² / (8 · mₑ · L²) = 0,376 eV·nm² / L²</div>
+              <div class="eq-line">= <span class="n" id="fs-a-k-E1plug">0,376 / (2,75)²</span> eV</div>
+              <div class="eq-res">E₁ = <b id="fs-a-k-E1">0,0497 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>HOMO: höchstes besetztes Niveau</h4>
+            <p class="step-hint">2k Elektronen füllen die untersten k Niveaus (je 2 Elektronen) – das oberste davon ist n = k.</p>
+            <div class="eq">
+              <div class="eq-line">E<sub>HOMO</sub> = E₁ · k²</div>
+              <div class="eq-line">= <span class="n" id="fs-a-k-EhPlug">0,0497 eV · 11²</span></div>
+              <div class="eq-res">E<sub>HOMO</sub> = <b id="fs-a-k-Eh">6,016 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>LUMO: erstes freies Niveau</h4>
+            <div class="eq">
+              <div class="eq-line">E<sub>LUMO</sub> = E₁ · (k+1)²</div>
+              <div class="eq-line">= <span class="n" id="fs-a-k-ElPlug">0,0497 eV · 12²</span></div>
+              <div class="eq-res">E<sub>LUMO</sub> = <b id="fs-a-k-El">7,159 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Anregungsenergie ΔE</h4>
+            <div class="eq">
+              <div class="eq-line">ΔE = E<sub>LUMO</sub> − E<sub>HOMO</sub> = E₁ · ((k+1)² − k²)</div>
+              <div class="eq-line">= E₁ · (2k + 1) = <span class="n" id="fs-a-k-dEplug">0,0497 eV · 23</span></div>
+              <div class="eq-res">ΔE = <b id="fs-a-k-dE">1,143 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">6</span>
+          <div class="step-main">
+            <h4>Absorbiertes Licht: Wellenlänge</h4>
+            <div class="eq">
+              <div class="eq-line">λ = h · c / ΔE</div>
+              <div class="eq-line">= <span class="n" id="fs-a-k-wlPlug">1239,8 eV·nm / 1,143 eV</span></div>
+              <div class="eq-res">λ<sub>Modell</sub> = <b id="fs-a-k-lam">1084 nm</b> · <span id="fs-a-k-rangeTxt">Infrarot</span></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Liegt λ außerhalb von 380–750 nm, ist die Modellfarbe nicht sichtbar – der reale Farbstoff kann trotzdem eine Farbe zeigen (siehe Vergleich links).</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary>Modellwerte aller vier Farbstoffe<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="table-wrap">
+        <table class="data" id="fs-a-result-table">
+          <thead>
+            <tr>
+              <th>Farbstoff</th>
+              <th class="num">k</th>
+              <th class="num">L (nm)</th>
+              <th class="num">E<sub>HOMO</sub> (eV)</th>
+              <th class="num">E<sub>LUMO</sub> (eV)</th>
+              <th class="num">ΔE (eV)</th>
+              <th class="num">λ<sub>Modell</sub> (nm)</th>
+              <th>Bereich</th>
+              <th>Real</th>
+            </tr>
+          </thead>
+          <tbody id="fs-a-result-tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        <strong>Im Modell gilt:</strong> E<sub>HOMO</sub> = E<sub>1</sub>·k² ist für alle Farbstoffe
+        gleich groß (6,016 eV), weil L proportional zu k wächst. Die Anregungsenergie
+        ΔE = E<sub>1</sub>·(2k+1) sinkt mit größerem k – das ist der qualitative Trend des Modells.
+        Zeile anklicken, um den Farbstoff auszuwählen.
+      </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Realitätsvergleich &amp; Grenzen des Kastenmodells<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="table-wrap">
+        <table class="data" id="fs-a-real-table">
+          <thead>
+            <tr>
+              <th>Farbstoff</th>
+              <th>real absorbiert</th>
+              <th>real erscheint</th>
+              <th class="num">Modell λ (nm)</th>
+              <th>Modell erscheint</th>
+              <th class="num">Modell / real</th>
+            </tr>
+          </thead>
+          <tbody id="fs-a-real-tbody"></tbody>
+        </table>
+      </div>
+      <p class="note warn">
+        <strong>Das Modell überschätzt bei den Polyenen die Wellenlänge deutlich</strong>
+        (β-Carotin: 1084 nm statt ca. 450–480 nm). Bei Cy7 liegt der Modellwert dagegen
+        viel zu kurz. Die Zahlen sind keine Vorhersage, sondern zeigen die Grenzen des
+        einfachen Kastens.
+      </p>
+      <ul class="list-clean">
+        <li><strong>L = k · 250 pm</strong> ist eine grobe mittlere Länge – reale Bindungslängen wechseln zwischen Einfach- und Doppelbindungen (Bindungslängenalternanz).</li>
+        <li><strong>Keine Elektron-Elektron-Wechselwirkung:</strong> Die π-Elektronen werden als unabhängig im gemeinsamen Kasten behandelt.</li>
+        <li><strong>Endgruppen, Ringe, Methyl- und Seitenketten</strong> werden ignoriert, obwohl sie die Lage der Energieniveaus stark beeinflussen.</li>
+        <li><strong>3D-Geometrie</strong> (Knicke, cis/trans, Konjugation über Ringe) fehlt – das Modell ist strikt eindimensional.</li>
+        <li><strong>Effektive Masse:</strong> Real wirkt im Molekül eine andere effektive Elektronenmasse als die freie Elektronenmasse m<sub>e</sub>.</li>
+        <li><strong>Die Wände sind nicht unendlich hoch:</strong> Das Elektron könnte das Molekül tatsächlich verlassen; der Kasten ist eine Idealisierung.</li>
+        <li><strong>Was das Modell leistet:</strong> Es erfasst qualitativ den Trend „längeres konjugiertes System → kleinere Anregungsenergie → längere Wellenlänge“.</li>
+      </ul>
+      <p class="note ok">
+        Didaktisch wichtig: Aufgabe 2c/2d prüft genau diesen Punkt – der erwartete Farbeindruck
+        folgt aus der <em>Modellrechnung</em>, nicht aus dem realen Absorptionsspektrum.
+      </p>
+    </div>
+  </details>
+
+  <div class="fs-divider" role="separator" aria-hidden="true"></div>
+
+  <!-- ══════════════ TEIL B · Wasserstoffähnliche Ionen ══════════════ -->
+  <div class="panel-head fs-part-head">
+    <div class="fs-eyebrow">Teil B · Lehrbuch S. 82–83</div>
+    <h2>Wasserstoffähnliche Ionen</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Ein wasserstoffähnliches Ion ist ein Atom, dem fast alle Elektronen fehlen – es bleibt genau eines übrig,
+        wie beim Wasserstoff. Der Unterschied steckt im Kern: He⁺ hat zwei Protonen, Li²⁺ drei, Be³⁺ vier. Die
+        größere positive Ladung zieht das eine Elektron stärker an, so wie eine stärkere Feder eine Kugel fester
+        hält. Dadurch liegen alle erlaubten Energien tiefer und die Sprünge werden größer: Die Lichtfarben
+        verschieben sich.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> Wir nehmen die Energieleiter des Wasserstoffs und ziehen sie bei einem Ion
+        mit Kernladung Z um den Faktor Z² in die Länge. Schon bei He⁺ ändert sich die Farbe deutlich: Die rote
+        Wasserstofflinie bei 656 nm hat bei He⁺ eine blaue Partnerlinie bei 469 nm.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Ein wasserstoffähnliches Ion besitzt genau <em>ein</em> Elektron, aber eine Kernladungszahl
+          Z ≥ 1: H, He⁺, Li²⁺, Be³⁺. Das Coulombpotenzial wird Z-mal stärker, alle Energieniveaus
+          skalieren mit Z²: E<sub>n</sub> = −13,6 eV · Z²/n². Wähle Ion und Übergang – die
+          Spektrallinie wird sofort berechnet und eingeordnet.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── B1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren · Ion &amp; Übergang</h3>
+      <p>Ion und Niveaus m, n wählen – Niveauschema, Kennwerte und sichtbare Linien passen sich sofort an.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="card-title"><span><span class="dot violet"></span>&nbsp; Energieniveaus &amp; Übergang m → n</span><span class="tag violet" id="fs-b-canvas-tag">He⁺</span></div>
+      <div class="canvas-wrap tall">
+        <canvas id="fs-b-canvas" role="img" aria-label="Energieniveauschema eines wasserstoffähnlichen Ions mit Übergang"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="green"></i> unteres Niveau m</span>
+        <span><i class="amber"></i> oberes Niveau n</span>
+        <span><i class="fs-grey"></i> weitere Niveaus</span>
+        <span><i class="dashed"></i> Ionisationsgrenze ∞ (E = 0)</span>
+      </div>
+      <div class="canvas-hint">Energieachse linear; mit wachsendem Z rücken alle Niveaus tiefer, die Abstände skalieren mit Z².</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span><span class="dot"></span>&nbsp; Ion &amp; Übergang wählen</span></div>
+        <div class="controls">
+          <div class="control">
+            <label>Ion · Kernladungszahl Z</label>
+            <div class="seg fs-seg" id="fs-b-seg" role="group" aria-label="Ion auswählen">
+              <button type="button" class="seg-btn" data-z="1">H</button>
+              <button type="button" class="seg-btn active" data-z="2">He⁺</button>
+              <button type="button" class="seg-btn" data-z="3">Li²⁺</button>
+              <button type="button" class="seg-btn" data-z="4">Be³⁺</button>
+            </div>
+          </div>
+          <div class="control">
+            <label for="fs-b-m">Unteres Niveau m <span class="val" id="fs-b-m-val">2</span></label>
+            <input type="range" id="fs-b-m" min="1" max="3" step="1" value="2" aria-label="Unteres Niveau m">
+          </div>
+          <div class="control">
+            <label for="fs-b-n">Oberes Niveau n <span class="val" id="fs-b-n-val">3</span></label>
+            <input type="range" id="fs-b-n" min="3" max="8" step="1" value="3" aria-label="Oberes Niveau n">
+          </div>
+        </div>
+        <p class="note" id="fs-b-control-note">–</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span><span class="dot amber"></span>&nbsp; Kennwerte live</span></div>
+        <div class="metric-grid">
+          <div class="metric"><div class="k">Ion</div><div class="v accent" id="fs-b-ion">–</div><div class="s">wasserstoffähnlich · 1 Elektron</div></div>
+          <div class="metric"><div class="k">Kernladungszahl Z</div><div class="v" id="fs-b-Z">–</div><div class="s" id="fs-b-Z-s">–</div></div>
+          <div class="metric"><div class="k">unteres Niveau E<sub>m</sub></div><div class="v green" id="fs-b-Em">–</div><div class="s" id="fs-b-Em-s">–</div></div>
+          <div class="metric"><div class="k">oberes Niveau E<sub>n</sub></div><div class="v amber" id="fs-b-En">–</div><div class="s" id="fs-b-En-s">–</div></div>
+          <div class="metric"><div class="k">Übergangsenergie ΔE</div><div class="v accent" id="fs-b-dE">–</div><div class="s" id="fs-b-dE-s">–</div></div>
+          <div class="metric"><div class="k">Wellenlänge λ</div><div class="v" id="fs-b-lam">–</div><div class="s"><span class="tag" id="fs-b-range">–</span></div></div>
+          <div class="metric"><div class="k">Frequenz f</div><div class="v" id="fs-b-f">–</div><div class="s">f = c / λ</div></div>
+          <div class="metric"><div class="k">Ionisationsenergie</div><div class="v" id="fs-b-Eion">–</div><div class="s">E<sub>ion</sub> = 13,6 eV · Z²</div></div>
+        </div>
+        <div class="fs-swatch-list">
+          <div class="color-line">
+            <span class="swatch" id="fs-b-swatch"></span>
+            <div class="txt">
+              <strong>Linienfarbe</strong>
+              <div class="fs-muted" id="fs-b-swatch-txt">–</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fs-gap-top">
+    <div class="card-title"><span><span class="dot green"></span>&nbsp; Sichtbare Linien erkennen</span><span class="tag green" id="fs-b-vis-count">–</span></div>
+    <p class="note fs-note-flush">
+      Alle Übergänge n → m mit 1 ≤ m &lt; n ≤ 8, deren Wellenlänge im sichtbaren Bereich
+      380–750 nm liegt – so lässt sich Aufgabe 5b interaktiv beantworten.
+    </p>
+    <div id="fs-b-vis"></div>
+  </div>
+
+  <!-- ── B2 · So wird gerechnet ───────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet · von Z und den Niveaus zur Linie</h3>
+      <p>Die Z²-Skalierung Schritt für Schritt mit den aktuellen Zahlen. Wähle oben Ion und Übergang, dann rechnet sich alles mit.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Vom Ion zum Photon</h4>
+      </div>
+      <div class="given-chips">
+        <span class="chip accent">Ion <b id="fs-b-k-ion">He⁺</b> · Z = <b id="fs-b-k-Z">2</b></span>
+        <span class="chip green">m = <b id="fs-b-k-m">2</b></span>
+        <span class="chip amber">n = <b id="fs-b-k-n">3</b></span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig">
+          <svg viewBox="0 0 440 290" role="img" aria-label="Skizze: Energieleiter des Ions mit Pfeil von m nach n und ausgesendetem Photon">
+            <line x1="56" y1="262" x2="56" y2="22" stroke="#475569" stroke-width="1.2"/>
+            <polygon points="56,12 51,24 61,24" fill="#64748b"/>
+            <text x="44" y="20" text-anchor="end">E</text>
+            <g id="fs-b-fig-levels"></g>
+            <line id="fs-b-fig-arrow" x1="194" y1="150" x2="194" y2="106" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon id="fs-b-fig-arrowhead" points="194,96 188,108 200,108" fill="#38bdf8"/>
+            <text id="fs-b-fig-de" x="206" y="130" style="fill:#7dd3fc;font-weight:700">ΔE</text>
+            <g>
+              <path id="fs-b-fig-photon" d="M 286 196 q 10 -14 20 0 q 10 14 20 0 q 10 -14 20 0 q 10 14 20 0 q 10 -14 20 0 q 10 14 20 0" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon id="fs-b-fig-photonhead" points="430,196 416,189 416,203" fill="#a78bfa"/>
+            </g>
+            <text id="fs-b-fig-lam" x="340" y="230" text-anchor="middle" style="fill:#e8eefc;font-weight:700">λ = 164 nm</text>
+            <text id="fs-b-fig-range" x="340" y="248" text-anchor="middle">UV-Strahlung</text>
+          </svg>
+        </div>
+        <div class="calc-note">
+          <strong>Z²-Regel:</strong> Höhere Kernladung Z zieht das Elektron stärker an – alle Energien werden
+          mit Z² multipliziert, alle Wellenlängen durch Z² geteilt. Bei He⁺ (Z = 2) ist die Linie also
+          4-mal energiereicher und 4-mal kurzwelliger als beim Wasserstoff.
+        </div>
+        <div class="un-swatch-row color-line">
+          <div class="swatch" id="fs-b-k-swatch" aria-label="Farbe der Spektrallinie">UV</div>
+          <div class="txt">
+            <div class="row">
+              <span class="tag" id="fs-b-k-range">UV</span>
+              <strong id="fs-b-k-color">UV-Strahlung</strong>
+            </div>
+            <div class="un-sub" id="fs-b-k-range-sub">außerhalb des sichtbaren Bereichs</div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Ionisationsenergie: alles mit Z²</h4>
+            <div class="eq">
+              <div class="eq-line">E₁ = −13,6 eV · Z²</div>
+              <div class="eq-line">= −13,6 eV · <span class="n" id="fs-b-k-Zsq">2²</span></div>
+              <div class="eq-res">|E₁| = <b id="fs-b-k-E1">54,4 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Unteres Niveau E<sub>m</sub></h4>
+            <div class="eq">
+              <div class="eq-line">E<sub>m</sub> = −13,6 eV · Z² / m²</div>
+              <div class="eq-line">= −<span class="n" id="fs-b-k-EmPlug">54,4 / 2²</span> eV</div>
+              <div class="eq-res">E<sub>m</sub> = <b id="fs-b-k-Em">−13,600 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>Oberes Niveau E<sub>n</sub></h4>
+            <div class="eq">
+              <div class="eq-line">E<sub>n</sub> = −13,6 eV · Z² / n²</div>
+              <div class="eq-line">= −<span class="n" id="fs-b-k-EnPlug">54,4 / 3²</span> eV</div>
+              <div class="eq-res">E<sub>n</sub> = <b id="fs-b-k-En">−6,044 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>Übergangsenergie ΔE</h4>
+            <div class="eq">
+              <div class="eq-line">ΔE = E<sub>n</sub> − E<sub>m</sub> = 13,6 eV · Z² · (1/m² − 1/n²)</div>
+              <div class="eq-line">= <span class="n" id="fs-b-k-dEplug">−6,044 eV − (−13,600 eV)</span></div>
+              <div class="eq-res">ΔE = <b id="fs-b-k-dE">7,556 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Wellenlänge des Photons</h4>
+            <div class="eq">
+              <div class="eq-line">λ = h · c / ΔE</div>
+              <div class="eq-line">= <span class="n" id="fs-b-k-wlPlug">1239,8 eV·nm / 7,556 eV</span></div>
+              <div class="eq-res">λ = <b id="fs-b-k-lam">164,1 nm</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">6</span>
+          <div class="step-main">
+            <h4>Frequenz und Einordnung</h4>
+            <div class="eq">
+              <div class="eq-line">f = c / λ</div>
+              <div class="eq-line">= <span class="n" id="fs-b-k-fPlug">2,998·10⁸ m/s / 164,1·10⁻⁹ m</span></div>
+              <div class="eq-res">f = <b id="fs-b-k-f">1,83·10¹⁵ Hz</b></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Der umgekehrte Pfeil n → m beschreibt die Emission mit derselben Energie und Wellenlänge.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary>He⁺: Theorie vs. Experiment<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="table-wrap">
+        <table class="data" id="fs-b-he-table">
+          <thead>
+            <tr>
+              <th>Übergang n → m</th>
+              <th class="num">λ Theorie (nm)</th>
+              <th class="num">λ Experiment (nm)</th>
+              <th class="num">Abweichung (nm)</th>
+            </tr>
+          </thead>
+          <tbody id="fs-b-he-tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Theorie mit E<sub>n</sub> = −13,6 eV · Z²/n² berechnet; Experimentwerte gerundet aus
+        Aufgabe 5c. Die kleine systematische Abweichung kommt vor allem von der
+        <strong>reduzierten Masse</strong> (Kern bewegt sich mit) und von relativistischen
+        Korrekturen – beide sind im einfachen Bohr-Modell nicht enthalten.
+      </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Formeln, Einordnung &amp; Grenzen<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="formula">
+        E<sub>n</sub> = −13,6 eV · <span class="accent">Z²/n²</span><br>
+        ΔE = E<sub>n</sub> − E<sub>m</sub> = <span class="amber">13,6 eV · Z² · (1/m² − 1/n²)</span><br>
+        λ = h·c / ΔE, &nbsp; f = c / λ
+      </div>
+      <ul class="list-clean">
+        <li><strong>Ein-Elektronen-System:</strong> H, He⁺, Li²⁺, Be³⁺ haben genau ein Elektron; die Z²-Skalierung gilt für sie ohne Abschirmung durch weitere Elektronen.</li>
+        <li><strong>Z²-Skalierung:</strong> Höhere Kernladung zieht das Elektron stärker an – alle Energien und Übergangsenergien werden Z²-mal größer, die Wellenlängen Z²-mal kleiner.</li>
+        <li><strong>Grenze des Modells:</strong> Bei hohem Z werden relativistische Effekte und die endliche Kernausdehnung messbar; außerdem gilt die Formel nicht für Atome mit mehreren Elektronen (Abschirmung).</li>
+        <li><strong>Rydbergatome:</strong> Zustände mit sehr großem n sind riesig und langlebig (Radius ∼ n²); die Linien liegen dicht an der Ionisationsgrenze und teilweise im Mikrowellen-/Radiobereich.</li>
+        <li><strong>Absorption und Emission:</strong> Der Pfeil m → n beschreibt die Absorption; die umgekehrte Emission n → m hat dieselbe Energie und Wellenlänge.</li>
+      </ul>
+    </div>
+  </details>
+
+</section>

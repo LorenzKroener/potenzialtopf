@@ -1,0 +1,12 @@
+#panel-endlich .en-table-wrap {
+  margin-top: 12px;
+  max-height: 300px;
+  overflow: auto;
+}
+#panel-endlich .en-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  background: #0f1829;
+  z-index: 1;
+}
+#panel-endlich #enCanvas { cursor: pointer; }

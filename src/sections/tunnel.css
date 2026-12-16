@@ -1,0 +1,49 @@
+#panel-tunnel .tu-lower { margin-top: 18px; }
+#panel-tunnel .tu-bond-note { margin-top: 0; }
+#panel-tunnel .tu-log { margin-top: 14px; }
+#panel-tunnel .tu-loghead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--dim);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+#panel-tunnel .tu-logbar {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,
+    rgba(248, 113, 113, 0.55),
+    rgba(251, 191, 36, 0.55) 38%,
+    rgba(52, 211, 153, 0.55) 72%,
+    rgba(56, 189, 248, 0.6));
+}
+#panel-tunnel .tu-marker {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #f8fbff;
+  box-shadow: 0 0 10px rgba(248, 251, 255, 0.8);
+  transition: left .12s ease;
+}
+#panel-tunnel .tu-logscale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--dim);
+}
+#panel-tunnel .canvas-wrap.bond canvas { height: 230px; }
+@media (max-width: 640px) {
+  #panel-tunnel .canvas-wrap.bond canvas { height: 200px; }
+}
+#panel-tunnel .tu-k { text-transform: none; letter-spacing: 0; font-size: 12px; }

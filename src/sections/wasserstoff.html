@@ -1,0 +1,313 @@
+<section class="tab-panel" id="panel-wasserstoff">
+  <div class="panel-head">
+    <h2>Das Wasserstoffatom und das Coulombpotenzial</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Beim Wasserstoffatom sitzt ein positiv geladenes Proton im Zentrum, und ein negativ geladenes Elektron
+        wird von ihm angezogen – ähnlich wie ein Ball, der in einer trichterförmigen Mulde rollt. Anders als in
+        einer Kiste mit festen Wänden kann das Elektron hier fast überall sein. Trotzdem sind nur ganz bestimmte
+        Energien erlaubt: Das Elektron kann nur auf bestimmten „Sprossen“ einer Leiter sitzen. Springt es von
+        einer höheren auf eine niedrigere Sprosse, sendet es Licht mit genau passender Energie aus – diese
+        Lichtfarben sind der Fingerabdruck des Wasserstoffs.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> Eine Leiter, deren Sprossen nach oben immer enger zusammenrücken. Die
+        oberste Sprosse ist die Ionisationsgrenze – darüber ist das Elektron frei. Jeder Sprung nach unten ist
+        ein Lichtblitz, und der Abstand der Sprossen bestimmt die Farbe.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Im unendlich hohen linearen Potenzialtopf wachsen die Energiestufen mit n² – das erklärt diskrete
+          Spektren, aber nicht die des Wasserstoffatoms. Sein Elektron spürt das Coulombpotenzial
+          V(r) ∝ −1/r des Protons. Die Schrödinger-Gleichung liefert dort die Stufen
+          E<sub>n</sub> = −13,6 eV / n², die sich nach oben bei E = 0 eV (Ionisationsgrenze) häufen.
+          Übergänge zwischen ihnen erzeugen die Lyman-, Balmer- und Paschen-Serie.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren</h3>
+      <p>Serie wählen und das obere Niveau n verschieben – Niveauschema, Kennwerte und Spektrum reagieren sofort.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="canvas-wrap tall">
+        <canvas id="h-level-canvas" role="img" aria-label="Energieniveauschema des Wasserstoffatoms mit Übergängen der gewählten Serie"></canvas>
+      </div>
+      <div class="canvas-hint">Niveaus Eₙ = −13,6 eV / n² · Pfeile: mögliche Emissionen der Serie · aktiver Übergang hervorgehoben</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Serie &amp; Übergang</div>
+        <div class="controls">
+          <div class="control">
+            <label>Spektralserie</label>
+            <div class="seg h-seg" id="h-series-seg" role="group" aria-label="Spektralserie">
+              <button type="button" class="seg-btn" data-series="lyman">Lyman (→ n=1)</button>
+              <button type="button" class="seg-btn active" data-series="balmer">Balmer (→ n=2)</button>
+              <button type="button" class="seg-btn" data-series="paschen">Paschen (→ n=3)</button>
+            </div>
+          </div>
+          <div class="control">
+            <label for="h-nhigh">Obere Hauptquantenzahl n <span class="val" id="h-nhigh-val">n = 3</span></label>
+            <input type="range" id="h-nhigh" min="3" max="10" step="1" value="3">
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="h-preset-ha">Hα (3→2)</button>
+            <button type="button" class="btn" id="h-preset-ion">Ionisation (∞→1)</button>
+          </div>
+        </div>
+        <p class="note" id="h-ion-note" hidden>
+          <strong>Ionisation:</strong> Ein Photon mit mindestens 13,6 eV (λ ≈ 91,2 nm, UV) löst das
+          Elektron aus dem Grundzustand n = 1 ins Kontinuum (n → ∞, E = 0 eV).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot amber"></span>Kennwerte</div>
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="k">Übergang n → m</div>
+            <div class="v accent" id="h-m-trans">3 → 2</div>
+            <div class="s" id="h-m-trans-sub">Emission (Elektron fällt nach unten)</div>
+          </div>
+          <div class="metric">
+            <div class="k">Spektralbereich</div>
+            <div class="v"><span class="tag green" id="h-m-range">sichtbares Licht</span></div>
+            <div class="s" id="h-m-range-sub">λ im sichtbaren Fenster</div>
+          </div>
+          <div class="metric">
+            <div class="k">Photonenenergie ΔE</div>
+            <div class="v amber" id="h-m-de">1,889 eV</div>
+            <div class="s">ΔE = |E<sub>n</sub> − E<sub>m</sub>|</div>
+          </div>
+          <div class="metric">
+            <div class="k">Wellenlänge λ</div>
+            <div class="v" id="h-m-lam">656,4 nm</div>
+            <div class="s">λ = h·c / ΔE</div>
+          </div>
+          <div class="metric">
+            <div class="k">Frequenz f</div>
+            <div class="v" id="h-m-freq">4,57·10¹⁴ Hz</div>
+            <div class="s">f = c / λ = ΔE / h</div>
+          </div>
+          <div class="metric">
+            <div class="k">Niveauenergien</div>
+            <div class="v h-small" id="h-m-levels">E<sub>3</sub> = −1,51 eV</div>
+            <div class="s" id="h-m-levels2">E<sub>2</sub> = −3,40 eV</div>
+          </div>
+        </div>
+        <div class="color-line h-color-line">
+          <div class="swatch h-swatch" id="h-swatch" aria-label="Farbe der Spektrallinie"></div>
+          <div class="txt">
+            <div class="h-k">Linienfarbe</div>
+            <div class="h-color-name" id="h-swatch-name">Rot</div>
+            <div class="s" id="h-swatch-sub">Wellenlängenfarbe im sichtbaren Bereich</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <p><strong>Bildlich gesprochen:</strong> Die negative Energie ist wie ein Ball in einer Grube: Je tiefer er liegt (je negativer E), desto mehr Energie muss man aufwenden, um ihn bis an den Rand (E = 0) zu heben. Dort ist das Elektron frei – die Ionisationsgrenze. Noch bildlicher: ein Konto im Minus, das erst auf null gebracht werden muss, bevor man etwas ausgeben kann.</p>
+  </div>
+
+  <div class="card h-spec-card">
+    <div class="card-title"><span class="dot green"></span>Emissionsspektrum</div>
+    <div class="canvas-wrap h-spec-wrap">
+      <canvas id="h-spec-canvas" role="img" aria-label="Emissionsspektrum der gewählten Serie über der Wellenlängenachse"></canvas>
+    </div>
+    <p class="note" id="h-spec-note">
+      Jede senkrechte Linie entspricht einem Übergang der Serie. Der Regenbogenbalken markiert den
+      sichtbaren Bereich 380–750 nm; außerhalb liegen UV (λ &lt; 380 nm) und IR (λ &gt; 750 nm).
+    </p>
+  </div>
+
+  <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet</h3>
+      <p>Vom Niveau n zum Lichtblitz – jeder Schritt mit den aktuellen Zahlen. Wähle oben Serie und n, dann rechnet sich alles mit.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Vom Energiesprung zum Photon</h4>
+      </div>
+      <div class="given-chips">
+        <span class="chip accent">oberes Niveau n = <b id="h-k-n">3</b></span>
+        <span class="chip amber">unteres Niveau m = <b id="h-k-m">2</b></span>
+        <span class="chip">Übergang <b id="h-k-trans">3 → 2</b></span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig">
+          <svg viewBox="0 0 460 300" role="img" aria-label="Skizze: Energieleiter des Wasserstoffs mit Pfeil vom oberen zum unteren Niveau und ausgesendetem Photon">
+            <line x1="56" y1="262" x2="56" y2="22" stroke="#475569" stroke-width="1.2"/>
+            <polygon points="56,12 51,24 61,24" fill="#64748b"/>
+            <text x="44" y="20" text-anchor="end">E</text>
+            <g id="h-fig-levels"></g>
+            <line id="h-fig-arrow" x1="196" y1="105" x2="196" y2="150" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon id="h-fig-arrowhead" points="196,160 190,148 202,148" fill="#fbbf24"/>
+            <text id="h-fig-de" x="208" y="132" style="fill:#fbbf24;font-weight:700">ΔE</text>
+            <g id="h-fig-photon-g">
+              <path id="h-fig-photon" d="M 286 196 q 10 -14 20 0 q 10 14 20 0 q 10 -14 20 0 q 10 14 20 0 q 10 -14 20 0 q 10 14 20 0" fill="none" stroke="#f87171" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon id="h-fig-photonhead" points="430,196 416,189 416,203" fill="#f87171"/>
+            </g>
+            <text id="h-fig-lam" x="340" y="230" text-anchor="middle" style="fill:#e8eefc;font-weight:700">λ = 656 nm</text>
+            <text id="h-fig-range" x="340" y="248" text-anchor="middle">sichtbar · Rot</text>
+          </svg>
+        </div>
+        <div class="calc-note">
+          <strong>Merke:</strong> Die Energien sind negativ, weil das Elektron gebunden ist. E = 0 eV ist die
+          Ionisationsgrenze – dort ist das Elektron frei. Je tiefer der Sprung (kleineres m), desto größer ΔE
+          und desto kürzer die Wellenlänge.
+        </div>
+        <div class="analogy">
+          <p><strong>Bildlich gesprochen:</strong> Die Energieleiter E<sub>n</sub> = −13,6 eV/n² ist wie eine Treppe, deren Stufen nach oben immer schmaler werden. Die höchsten Sprossen liegen so dicht beieinander, dass sie sich der obersten Grenze – frei bei E = 0 – immer mehr annähern.</p>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Energie des oberen Niveaus n</h4>
+            <div class="eq">
+              <div class="eq-line">E<sub>n</sub> = −13,6 eV / n²</div>
+              <div class="eq-line">= −13,6 eV / <span class="n" id="h-k-nsq">3²</span></div>
+              <div class="eq-res">E<sub>n</sub> = <b id="h-k-En">−1,511 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Energie des unteren Niveaus m</h4>
+            <div class="eq">
+              <div class="eq-line">E<sub>m</sub> = −13,6 eV / m²</div>
+              <div class="eq-line">= −13,6 eV / <span class="n" id="h-k-msq">2²</span></div>
+              <div class="eq-res">E<sub>m</sub> = <b id="h-k-Em">−3,400 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>Energiesprung ΔE</h4>
+            <div class="eq">
+              <div class="eq-line">ΔE = E<sub>n</sub> − E<sub>m</sub> = 13,6 eV · (1/m² − 1/n²)</div>
+              <div class="eq-line">= <span class="n" id="h-k-dEplug">−1,511 eV − (−3,400 eV)</span></div>
+              <div class="eq-res">ΔE = <b id="h-k-dE">1,889 eV</b> <span class="eq-sub">≈ <span id="h-k-dE-J">3,03·10⁻¹⁹ J</span></span></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Dieser Betrag steckt im ausgesendeten Photon (Emission).</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>Wellenlänge des Photons</h4>
+            <div class="eq">
+              <div class="eq-line">λ = h · c / ΔE</div>
+              <div class="eq-line">= <span class="n" id="h-k-wlPlug">1239,8 eV·nm / 1,889 eV</span></div>
+              <div class="eq-res">λ = <b id="h-k-lam">656,4 nm</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Frequenz und Farbe</h4>
+            <div class="eq">
+              <div class="eq-line">f = c / λ = ΔE / h</div>
+              <div class="eq-line">= <span class="n" id="h-k-fPlug">2,998·10⁸ m/s / 656,4·10⁻⁹ m</span></div>
+              <div class="eq-res">f = <b id="h-k-f">4,57·10¹⁴ Hz</b></div>
+            </div>
+            <div class="un-swatch-row color-line">
+              <div class="swatch" id="h-k-swatch" aria-label="Farbe der Spektrallinie">Rot</div>
+              <div class="txt">
+                <div class="row">
+                  <span class="tag green" id="h-k-range">sichtbar</span>
+                  <strong id="h-k-color">Rot</strong>
+                </div>
+                <div class="un-sub" id="h-k-range-sub">656,4 nm liegt im sichtbaren Bereich</div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <p><strong>Bildlich gesprochen:</strong> Ein Energiesprung ist wie eine Tonhöhe: Großer Sprung = hohe Frequenz = kurze Wellenlänge (blau bis UV), kleiner Sprung = tiefe Frequenz = lange Wellenwelle (rot bis IR). Und die Spektrallinien sind wie ein Fingerabdruck oder Barcode – daran erkennt man das Element, weil jedes Atom nur seine eigenen Sprünge zulässt.</p>
+  </div>
+
+  <!-- ── Vertiefung: Balmer-Tabelle & Formeln ─────────────────── -->
+  <details class="fold">
+    <summary>Balmer-Serie: Theorie &amp; Lehrbuch<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="table-wrap">
+        <table class="data h-balmer-table">
+          <thead>
+            <tr>
+              <th>Übergang n → 2</th>
+              <th class="num">ΔE (eV)</th>
+              <th class="num">λ Theorie (nm)</th>
+              <th class="num">λ Grafik (nm)</th>
+              <th class="num">Differenz (nm)</th>
+            </tr>
+          </thead>
+          <tbody id="h-balmer-body"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Theorie: λ = h·c / ΔE mit ΔE = 13,6 eV·(1/2² − 1/n²). Die Grafikwerte sind die bekannten
+        Lehrbuch-Wellenlängen der Wasserstofflinien; die kleine Differenz von etwa 0,1 nm stammt von der
+        13,6-eV-Näherung (exakt: 13,606 eV). Die Tabelle ist anklickbar: jede Zeile wählt den Übergang aus.
+      </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Formeln &amp; Serien<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="formula">
+        E<sub>n</sub> = − <span class="amber">13,6 eV</span> / n² &nbsp;·&nbsp;
+        ΔE = E<sub>n</sub> − E<sub>m</sub> = <span class="amber">13,6 eV</span> · (1/m² − 1/n²) = h·f<br>
+        λ = h·c / ΔE &nbsp;·&nbsp; 1/λ = R<sub>H</sub>·(1/m² − 1/n²) mit R<sub>H</sub> ≈ 1,097·10⁷ m⁻¹
+      </div>
+      <p class="note" style="margin-top:0">
+        Im Coulombpotenzial V(r) = −e²/(4πε₀r) sind die Energien nach oben viel dichter gestaffelt als
+        beim linearen Topf (dort E<sub>n</sub> ∝ n²). Für immer größere n nähert sich E<sub>n</sub> der
+        Ionisationsgrenze 0 eV. Bei der Emission springt das Elektron von einem oberen Niveau n auf ein
+        tieferes m (n &gt; m); die frei werdende Energie ΔE trägt das Photon. Absorption erfolgt umgekehrt
+        von m nach n. Serien: Lyman (m = 1, UV), Balmer (m = 2, sichtbar), Paschen (m = 3, IR).
+        R<sub>H</sub>·h·c ≈ 13,6 eV.
+      </p>
+    </div>
+  </details>
+</section>

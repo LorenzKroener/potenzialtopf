@@ -1,0 +1,43 @@
+/* Modul: Unendlich hoher Potenzialtopf */
+.un-seg { display: flex; width: 100%; }
+.un-seg .seg-btn { flex: 1 1 0; padding: 6px 4px; white-space: nowrap; }
+.un-btnrow .btn { flex: 1 1 auto; font-size: 13px; padding: 8px 10px; }
+.un-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.un-two .control label { margin-bottom: 5px; }
+.un-two select { width: 100%; }
+.un-sym .v { font-size: 14px; }
+.un-formulas .formula { font-size: 15px; }
+.un-formulas .formula + .formula { margin-top: 8px; }
+.un-trans .metric .v { font-size: 14.5px; }
+.un-swatch-row { margin-top: 12px; }
+.un-swatch-row .swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.un-swatch-row .txt { min-width: 0; }
+.un-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.legend i.un-i-dim { background: rgba(148, 163, 184, 0.5); }
+.legend i.un-i-node {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+.legend i.un-i-hatch {
+  width: 16px;
+  height: 11px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.35) 0 1.5px, rgba(51, 65, 85, 0.25) 1.5px 4px);
+  border: 1px solid var(--border);
+}
+@media (max-width: 480px) {
+  .un-two { grid-template-columns: 1fr; }
+}

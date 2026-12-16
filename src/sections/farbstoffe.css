@@ -1,0 +1,167 @@
+/* Modul 5 · Farbstoffe & wasserstoffähnliche Ionen */
+
+.fs-part-head {
+  position: relative;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+.fs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.fs-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.fs-divider {
+  height: 1px;
+  margin: 34px 0 26px;
+  background: linear-gradient(90deg, transparent, var(--border-strong) 15%, var(--border-strong) 85%, transparent);
+}
+
+.fs-gap-top { margin-top: 18px; }
+.fs-controls-gap { margin-top: 14px; }
+.fs-note-flush { margin-top: 0; }
+
+.fs-seg { flex-wrap: wrap; }
+.fs-seg .seg-btn { min-width: 46px; }
+
+.fs-swatch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.fs-swatch-list .color-line { gap: 12px; }
+.fs-swatch-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 14px;
+  align-items: start;
+}
+.fs-swatch-list .color-line strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.35;
+}
+.fs-muted {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Swatch mit Beschriftung im Feld (UV / IR / farblos) */
+.swatch.fs-swatch-dark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.10) 0 6px, rgba(148, 163, 184, 0.03) 6px 12px),
+    #0a1020;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.15;
+}
+.swatch.fs-swatch-color {
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Farbige Pille für den realen Farbeindruck */
+.fs-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fs-color-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex: none;
+}
+
+/* Sichtbare Spektrallinien (Teil B) */
+.fs-vis-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fs-vis-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(8, 14, 28, 0.7);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.fs-vis-pill b { color: var(--text); font-weight: 700; }
+.fs-vis-pill .fs-line-chip {
+  width: 26px;
+  height: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex: none;
+}
+.fs-vis-empty {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  background: rgba(8, 14, 28, 0.45);
+}
+.fs-vis-meta {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* Tabellen-Zusätze */
+table.data tr.selected td { background: rgba(56, 189, 248, 0.10); }
+table.data tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+table.data tr.custom-row td:first-child { box-shadow: inset 3px 0 0 var(--accent2); }
+table.data tr.selectable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.legend i.pink { background: var(--pink); }
+.legend i.fs-grey { background: rgba(148, 163, 184, 0.6); }
+.legend i.dashed.amber { border-top-color: var(--accent2); }
+
+#fs-a-real-table td:first-child,
+#fs-a-real-table th:first-child,
+#fs-a-real-table td:last-child,
+#fs-a-real-table th:last-child { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .fs-part-head { padding-left: 12px; }
+  .fs-seg { width: 100%; }
+  .fs-seg .seg-btn { flex: 1; min-width: 0; }
+}

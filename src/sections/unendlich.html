@@ -1,0 +1,306 @@
+<section class="tab-panel" id="panel-unendlich">
+  <div class="panel-head">
+    <h2>Der unendlich hohe Potenzialtopf</h2>
+    <div class="intro">
+      <div class="intro-kicker">Einstieg · Einfach erklärt</div>
+      <p class="intro-lead">
+        Ein Potenzialtopf ist wie eine Kiste, aus der ein Teilchen nicht herauskommt. Hier sind die Wände
+        unendlich hoch – das Elektron ist also für immer eingesperrt. In der Quantenwelt kann es in so einer
+        Kiste nicht beliebig langsam sein: Es passt nur ein ganz bestimmtes Schwingungsmuster hinein, und jedes
+        Muster hat eine feste Energie. Diese erlaubten Energien bilden eine Leiter aus Stufen – und je schmaler
+        die Kiste, desto höher stehen die Stufen.
+      </p>
+      <p class="intro-analogy">
+        <strong>Stell dir vor:</strong> Eine Gitarrensaite ist an beiden Enden fest eingespannt und kann nur in
+        bestimmten Mustern schwingen – mit einem Bauch, zwei Bäuchen und so weiter. Genauso geht es dem Elektron
+        im Kasten; die „Saitenlänge“ ist hier die Topflänge L.
+      </p>
+    </div>
+    <details class="deep">
+      <summary>Fachlich kurz</summary>
+      <div class="deep-body">
+        <p>
+          Ein Elektron der Masse m<sub>e</sub> ist zwischen zwei unendlich hohen Wänden bei x = 0 und x = L gefangen.
+          Seine Energien wachsen mit dem Quadrat der Hauptquantenzahl: E<sub>n</sub> = E<sub>1</sub>·n².
+          Die Wellenfunktionen sind stehende Wellen mit festen Knoten und Bäuchen. Variiere Topflänge, Zustand
+          und Darstellung – und untersuche die Photonenübergänge zwischen den Niveaus.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">1</span>
+    <div>
+      <h3>Ausprobieren</h3>
+      <p>Kastenlänge L, Zustand n und Darstellung wählen – Diagramm und Werte aktualisieren sich sofort.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="canvas-wrap tall">
+        <canvas id="un-canvas" role="img" aria-label="Energieniveaus und Wellenfunktionen im unendlich hohen Potenzialtopf"></canvas>
+      </div>
+      <div class="legend">
+        <span><i></i>ausgewählter Zustand</span>
+        <span><i class="un-i-dim"></i>weitere Zustände</span>
+        <span><i class="green"></i>Potenzialboden V = 0</span>
+        <span><i class="amber"></i>Wände mit E<sub>pot</sub> → ∞</span>
+        <span><i class="un-i-node"></i>Knoten (ausgewählt)</span>
+        <span><i class="un-i-hatch"></i>verbotene Bereiche</span>
+      </div>
+      <div class="canvas-hint">Niveaus maßstabsgetreu (Eₙ ∝ n²) · Amplituden der Wellenfunktionen zur Darstellung skaliert</div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Steuerung</div>
+        <div class="controls">
+          <div class="control">
+            <label for="un-L">Topflänge L <span class="val" id="un-L-val">1,00 nm</span></label>
+            <input type="range" id="un-L" min="0.2" max="3" step="0.01" value="1">
+          </div>
+          <div class="control">
+            <label id="un-n-label">Hauptquantenzahl n</label>
+            <div class="seg un-seg" id="un-n-seg" role="group" aria-labelledby="un-n-label">
+              <button type="button" class="seg-btn active" data-n="1">1</button>
+              <button type="button" class="seg-btn" data-n="2">2</button>
+              <button type="button" class="seg-btn" data-n="3">3</button>
+              <button type="button" class="seg-btn" data-n="4">4</button>
+              <button type="button" class="seg-btn" data-n="5">5</button>
+            </div>
+          </div>
+          <div class="control">
+            <label id="un-mode-label">Darstellung</label>
+            <div class="seg un-seg" id="un-mode-seg" role="group" aria-labelledby="un-mode-label">
+              <button type="button" class="seg-btn active" data-mode="psi">Ψ</button>
+              <button type="button" class="seg-btn" data-mode="prob">|Ψ|²</button>
+              <button type="button" class="seg-btn" data-mode="both">Ψ + |Ψ|²</button>
+            </div>
+          </div>
+          <div class="row un-btnrow">
+            <button type="button" class="btn" id="un-example">Beispiel L = 1 nm</button>
+            <button type="button" class="btn" id="un-reset">Zurücksetzen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot green"></span>Aktuelle Werte</div>
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="k">E₁ (Grundzustand)</div>
+            <div class="v accent" id="un-e1">0,376 eV</div>
+            <div class="s" id="un-e1-s">bei L = 1,00 nm</div>
+          </div>
+          <div class="metric">
+            <div class="k">Eₙ (gewählt)</div>
+            <div class="v" id="un-en">0,376 eV</div>
+            <div class="s" id="un-en-s">n = 1 · E₁·n²</div>
+          </div>
+          <div class="metric">
+            <div class="k">Wellenlänge λₙ</div>
+            <div class="v" id="un-lambda">2 nm</div>
+            <div class="s">λₙ = 2L / n</div>
+          </div>
+          <div class="metric un-sym">
+            <div class="k">Symmetrie</div>
+            <div class="v" id="un-sym">symmetrisch</div>
+            <div class="s" id="un-sym-s">n ungerade · um x = L/2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
+  <div class="sec-head">
+    <span class="sec-no">2</span>
+    <div>
+      <h3>So wird gerechnet</h3>
+      <p>Vom Kasten zum Photon – jeder Schritt mit den aktuellen Zahlen. Ändere L, n oder den Übergang, dann rechnet sich alles mit.</p>
+    </div>
+  </div>
+
+  <div class="calc card">
+    <div class="calc-top">
+      <div>
+        <div class="calc-kicker">Rechenweg · live</div>
+        <h4>Vom Kasten zum Photon</h4>
+      </div>
+      <div class="calc-top-right">
+        <div class="given-chips">
+          <span class="chip accent">L = <b id="un-k-L">1,00 nm</b></span>
+          <span class="chip">n = <b id="un-k-n">1</b></span>
+          <span class="chip amber">Absorption <b id="un-k-trans">2 → 5</b></span>
+        </div>
+        <div class="un-pick">
+          <span class="un-pick-label">Übergang wählen:</span>
+          <label class="un-pick-item">oberes Niveau n <select id="un-from" aria-label="Oberes Niveau n"></select></label>
+          <label class="un-pick-item">unteres Niveau m <select id="un-to" aria-label="Unteres Niveau m"></select></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-side">
+        <div class="calc-fig">
+          <svg viewBox="0 0 460 300" role="img" aria-label="Skizze: Kasten mit stehender Welle, Energieleiter und ausgesendetem Photon">
+            <!-- Wände & Boden -->
+            <rect x="48" y="28" width="8" height="184" rx="3" fill="#fbbf24"/>
+            <rect x="196" y="28" width="8" height="184" rx="3" fill="#fbbf24"/>
+            <line x1="40" y1="212" x2="212" y2="212" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+            <!-- stehende Welle -->
+            <path id="un-fig-wave" d="" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+            <text id="un-fig-n" class="val" x="126" y="20" text-anchor="middle" style="fill:#7dd3fc">n = 1</text>
+            <!-- L-Maß -->
+            <g stroke="#64748b" stroke-width="1.2">
+              <line x1="56" y1="228" x2="56" y2="238"/>
+              <line x1="196" y1="228" x2="196" y2="238"/>
+              <line x1="56" y1="233" x2="196" y2="233"/>
+            </g>
+            <text id="un-fig-L" x="126" y="252" text-anchor="middle">L = 1,00 nm</text>
+            <!-- Energieleiter -->
+            <line x1="282" y1="232" x2="282" y2="34" stroke="#475569" stroke-width="1"/>
+            <polygon points="282,24 277,34 287,34" fill="#64748b"/>
+            <text x="270" y="30" text-anchor="end">E</text>
+            <g stroke-width="2.2">
+              <line x1="300" y1="208" x2="384" y2="208" stroke="#34d399"/>
+              <line x1="300" y1="189" x2="384" y2="189" stroke="rgba(56,189,248,.55)"/>
+              <line x1="300" y1="156" x2="384" y2="156" stroke="rgba(56,189,248,.65)"/>
+              <line x1="300" y1="110" x2="384" y2="110" stroke="rgba(56,189,248,.75)"/>
+              <line x1="300" y1="51" x2="384" y2="51" stroke="rgba(56,189,248,.85)"/>
+            </g>
+            <g font-size="9.5">
+              <text x="392" y="211">1</text><text x="392" y="192">2</text><text x="392" y="159">3</text>
+              <text x="392" y="113">4</text><text x="392" y="54">5</text>
+            </g>
+            <!-- Übergangspfeil (wird per JS gesetzt) -->
+            <line id="un-fig-arrow" x1="336" y1="189" x2="336" y2="60" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon id="un-fig-arrowhead" points="336,51 330,63 342,63" fill="#fbbf24"/>
+            <text id="un-fig-de" x="346" y="126" style="fill:#fbbf24">ΔE</text>
+            <!-- Photon -->
+            <path id="un-fig-photon" d="" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon id="un-fig-photonhead" points="436,272 424,266 424,278" fill="#94a3b8"/>
+            <text id="un-fig-lam" x="342" y="295" text-anchor="middle">Photon: λ = 157 nm</text>
+          </svg>
+        </div>
+        <div class="calc-note">
+          <strong>Faustregel:</strong> E₁ ≈ 0,376 eV / (L in nm)². Ein doppelt so breiter Kasten viertelt die
+          Grundenergie – und ein doppelt so großer Sprung halbiert die Wellenlänge des Photons.
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <div class="step-main">
+            <h4>Länge in Meter umrechnen</h4>
+            <div class="eq">
+              <div class="eq-line">L = <span class="n" id="un-k-L2">1,00 nm</span> = <span class="n" id="un-k-Lm">1,00·10⁻⁹ m</span></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">2</span>
+          <div class="step-main">
+            <h4>Grundenergie E₁ (unterste Sprosse)</h4>
+            <div class="eq">
+              <div class="eq-line">E₁ = h² / (8 · mₑ · L²)</div>
+              <div class="eq-line">= (6,626·10⁻³⁴ J·s)² / (8 · 9,109·10⁻³¹ kg · (<span id="un-k-E1L">1,00·10⁻⁹</span> m)²)</div>
+              <div class="eq-res">E₁ = <b id="un-k-E1">0,376 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">3</span>
+          <div class="step-main">
+            <h4>Energie der Stufe n</h4>
+            <div class="eq">
+              <div class="eq-line">Eₙ = E₁ · n²</div>
+              <div class="eq-line">= <span class="n" id="un-k-EnPlug">0,376 eV · 1²</span></div>
+              <div class="eq-res">Eₙ = <b id="un-k-En">0,376 eV</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">4</span>
+          <div class="step-main">
+            <h4>Stehende Welle im Kasten</h4>
+            <p class="step-hint">An beiden Wänden muss die Welle null sein → in L passt nur ein ganzzahliges Vielfaches einer Halbwelle.</p>
+            <div class="eq">
+              <div class="eq-line">λₙ = 2L / n</div>
+              <div class="eq-line">= <span class="n" id="un-k-lamPlug">2 · 1,00 nm / 1</span></div>
+              <div class="eq-res">λₙ = <b id="un-k-lam">2,000 nm</b></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Knoten im Inneren: <strong id="un-nodes">0</strong> · Bäuche: <strong id="un-bellies">1</strong> · <span id="un-k-sym">symmetrisch um L/2</span></p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-no">5</span>
+          <div class="step-main">
+            <h4>Energiesprung des Übergangs n → m</h4>
+            <div class="eq">
+              <div class="eq-line">ΔE = E<sub>n</sub> − E<sub>m</sub> = E₁ · (n² − m²)</div>
+              <div class="eq-line">= <span class="n" id="un-k-dEplug">0,376 eV · (5² − 2²)</span> = <span class="n" id="un-k-EhiPlug">9,395 eV</span> − <span class="n" id="un-k-EloPlug">1,505 eV</span></div>
+              <div class="eq-res">ΔE = <b id="un-de">7,896 eV</b> <span class="eq-sub">≈ <span id="un-de-s">1,26·10⁻¹⁸ J</span></span></div>
+            </div>
+            <p class="step-hint" style="margin:8px 0 0">Der gleiche Betrag gilt für die Emission in umgekehrter Richtung (n → m).</p>
+          </div>
+        </li>
+
+        <li class="step final">
+          <span class="step-no">6</span>
+          <div class="step-main">
+            <h4>Photon: Wellenlänge und Frequenz</h4>
+            <div class="eq">
+              <div class="eq-line">λ = h · c / ΔE</div>
+              <div class="eq-line">= <span class="n" id="un-k-wlPlug">1239,8 eV·nm / 7,896 eV</span></div>
+              <div class="eq-res">λ = <b id="un-wl">157 nm</b> · f = <b id="un-freq">1,91·10¹⁵ Hz</b></div>
+            </div>
+            <div class="un-swatch-row color-line">
+              <div class="swatch" id="un-swatch" aria-label="Farbe des Photons">dunkel</div>
+              <div class="txt">
+                <div class="row">
+                  <span class="tag violet" id="un-range-tag">UV</span>
+                  <strong id="un-trans-label">Absorption 2 → 5</strong>
+                </div>
+                <div class="un-sub" id="un-range-name">UV-Strahlung · nicht sichtbar</div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── Vertiefung: Formeln ──────────────────────────────────── -->
+  <details class="fold">
+    <summary>Formeln &amp; Regeln<span class="fold-hint">aufklappen</span></summary>
+    <div class="fold-body">
+      <div class="un-formulas">
+        <div class="formula">
+          E<sub>n</sub> = <span class="accent">h² / (8 m<sub>e</sub> L²)</span> · n² = E<sub>1</sub> · n²
+        </div>
+        <div class="formula">
+          Ψ<sub>n</sub>(x) = A<sub>n</sub> · sin(nπx / L) &nbsp; für 0 ≤ x ≤ L, &nbsp; Ψ<sub>n</sub> = 0 außerhalb
+        </div>
+        <div class="formula">
+          λ<sub>n</sub> = 2L / n &nbsp;·&nbsp; ΔE<sub>ph</sub> = |E<sub>n</sub> − E<sub>m</sub>| = h·f = h·c / λ<sub>ph</sub>
+        </div>
+      </div>
+      <p class="note">
+        <strong>Stehende Welle &amp; Randbedingung:</strong> An den unendlich hohen Wänden muss Ψ(0) = Ψ(L) = 0 gelten.
+        In die Topflänge L passt daher nur ein ganzzahliges Vielfaches einer Halbwelle: L = n·λ<sub>n</sub>/2, also
+        λ<sub>n</sub> = 2L/n. Ein Zustand mit Hauptquantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
+        Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte.
+      </p>
+    </div>
+  </details>
+</section>

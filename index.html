@@ -2553,7 +2553,7 @@ table.data tr.selectable:focus-visible {
         <li><strong>Nur eine Dimension:</strong> Reale Materialien sind dreidimensional. Ein Quantenfilm sperrt Teilchen nur in einer Richtung ein, ein Quantenpunkt in allen drei.</li>
         <li><strong>Ideale Wände:</strong> Echte Potenziale sind nicht rechteckig und nicht unendlich hoch; Ladungen wechselwirken (Exzitonen), Störstellen und Wärme verbreitern die Niveaus.</li>
         <li><strong>Farbstoffe:</strong> β-Carotin landet im Modell bei 1084 nm (IR), obwohl es real bei 450–480 nm (blau) absorbiert. Der Trend „längerer Kasten → langwelliger“ stimmt, die absoluten Zahlen nicht.</li>
-        <li><strong>Atome:</strong> E<sub>n</sub> = −13,6 eV·Z²/n² liefert das grobe Spektrum; Feinstruktur, Relativität und Kernmasse erklären die kleinen Abweichungen (z. B. 468,8 nm vs. 468,6 nm bei He⁺).</li>
+        <li><strong>Atome:</strong> E<sub>n</sub> = −13,6 eV·Z²/n² liefert Näherungswerte. Ein Teil der Abweichung zu Referenzdaten entsteht, weil diese meist Wellenlängen in Luft angeben, die Rechnung aber Vakuumwerte liefert; reduzierte Masse und Feinstruktur korrigieren zusätzlich, wobei relativistische Beiträge von etwa 10⁻⁵ nicht die Hauptursache sind.</li>
         <li><strong>Tunneleffekt:</strong> Die einfache Formel gilt für eine rechteckige Barriere und ein Teilchen mit scharfer Energie; in echten Bauteilen gibt es Streuung und Wechselwirkungen.</li>
       </ul>
     </div>
@@ -4058,9 +4058,11 @@ table.data tr.selectable:focus-visible {
         </table>
       </div>
       <p class="note">
-        Theorie: λ = h·c / ΔE mit ΔE = 13,6 eV·(1/2² − 1/n²). Die Grafikwerte sind die bekannten
-        Lehrbuch-Wellenlängen der Wasserstofflinien; die kleine Differenz von etwa 0,1 nm stammt von der
-        13,6-eV-Näherung (exakt: 13,606 eV). Die Tabelle ist anklickbar: jede Zeile wählt den Übergang aus.
+        Theorie: λ = h·c / ΔE mit ΔE = 13,6 eV·(1/2² − 1/n²). Die Referenzwerte sind Wellenlängen in Luft,
+        die Rechnung liefert Vakuumwerte: Der Unterschied beträgt etwa 0,03 %, also rund 0,2 nm bei 656 nm.
+        13,606 eV erklärt die Abweichung nicht: Damit ergäbe sich für Hα etwa 656,1 nm. Die reduzierte
+        Proton-Elektron-Masse ändert die Werte um etwa 0,05 %; Feinstruktur und relativistische Korrekturen
+        liegen bei etwa 10⁻⁵. Die Tabelle ist anklickbar: jede Zeile wählt den Übergang aus.
       </p>
     </div>
   </details>
@@ -4740,10 +4742,11 @@ table.data tr.selectable:focus-visible {
         </table>
       </div>
       <p class="note">
-        Theorie mit E<sub>n</sub> = −13,6 eV · Z²/n² berechnet; Experimentwerte gerundet aus
-        Aufgabe 5c. Die kleine systematische Abweichung kommt vor allem von der
-        <strong>reduzierten Masse</strong> (Kern bewegt sich mit) und von relativistischen
-        Korrekturen – beide sind im einfachen Bohr-Modell nicht enthalten.
+        Die Theorie verwendet E<sub>n</sub> = −13,6 eV · Z²/n² und liefert Vakuum-Wellenlängen;
+        Referenzwerte werden üblicherweise in Luft angegeben und sind gerundet. Der Unterschied zwischen
+        Luft und Vakuum kann bei sichtbaren Linien einen Teil der Abweichung erklären. Die reduzierte Masse
+        korrigiert die Energien zusätzlich (bei Wasserstoff etwa 0,05 %, bei He⁺ weniger); Feinstruktur und
+        relativistische Korrekturen liegen etwa bei 10⁻⁵ und sind nicht die Hauptursache der Tabellenabweichung.
       </p>
     </div>
   </details>

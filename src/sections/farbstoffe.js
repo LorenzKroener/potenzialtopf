@@ -20,9 +20,9 @@
 
   const VIS_MIN = 380;
   const VIS_MAX = 750;
-  const E_ION = 13.6;          // eV · Z²  (Lehrbuchwert)
+  const E_ION = 13.6;          // eV · Z² (Näherung)
 
-  /* ── Datenbasis Farbstoffe (Lehrbuch) ─────────────────────────── */
+  /* ── Datenbasis Farbstoffe ───────────────────────────────────── */
   const DYES = [
     {
       id: 'carotin', name: 'β-Carotin', k: 11,

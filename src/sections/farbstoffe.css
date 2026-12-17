@@ -100,7 +100,7 @@
   flex: none;
 }
 
-/* Sichtbare Spektrallinien (Teil B) */
+/* Sichtbare Spektrallinien */
 .fs-vis-list {
   display: flex;
   flex-wrap: wrap;

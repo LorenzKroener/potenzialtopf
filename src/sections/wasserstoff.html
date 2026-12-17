@@ -22,10 +22,12 @@
       <div class="deep-body">
         <p>
           Im unendlich hohen linearen Potenzialtopf wachsen die Energiestufen mit n² – das erklärt diskrete
-          Spektren, aber nicht die des Wasserstoffatoms. Sein Elektron spürt das Coulombpotenzial
-          V(r) ∝ −1/r des Protons. Die Schrödinger-Gleichung liefert dort die Stufen
-          E<sub>n</sub> = −13,6 eV / n², die sich nach oben bei E = 0 eV (Ionisationsgrenze) häufen.
-          Übergänge zwischen ihnen erzeugen die Lyman-, Balmer- und Paschen-Serie.
+          Spektren, aber nicht die des Wasserstoffatoms. Dieses ist dreidimensional: Sein Elektron spürt
+          das kugelsymmetrische Coulomb-Zentralpotenzial V(r) ∝ −1/r des Protons. Die Schrödinger-Gleichung
+          liefert die Energien E<sub>n</sub> = −13,6 eV / n²; ohne Feinstruktur besitzt jede n-Schale n²
+          räumliche Zustände gleicher Energie. Das Diagramm zeigt nur den Radialverlauf entlang des Abstands r,
+          nicht die vollständige räumliche Elektronenverteilung. Die Energien häufen sich bei E = 0 eV
+          (Ionisationsgrenze); Übergänge erzeugen die Lyman-, Balmer- und Paschen-Serie.
         </p>
       </div>
     </details>
@@ -79,7 +81,7 @@
         <div class="card-title"><span class="dot amber"></span>Kennwerte</div>
         <div class="metric-grid">
           <div class="metric">
-            <div class="k">Übergang n → m</div>
+            <div class="k">Emission n → m</div>
             <div class="v accent" id="h-m-trans">3 → 2</div>
             <div class="s" id="h-m-trans-sub">Emission (Elektron fällt nach unten)</div>
           </div>
@@ -119,10 +121,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Die negative Energie ist wie ein Ball in einer Grube: Je tiefer er liegt (je negativer E), desto mehr Energie muss man aufwenden, um ihn bis an den Rand (E = 0) zu heben. Dort ist das Elektron frei – die Ionisationsgrenze. Noch bildlicher: ein Konto im Minus, das erst auf null gebracht werden muss, bevor man etwas ausgeben kann.</p>
   </div>
 
   <div class="card h-spec-card">
@@ -213,9 +211,6 @@
           Ionisationsgrenze – dort ist das Elektron frei. Je tiefer der Sprung (kleineres m), desto größer ΔE
           und desto kürzer die Wellenlänge.
         </div>
-        <div class="analogy">
-          <p><strong>Bildlich gesprochen:</strong> Die Energieleiter E<sub>n</sub> = −13,6 eV/n² ist wie eine Treppe, deren Stufen nach oben immer schmaler werden. Die höchsten Sprossen liegen so dicht beieinander, dass sie sich der obersten Grenze – frei bei E = 0 – immer mehr annähern.</p>
-        </div>
       </div>
 
       <ol class="steps">
@@ -293,19 +288,15 @@
     </div>
   </div>
 
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Ein Energiesprung ist wie eine Tonhöhe: Großer Sprung = hohe Frequenz = kurze Wellenlänge (blau bis UV), kleiner Sprung = tiefe Frequenz = lange Wellenlänge (rot bis IR). Und die Spektrallinien sind wie ein Fingerabdruck oder Barcode – daran erkennt man das Element, weil jedes Atom nur seine eigenen Sprünge zulässt.</p>
-  </div>
-
   <!-- ── Vertiefung: Balmer-Tabelle & Formeln ─────────────────── -->
   <details class="fold">
-    <summary>Balmer-Serie: Theorie &amp; Lehrbuch<span class="fold-hint">aufklappen</span></summary>
+    <summary>Balmer-Serie: Formel &amp; Referenzwerte<span class="fold-hint">aufklappen</span></summary>
     <div class="fold-body">
       <div class="table-wrap">
         <table class="data h-balmer-table">
           <thead>
             <tr>
-              <th>Übergang n → 2</th>
+              <th>Emission n → 2</th>
               <th class="num">ΔE (eV)</th>
               <th class="num">λ Theorie (nm)</th>
               <th class="num">λ Grafik (nm)</th>
@@ -316,9 +307,11 @@
         </table>
       </div>
       <p class="note">
-        Theorie: λ = h·c / ΔE mit ΔE = 13,6 eV·(1/2² − 1/n²). Die Grafikwerte sind die bekannten
-        Lehrbuch-Wellenlängen der Wasserstofflinien; die kleine Differenz von etwa 0,1 nm stammt von der
-        13,6-eV-Näherung (exakt: 13,606 eV). Die Tabelle ist anklickbar: jede Zeile wählt den Übergang aus.
+        Theorie: λ = h·c / ΔE mit ΔE = 13,6 eV·(1/2² − 1/n²). Die Referenzwerte sind Wellenlängen in Luft,
+        die Rechnung liefert Vakuumwerte: Der Unterschied beträgt etwa 0,03 %, also rund 0,2 nm bei 656 nm.
+        13,606 eV erklärt die Abweichung nicht: Damit ergäbe sich für Hα etwa 656,1 nm. Die reduzierte
+        Proton-Elektron-Masse ändert die Werte um etwa 0,05 %; Feinstruktur und relativistische Korrekturen
+        liegen bei etwa 10⁻⁵. Die Tabelle ist anklickbar: jede Zeile wählt den Übergang aus.
       </p>
     </div>
   </details>
@@ -367,6 +360,17 @@
         </div>
         <p class="note">Radius und Frequenz werden für denselben n berechnet. Deshalb kann eine einzelne Wahl von n nicht zugleich beliebige Referenzwerte für beide Größen reproduzieren.</p>
       </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 04 · Wasserstoffatom<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Bei n = 3 → m = 2: Ist das Absorption oder Emission, und wie groß ist ΔE ungefähr?<p class="note"><strong>Lösung:</strong> Es ist Emission. ΔE = 13,6 eV·(1/2² − 1/3²) ≈ 1,89 eV.</p></li>
+        <li>Warum zeigt das Potenzialdiagramm nur einen Ausschnitt der dreidimensionalen Physik?<p class="note"><strong>Lösung:</strong> Es zeigt V(r) entlang des Abstands vom Kern, also den Radialverlauf, nicht die vollständige räumliche Elektronenverteilung.</p></li>
+        <li>Wie viele räumliche Zustände gehören im idealen Wasserstoffmodell zur Schale n = 3?<p class="note"><strong>Lösung:</strong> n² = 9 Zustände, ohne Berücksichtigung des Elektronenspins.</p></li>
+      </ol>
     </div>
   </details>
 </section>

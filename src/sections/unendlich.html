@@ -21,7 +21,7 @@
       <div class="deep-body">
         <p>
           Ein Elektron der Masse m<sub>e</sub> ist zwischen zwei unendlich hohen Wänden bei x = 0 und x = L gefangen.
-          Seine Energien wachsen mit dem Quadrat der Hauptquantenzahl: E<sub>n</sub> = E<sub>1</sub>·n².
+          Seine Energien wachsen mit dem Quadrat der Quantenzahl n: E<sub>n</sub> = E<sub>1</sub>·n².
           Die Wellenfunktionen sind stehende Wellen mit festen Knoten und Bäuchen. Variiere Topflänge, Zustand
           und Darstellung – und untersuche die Photonenübergänge zwischen den Niveaus.
         </p>
@@ -32,9 +32,10 @@
   <div class="analogy">
     <p>
       <span class="analogy-kicker">Bildlich gesprochen</span>
-      Eine kurze Saite klingt hoch, eine längere Saite tiefer – genau wie hier: Je schmaler der Kasten L,
-      desto höher liegt schon die unterste Stufe E₁ (E₁ ∝ 1/L²). Eine doppelt so lange Saite schwingt
-      langsamer und hat nur noch ein Viertel der Grundenergie.
+      Bei einer Saite halbiert doppelte Länge die Grundfrequenz. Für Licht gilt E<sub>Photon</sub> = h·c/λ,
+      also E ∝ 1/λ; beim Elektron im Kasten gilt dagegen E ∝ 1/λ² und E₁ ∝ 1/L². Deshalb viertelt sich
+      E₁, wenn L verdoppelt wird. Die Saite veranschaulicht mögliche Schwingungsmuster, nicht die
+      Energieskalierung der Materiewelle.
     </p>
   </div>
 
@@ -111,7 +112,7 @@
             <input type="range" id="un-L" min="0.2" max="3" step="0.01" value="1">
           </div>
           <div class="control">
-            <label id="un-n-label">Hauptquantenzahl n</label>
+            <label id="un-n-label">Quantenzahl n</label>
             <div class="seg un-seg" id="un-n-seg" role="group" aria-labelledby="un-n-label">
               <button type="button" class="seg-btn active" data-n="1">1</button>
               <button type="button" class="seg-btn" data-n="2">2</button>
@@ -239,15 +240,6 @@
           <strong>Faustregel:</strong> E₁ ≈ 0,376 eV / (L in nm)². Ein doppelt so breiter Kasten viertelt die
           Grundenergie – und ein doppelt so großer Sprung halbiert die Wellenlänge des Photons.
         </div>
-        <div class="analogy">
-          <p>
-            <span class="analogy-kicker">Bildlich gesprochen</span>
-            Denk an ein Seil, das an beiden Enden festgehalten wird: Du kannst es nur so schwingen lassen, dass
-            an den Griffen ein Knoten sitzt. Deshalb passen in die Länge L nur ganze Halbwellen (λₙ/2) – beim
-            Grundzustand eine, beim Zustand n genau n Stück. Alles dazwischen würde an den Wänden nicht auf
-            null enden und ist nicht erlaubt.
-          </p>
-        </div>
       </div>
 
       <ol class="steps">
@@ -302,7 +294,7 @@
         <li class="step">
           <span class="step-no">5</span>
           <div class="step-main">
-            <h4>Energiesprung des Übergangs n → m</h4>
+            <h4>Energieabstand zwischen den Niveaus m und n</h4>
             <div class="eq">
               <div class="eq-line">ΔE = E<sub>n</sub> − E<sub>m</sub> = E₁ · (n² − m²)</div>
               <div class="eq-line">= <span class="n" id="un-k-dEplug">0,376 eV · (5² − 2²)</span> = <span class="n" id="un-k-EhiPlug">9,395 eV</span> − <span class="n" id="un-k-EloPlug">1,505 eV</span></div>
@@ -336,16 +328,6 @@
       </ol>
     </div>
 
-    <div class="analogy">
-      <p>
-        <span class="analogy-kicker">Bildlich gesprochen</span>
-        Die erlaubten Energien sind wie die Sprossen einer Leiter – das Teilchen kann nur auf einer Sprosse
-        stehen, nicht zwischen zwei Sprossen. Springt es von einer höheren Sprosse n auf eine tiefere m, wird
-        die Differenz ΔE als einzelner Lichtblitz (Photon) frei. Je größer der Sprung, desto energiereicher der
-        Blitz: Ein kleiner Sprung liegt eher im sichtbaren Bereich, ein großer Sprung liefert blaues oder
-        UV-Licht mit kürzerer Wellenlänge.
-      </p>
-    </div>
   </div>
 
   <!-- ── Vertiefung: Formeln ──────────────────────────────────── -->
@@ -357,7 +339,7 @@
           E<sub>n</sub> = <span class="accent">h² / (8 m<sub>e</sub> L²)</span> · n² = E<sub>1</sub> · n²
         </div>
         <div class="formula">
-          Ψ<sub>n</sub>(x) = A<sub>n</sub> · sin(nπx / L) &nbsp; für 0 ≤ x ≤ L, &nbsp; Ψ<sub>n</sub> = 0 außerhalb
+          Ψ<sub>n</sub>(x) = A<sub>n</sub> · sin(nπx / L), &nbsp; A<sub>n</sub> = √(2/L) &nbsp; für 0 ≤ x ≤ L, &nbsp; Ψ<sub>n</sub> = 0 außerhalb
         </div>
         <div class="formula">
           λ<sub>n</sub> = 2L / n &nbsp;·&nbsp; ΔE<sub>ph</sub> = |E<sub>n</sub> − E<sub>m</sub>| = h·f = h·c / λ<sub>ph</sub>
@@ -366,8 +348,10 @@
       <p class="note">
         <strong>Stehende Welle &amp; Randbedingung:</strong> An den unendlich hohen Wänden muss Ψ(0) = Ψ(L) = 0 gelten.
         In die Topflänge L passt daher nur ein ganzzahliges Vielfaches einer Halbwelle: L = n·λ<sub>n</sub>/2, also
-        λ<sub>n</sub> = 2L/n. Ein Zustand mit Hauptquantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
-        Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte.
+        λ<sub>n</sub> = 2L/n. Ein Zustand mit Quantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
+        Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte. Die Grundenergie E<sub>1</sub>
+        ist größer als null: Wegen der räumlichen Begrenzung ist Δx endlich, daher erzwingt
+        Δx·Δp ≥ ħ/2 eine Impulsunschärfe und damit eine Nullpunktsenergie.
       </p>
     </div>
   </details>
@@ -397,9 +381,20 @@
           <li>Ψ″<sub>n</sub> = −B<sub>n</sub>²Ψ<sub>n</sub>. Gleichsetzen liefert n²π²/L² = 8π²mE/h².</li>
           <li>Damit E<sub>n</sub> = n²h²/(8mL²) – dasselbe Ergebnis wie in Weg 1.</li>
         </ol>
-        <p class="note"><strong>Zusatz (nicht im Buch):</strong> Normierung ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
+        <p class="note"><strong>Normierung:</strong> ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
       </div>
       <p>Beide Wege liefern dasselbe Ergebnis. Die Schrödingergleichung lässt sich nur in wenigen Fällen mit Schulmathematik lösen. Deshalb gibt es Simulationen – Variante 3, wie auf dieser Seite.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 01 · Unendlicher Topf<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was geschieht mit E<sub>1</sub>, wenn L verdoppelt wird?<p class="note"><strong>Lösung:</strong> E<sub>1</sub> ∝ 1/L², daher sinkt E<sub>1</sub> auf ein Viertel.</p></li>
+        <li>Warum ist die Grundenergie nicht null?<p class="note"><strong>Lösung:</strong> Die Begrenzung des Teilchens führt nach Δx·Δp ≥ ħ/2 zu einer nicht verschwindenden Impulsunschärfe und damit zu positiver kinetischer Energie.</p></li>
+        <li>Wie berechnet man die Aufenthaltswahrscheinlichkeit im Intervall [a,b]?<p class="note"><strong>Lösung:</strong> P[a,b] = ∫<sub>a</sub><sup>b</sup>|Ψ<sub>n</sub>(x)|² dx; bei Ψ<sub>n</sub> = √(2/L) sin(nπx/L) wird die Dichte über das Intervall integriert.</p></li>
+      </ol>
     </div>
   </details>
 </section>

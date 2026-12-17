@@ -20,11 +20,16 @@
       <summary>Fachlich kurz</summary>
       <div class="deep-body">
         <p>
-          Die Wände sind nur so hoch wie die Ionisierungsenergie V<sub>0</sub> des Teilchens.
+          V<sub>0</sub> bezeichnet die Tiefe des Topfs, nicht die Ionisierungsenergie. Für einen Zustand
+          mit Energie E<sub>n</sub> relativ zum Topfboden beträgt die Ionisierungsenergie V<sub>0</sub> − E<sub>n</sub>.
           Die Wellenfunktion muss an der Wand nicht verschwinden: Sie dringt in den klassisch
           verbotenen Bereich ein und fällt dort exponentiell ab. Deshalb liegen alle gebundenen
           Energien unter den Werten des unendlich hohen Topfs – je näher ein Niveau an V<sub>0</sub>
-          liegt, desto weiter reicht sein Ausläufer.
+          liegt, desto weiter reicht sein Ausläufer. Hier liegt der Energienullpunkt am Topfboden; beim
+          Wasserstoff liegt er an der Ionisationsgrenze. Mit diesem Nullpunkt gilt lokal
+          E<sub>kin</sub> = E − E<sub>pot</sub>; im Wall ist E<sub>kin</sub> &lt; 0, also ist der Bereich klassisch
+          verboten. Das beschreibt dort das exponentielle Abklingen der Materiewelle, keine klassische
+          Bewegung mit negativer kinetischer Energie.
         </p>
       </div>
     </details>
@@ -114,16 +119,7 @@
     </div>
   </div>
 
-  <div class="analogy">
-    <p>
-      <span class="analogy-kicker">Bildlich gesprochen</span>
-      Stell dir eine Kugel in einer Mulde mit endlich hohem Rand vor, die an einer Feder hängt. Sie rollt am
-      Rand nicht schlagartig exakt bis null, sondern kann ein kleines Stück am Hang hinaufsteigen, bevor sie
-      umkehrt. Genauso klingt die Welle des Elektrons an der Wand nicht abrupt ab, sondern läuft ein Stück
-      in die Wand hinein aus – und dieses Stück wird umso länger, je dichter die Energie an der Wandhöhe V₀
-      liegt.
-    </p>
-  </div>
+  <p class="note"><strong>Klassisch und quantenmechanisch:</strong> Ein klassisches Teilchen kehrt am Umkehrpunkt E<sub>pot</sub> = E um. Hinter diesem Punkt, wo E<sub>pot</sub> &gt; E, endet die Materiewelle nicht abrupt, sondern klingt in der Wand exponentiell ab.</p>
 
   <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
   <div class="sec-head">
@@ -185,7 +181,7 @@
               <div class="eq-line">= ⌈√(<span id="en-k-ratiovals">10,0 / 0,376</span>)⌉ = ⌈<span class="n" id="en-k-ratio">5,16</span>⌉</div>
               <div class="eq-res">n<sub>max</sub> = <b id="en-k-nmax">6</b> gebundene Zustände</div>
             </div>
-            <p class="step-hint" style="margin:8px 0 0">Aufrunden, weil schon der nächste halbe Wellenzug nicht mehr in den Topf passt.</p>
+            <p class="step-hint" style="margin:8px 0 0">Jedes Mal, wenn z₀ ein Vielfaches von π/2 überschreitet, kommt ein gebundener Zustand hinzu. Mindestens ein gebundener Zustand existiert immer.</p>
           </div>
         </li>
 
@@ -204,7 +200,7 @@
         <li class="step">
           <span class="step-no">4</span>
           <div class="step-main">
-            <h4>Gleichung lösen → Grundenergie E₁</h4>
+            <h4>Gleichung lösen → Grundenergie E₁ <span class="tag violet">Vertiefung</span></h4>
             <p class="step-hint">Für den Grundzustand (gerade Symmetrie) gilt <strong>z · tan z = √(z₀² − z²)</strong>. Die Lösung ist der Schnittpunkt links im Schaubild.</p>
             <div class="eq">
               <div class="eq-line">z₁ = <span class="n" id="en-k-z1plug">1,397</span></div>
@@ -232,16 +228,6 @@
     <div class="calc-foot" id="en-k-foot"></div>
   </div>
 
-  <div class="analogy">
-    <p>
-      <span class="analogy-kicker">Bildlich gesprochen</span>
-      Die erlaubten Zustände sind wie die Sprossen einer Leiter, deren oberste Sprossen über die Wandhöhe V₀
-      hinausragen – nur die Sprossen unterhalb der Wand sind wirklich gebunden. Oder wie ein Regal mit endlich
-      vielen Fächern, in die nur ganz bestimmte Schachteln passen: Ist das Regal voll, passt keine weitere
-      Schachtel mehr hinein, auch wenn die Wand noch so hoch ist.
-    </p>
-  </div>
-
   <!-- ── Vertiefung: Modell & Formeln ─────────────────────────── -->
   <details class="fold">
     <summary>Modell &amp; Formeln<span class="fold-hint">aufklappen</span></summary>
@@ -263,6 +249,17 @@
         1/κ. Im Grenzfall V<sub>0</sub> → ∞ verschwinden die Ausläufer und es ergibt sich wieder
         E<sub>n</sub> = E<sub>1</sub>·n² mit E<sub>1</sub> = h²/(8 m<sub>e</sub> L²).
       </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 02 · Endlicher Topf<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was bedeutet es, wenn z₀ ein weiteres Vielfaches von π/2 überschreitet?<p class="note"><strong>Lösung:</strong> Dann kommt ein gebundener Zustand hinzu; in einem eindimensionalen endlichen Topf gibt es mindestens einen.</p></li>
+        <li>Wie groß ist die Ionisierungsenergie des Grundzustands bei V₀ = 10,0 eV und E₁ = 0,298 eV?<p class="note"><strong>Lösung:</strong> V₀ − E₁ = 10,0 eV − 0,298 eV = 9,702 eV ≈ 9,70 eV.</p></li>
+        <li>Wie verändert sich die Wellenfunktion außerhalb des Topfs, und was bewirkt eine breitere Barriere?<p class="note"><strong>Lösung:</strong> Sie fällt exponentiell ab; eine breitere Barriere lässt die Amplitude weiter abklingen und senkt die Transmission.</p></li>
+      </ol>
     </div>
   </details>
 </section>

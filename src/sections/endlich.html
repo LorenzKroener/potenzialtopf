@@ -48,7 +48,7 @@
         <div class="metric">
           <div class="k">Gebundene Zustände</div>
           <div class="v green" id="enCount">–</div>
-          <div class="s">0 &lt; Eₙ &lt; V₀</div>
+          <div class="s" id="en-basis-note">0 &lt; Eₙ &lt; V₀</div>
         </div>
         <div class="metric">
           <div class="k">Grundenergie E₁</div>
@@ -86,6 +86,10 @@
               <button type="button" class="seg-btn active" data-mode="psi">Ψ</button>
               <button type="button" class="seg-btn" data-mode="psi2">|Ψ|²</button>
             </div>
+            <div class="seg" id="enBasis" role="group" aria-label="Energienullpunkt">
+              <button type="button" class="seg-btn active" data-basis="bottom">Topfboden: 0 eV</button>
+              <button type="button" class="seg-btn" data-basis="book">Buch: Außen = 0 eV</button>
+            </div>
             <button type="button" class="btn" id="enHigh" title="Grenzfall: sehr hohe Wand">V₀ → 20 eV</button>
           </div>
         </div>
@@ -98,7 +102,7 @@
             <thead>
               <tr>
                 <th>n</th>
-                <th class="num">E<sub>n</sub> in eV</th>
+                <th class="num" id="en-energy-heading">E<sub>n</sub> in eV</th>
                 <th class="num">E<sub>n</sub>/V<sub>0</sub></th>
               </tr>
             </thead>

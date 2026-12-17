@@ -1,0 +1,56 @@
+<section class="tab-panel" id="panel-uebungen">
+  <div class="panel-head">
+    <h2>Übungsaufgaben · Quantenphysik</h2>
+    <div class="intro">
+      <div class="intro-kicker">Selbst prüfen · mit Lösungen</div>
+      <p class="intro-lead">Sechs Aufgaben führen vom unendlichen Potenzialtopf über Spektrallinien und Tunneleffekt bis zum Rydbergatom. Rechne zuerst selbst und klappe dann den Lösungsweg auf.</p>
+      <p class="intro-analogy"><strong>Arbeitsweise:</strong> Skizziere zuerst das Modell, notiere die passende Formel mit Einheiten und setze erst danach Zahlen ein. Die Rechner sind Plausibilitätskontrollen, kein Ersatz für den Rechenweg.</p>
+    </div>
+  </div>
+
+  <div class="exercise-grid">
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot"></span>01 · Unendlicher Topf</div>
+      <p>Ein Elektron ist in einem eindimensionalen Topf der Länge L = 1,00 nm eingeschlossen. Bestimme E₁ und E₂. Wie viele Knoten besitzt Ψ₂ im Inneren?</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>E₁ = 0,376 eV·nm²/(1,00 nm)² = <strong>0,376 eV</strong>. E₂ = 2²E₁ = <strong>1,504 eV</strong>. Ψ₂ = √(2/L) sin(2πx/L) hat einen inneren Knoten bei x = L/2 = 0,50 nm.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot amber"></span>02 · Spektrallinie zuordnen</div>
+      <p>Eine Linie hat λ = 93,8 nm. Prüfe, ob sie zur Lyman-Serie gehört, und schätze das obere Niveau n. Ändere m, um Balmer und Paschen zu vergleichen.</p>
+      <div class="controls">
+        <div class="control"><label for="ex2-m">Serie (unteres Niveau m)</label><select id="ex2-m"><option value="1">Lyman · m = 1</option><option value="2">Balmer · m = 2</option><option value="3">Paschen · m = 3</option></select></div>
+        <div class="control"><label for="ex2-lambda">Wellenlänge λ (nm)</label><input id="ex2-lambda" type="number" min="1" step="0.1" value="93.8"></div>
+      </div>
+      <p class="exercise-result" id="ex2-result" aria-live="polite">Lyman: n ≈ 5,97, also ungefähr 6 → 1.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>1/λ = R<sub>H</sub>(1/m² − 1/n²). Umgestellt ist n = [1/m² − 1/(R<sub>H</sub>λ)]<sup>−1/2</sup>. Für m = 1 und 93,8 nm folgt n ≈ <strong>5,97</strong>; die nächstliegende Linie ist 6 → 1. Paschen-Linien liegen ungefähr zwischen 820 nm (Seriengrenze) und 1875 nm (4 → 3).</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot green"></span>03 · Endlicher Topf und Nullniveau</div>
+      <p>Ein Elektron hat E<sub>Seite</sub> = 2,0 eV über dem Topfboden; die Wandhöhe beträgt V₀ = 8,0 eV. Bestimme die Energie im Buchsystem mit E<sub>außen</sub> = 0.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>Das Nullniveau wird um V₀ verschoben: E<sub>Buch</sub> = E<sub>Seite</sub> − V₀ = 2,0 eV − 8,0 eV = <strong>−6,0 eV</strong>. Die Physik und die Energieabstände bleiben unverändert; alle Werte werden gemeinsam verschoben.</p><p>Im Tab „Endlicher Potenzialtopf“ lässt sich zwischen „Topfboden: 0 eV“ und „Buch: Außen = 0 eV“ umschalten.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot violet"></span>04 · Tunneleffekt</div>
+      <p>Warum kann ein Elektron eine Potenzialbarriere durchdringen, obwohl seine Energie kleiner als die Barrierenhöhe ist? Nenne zwei Größen, die die Transmission beeinflussen.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Erklärung</span></summary><div class="fold-body"><p>Die Wellenfunktion endet an der Barriere nicht abrupt, sondern fällt im klassisch verbotenen Bereich exponentiell ab. Ist die Barriere endlich breit, bleibt hinter ihr eine von null verschiedene Amplitude und damit eine Durchgangswahrscheinlichkeit. Eine kleinere Breite und eine kleinere Barrierenhöhe erhöhen typischerweise die Transmission.</p><p>Beim B1/B2/B3-Modell der Atombindung veranschaulichen überlappende Wellenfunktionen, wie eine gemeinsame Bindung entstehen kann.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot red"></span>05 · Wasserstoffähnliches Ion He⁺</div>
+      <p>Berechne für He⁺ den Übergang 3 → 2. Nutze E<sub>n</sub> = −13,6 eV·Z²/n² mit Z = 2 und bestimme anschließend λ.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>E₃ = −54,4/9 eV = −6,044 eV und E₂ = −54,4/4 eV = −13,6 eV. ΔE = 7,556 eV. Daher λ = 1239,84 eV·nm/7,556 eV ≈ <strong>164 nm</strong> (UV). Der He⁺-Übergang 4 → 3 liegt bei etwa <strong>469 nm</strong> im sichtbaren Bereich.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot amber"></span>06 · Rydbergatom</div>
+      <p>Der Radius wächst wie rₙ = a₀n². Berechne separat (a) den Radius bei n = 34 100 und (b) die Frequenz des benachbarten Übergangs 110 → 111.</p>
+      <div class="controls ex6-controls">
+        <div class="control"><label for="ex6-radius-n">n für den Radius</label><input id="ex6-radius-n" type="number" min="1" max="100000" value="34100"></div>
+        <div class="control"><label for="ex6-frequency-n">n → n+1 für die Frequenz</label><input id="ex6-frequency-n" type="number" min="1" max="100000" value="110"></div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><div class="k">Radius rₙ</div><div class="v accent" id="ex6-radius-result">–</div></div>
+        <div class="metric"><div class="k">Frequenz f</div><div class="v amber" id="ex6-frequency-result">–</div></div>
+      </div>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>(a) r₃₄₁₀₀ = a₀·34100² ≈ <strong>6,15 cm</strong>. (b) ΔE = 13,6 eV(1/110² − 1/111²); f = ΔE/h ≈ <strong>4,88 GHz</strong>. Das sind zwei unabhängige Beispielzustände – Radius und Frequenz werden nicht aus demselben n berechnet.</p><p>Der Radius wächst quadratisch mit n; die Frequenz benachbarter Übergänge nimmt für große n stark ab. Die Frequenz kann damit im Mikrowellen- oder Radiobereich liegen.</p></div></details>
+    </article>
+  </div>
+</section>

@@ -136,6 +136,37 @@
     </p>
   </div>
 
+  <div class="card h-coulomb-card">
+    <div class="card-title"><span class="dot violet"></span>Coulombpotenzial und s-Wahrscheinlichkeit</div>
+    <p class="note">Das Proton zieht das Elektron mit V(r) = −e²/(4πε₀r) an. Für die s-Zustände markieren die Schnittpunkte von V(r) und E<sub>n</sub> die klassischen Umkehrpunkte: in Bohr-Radien bei x = 2, 8 und 18 für n = 1, 2 und 3.</p>
+    <div class="h-coulomb-graphs">
+      <div id="h-coulomb-potential" aria-label="Coulombpotenzial mit Energieniveaus und Umkehrpunkten"></div>
+      <div id="h-coulomb-probability" aria-label="Radiale Aufenthaltswahrscheinlichkeit der s-Zustände"></div>
+    </div>
+    <p class="note">Die s-Wahrscheinlichkeitsdichten zeigen für n = 2 einen radialen Knoten bei x = 2 und für n = 3 zwei Knoten bei x ≈ 1,90 und 7,10. x = r/a₀ ist der Abstand in Bohr-Radien. Es handelt sich um radiale Wahrscheinlichkeitsdichte, nicht um eine klassische Bahn.</p>
+  </div>
+
+  <div class="card h-series-check">
+    <div class="card-title"><span class="dot amber"></span>Wellenlängen-Prüfer · zu welcher Serie gehört die Linie?</div>
+    <div class="controls h-check-controls">
+      <div class="control">
+        <label for="h-check-series">Serie</label>
+        <select id="h-check-series">
+          <option value="1">Lyman (m = 1)</option>
+          <option value="2">Balmer (m = 2)</option>
+          <option value="3">Paschen (m = 3)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="h-check-lambda">Gemessene Wellenlänge λ (nm)</label>
+        <input id="h-check-lambda" type="number" min="1" step="0.1" value="93.8">
+      </div>
+      <button type="button" class="btn primary" id="h-check-button">Prüfen</button>
+    </div>
+    <p class="note" id="h-check-result" aria-live="polite">Für Lyman mit λ = 93,8 nm ergibt sich n ≈ 5,97 – also ungefähr der Übergang 6 → 1.</p>
+    <p class="note">Umkehrung der Rydberg-Formel: n = [1/m² − 1/(R<sub>H</sub>λ)]<sup>−1/2</sup>, R<sub>H</sub> = 1,097·10⁷ m⁻¹. Eine Serie ist nur möglich, wenn n &gt; m und der Ausdruck unter der Wurzel positiv ist. Die Paschen-Serie liegt zwischen rund 820 nm (Seriengrenze) und 1875 nm (4 → 3).</p>
+  </div>
+
   <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
   <div class="sec-head">
     <span class="sec-no">2</span>
@@ -308,6 +339,34 @@
         von m nach n. Serien: Lyman (m = 1, UV), Balmer (m = 2, sichtbar), Paschen (m = 3, IR).
         R<sub>H</sub>·h·c ≈ 13,6 eV.
       </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Rydberg-Konstante aus dem Bohr-Modell herleiten<span class="fold-hint">Herleitung</span></summary>
+    <div class="fold-body derivation">
+      <div class="card">
+        <ol>
+          <li>Coulombkraft liefert die Zentripetalkraft: mv²/r = e²/(4πε₀r²).</li>
+          <li>Bohr-Bedingung: mvr = nħ. Damit r<sub>n</sub> = 4πε₀ħ²n²/(me²) = a₀n².</li>
+          <li>Einsetzen in E = ½mv² − e²/(4πε₀r) ergibt E<sub>n</sub> = −me⁴/[2(4πε₀)²ħ²]·1/n² = −13,6 eV/n².</li>
+          <li>Für einen Übergang n → m gilt ΔE = 13,6 eV·(1/m² − 1/n²) = hc/λ.</li>
+          <li>Also 1/λ = R<sub>H</sub>(1/m² − 1/n²), mit R<sub>H</sub> = 13,6 eV/(hc) ≈ 1,097·10⁷ m⁻¹.</li>
+        </ol>
+        <p>Die Spektrallinien messen somit die Energiedifferenzen. Eine gemeinsame Konstante R<sub>H</sub> beschreibt die Lyman-, Balmer- und Paschen-Serien.</p>
+      </div>
+      <div class="card">
+        <h4>Rydbergatom: Radius und benachbarte Linien</h4>
+        <p>Für hohe n wird r<sub>n</sub> = a₀n² groß. Benachbarte Niveaus liegen nahe beieinander; ν = (E<sub>n+1</sub> − E<sub>n</sub>)/h kann dadurch in den Radiofrequenzbereich fallen.</p>
+        <div class="controls h-ryd-controls">
+          <div class="control"><label for="h-ryd-n">Hauptquantenzahl n <span class="val" id="h-ryd-n-value">1105</span></label><input id="h-ryd-n" type="range" min="100" max="40000" step="1" value="1105"></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><div class="k">Radius rₙ</div><div class="v accent" id="h-ryd-radius">–</div></div>
+          <div class="metric"><div class="k">Frequenz n → n+1</div><div class="v amber" id="h-ryd-frequency">–</div></div>
+        </div>
+        <p class="note">Radius und Frequenz werden für denselben n berechnet. Deshalb kann eine einzelne Wahl von n nicht zugleich beliebige Referenzwerte für beide Größen reproduzieren.</p>
+      </div>
     </div>
   </details>
 </section>

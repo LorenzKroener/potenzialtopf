@@ -1,0 +1,26 @@
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.exercise-card { min-width: 0; }
+.exercise-card > p { color: var(--muted); }
+.exercise-card .controls { margin: 14px 0; }
+.exercise-card input[type="number"] { width: 100%; }
+.exercise-result {
+  padding: 10px 12px;
+  border: 1px solid var(--role-b-line);
+  border-radius: var(--radius-sm);
+  background: var(--role-b-bg);
+  color: var(--role-b);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.ex6-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.exercise-card .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .exercise-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .ex6-controls { grid-template-columns: minmax(0, 1fr); }
+}

@@ -30,6 +30,8 @@
 
   const state = { series: 'balmer', nHigh: 3, ion: false };
   let els = null;
+  const RYDBERG = 1.097e7;
+  const A0 = 5.29177210903e-11;
 
   /* ── Zahlen- und Farbhelfer ─────────────────────────────────── */
   function fmtDec(v, d) {
@@ -102,6 +104,114 @@
       ion: false, s: s, m: s.m, n: n,
       dE: deltaE(n, s.m), lam: lambdaOf(n, s.m), color: s.color, selN: n
     };
+  }
+
+  function drawCoulombGraphs() {
+      const potential = els.root.querySelector('#h-coulomb-potential');
+      const probability = els.root.querySelector('#h-coulomb-probability');
+      if (!potential || !probability) return;
+      const W = 500, H = 260, left = 48, right = 18, top = 20, bottom = 40;
+      const x = value => left + value / 20 * (W - left - right);
+      const y = value => top + (1 - (value + 14) / 15) * (H - top - bottom);
+      const levels = [1, 2, 3].map(n => ({ n, E: -13.6 / (n * n), turn: 2 * n * n }));
+      let path = '';
+      for (let i = 0; i <= 160; i++) {
+        const r = 0.6 + i * (19.4 / 160);
+        path += (i ? ' L' : 'M') + x(r).toFixed(1) + ' ' + y(-27.2 / r).toFixed(1);
+      }
+      let marks = '';
+      levels.forEach(({ n, E, turn }) => {
+        marks += '<line x1="' + x(0).toFixed(1) + '" y1="' + y(E).toFixed(1) +
+          '" x2="' + x(20).toFixed(1) + '" y2="' + y(E).toFixed(1) +
+          '" stroke="' + ['#38bdf8','#fbbf24','#a78bfa'][n - 1] + '" stroke-dasharray="5 4"/>' +
+          '<line x1="' + x(turn).toFixed(1) + '" y1="' + y(E).toFixed(1) +
+          '" x2="' + x(turn).toFixed(1) + '" y2="' + y(0).toFixed(1) +
+          '" stroke="#94a3b8" stroke-dasharray="3 4"/>' +
+          '<circle cx="' + x(turn).toFixed(1) + '" cy="' + y(E).toFixed(1) +
+          '" r="4" fill="' + ['#38bdf8','#fbbf24','#a78bfa'][n - 1] + '"/>' +
+          '<text x="' + x(turn).toFixed(1) + '" y="' + (y(0) + 17).toFixed(1) +
+          '" text-anchor="middle">x=' + turn + '</text>' +
+          '<text x="' + (x(20) - 3).toFixed(1) + '" y="' + (y(E) - 5).toFixed(1) +
+          '" text-anchor="end">E' + n + '</text>';
+      });
+      let ticks = '';
+      [0, 5, 10, 15, 20].forEach(t => {
+        ticks += '<line x1="' + x(t) + '" y1="' + y(-14) + '" x2="' + x(t) +
+          '" y2="' + (y(-14) + 4) + '" stroke="#94a3b8"/><text x="' + x(t) +
+          '" y="' + (H - 12) + '" text-anchor="middle">' + t + '</text>';
+      });
+      potential.innerHTML = '<svg viewBox="0 0 500 260" role="img" aria-label="Coulombpotenzial, drei Energieniveaus und Umkehrpunkte">' +
+        '<line x1="' + left + '" y1="' + y(-14) + '" x2="' + x(20) + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
+        '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
+        '<text x="8" y="16">E / eV</text><text x="480" y="250" text-anchor="end">r/a₀</text>' +
+        '<path d="' + path + '" fill="none" stroke="#34d399" stroke-width="2.5"/>' + marks + ticks + '</svg>';
+
+      const PW = 500, PH = 220, pl = 42, pr = 14, pt = 18, pb = 36;
+      const px = v => pl + v / 25 * (PW - pl - pr);
+      const py = v => pt + (1 - v / 0.65) * (PH - pt - pb);
+      const densities = [
+        { n: 1, color: '#38bdf8', p: r => 4 * r * r * Math.exp(-2 * r) },
+        { n: 2, color: '#fbbf24', p: r => r * r * (2 - r) * (2 - r) * Math.exp(-r) / 8 },
+        { n: 3, color: '#a78bfa', p: r => 4 * r * r * Math.pow(27 - 18 * r + 2 * r * r, 2) * Math.exp(-2 * r / 3) / 19683 }
+      ];
+      let densityPaths = '';
+      densities.forEach(d => {
+        let dpath = '';
+        for (let i = 0; i <= 250; i++) {
+          const r = i / 10;
+          dpath += (i ? ' L' : 'M') + px(r).toFixed(1) + ' ' + py(d.p(r)).toFixed(1);
+        }
+        densityPaths += '<path d="' + dpath + '" fill="none" stroke="' + d.color + '" stroke-width="2"/>';
+      });
+      probability.innerHTML = '<svg viewBox="0 0 500 220" role="img" aria-label="Radiale Wahrscheinlichkeitsdichten der 1s-, 2s- und 3s-Zustände mit radialen Knoten">' +
+        '<line x1="' + pl + '" y1="' + py(0) + '" x2="' + px(25) + '" y2="' + py(0) + '" stroke="#64748b"/>' +
+        '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + py(0) + '" stroke="#64748b"/>' +
+        '<text x="7" y="15">P(x)</text><text x="480" y="210" text-anchor="end">x = r/a₀</text>' +
+        densityPaths +
+        '<line x1="' + px(2) + '" y1="' + pt + '" x2="' + px(2) + '" y2="' + py(0) + '" stroke="#fbbf24" stroke-dasharray="3 4"/>' +
+        '<line x1="' + px(1.90) + '" y1="' + pt + '" x2="' + px(1.90) + '" y2="' + py(0) + '" stroke="#a78bfa" stroke-dasharray="3 4"/>' +
+        '<line x1="' + px(7.10) + '" y1="' + pt + '" x2="' + px(7.10) + '" y2="' + py(0) + '" stroke="#a78bfa" stroke-dasharray="3 4"/>' +
+        '<text x="' + (pl + 64) + '" y="15" fill="#38bdf8">1s</text><text x="' + (pl + 94) + '" y="15" fill="#fbbf24">2s</text><text x="' + (pl + 124) + '" y="15" fill="#a78bfa">3s</text></svg>';
+  }
+
+  function checkWavelength() {
+      const m = Number(els.root.querySelector('#h-check-series').value);
+      const lambdaNm = Number(els.root.querySelector('#h-check-lambda').value);
+      const result = els.root.querySelector('#h-check-result');
+      if (!Number.isFinite(lambdaNm) || lambdaNm <= 0) {
+        result.textContent = 'Bitte eine positive Wellenlänge in nm eingeben.';
+        return;
+      }
+      const invN2 = 1 / (m * m) - 1 / (RYDBERG * lambdaNm * 1e-9);
+      if (invN2 <= 0) {
+        result.textContent = 'Diese Wellenlänge liegt außerhalb der möglichen Linien dieser Serie.';
+        return;
+      }
+      const n = 1 / Math.sqrt(invN2);
+      if (!Number.isFinite(n) || n <= m) {
+        result.textContent = 'Diese Wellenlänge ergibt kein oberes Niveau n > m.';
+        return;
+      }
+      const nearest = Math.round(n);
+      const expected = 1 / (RYDBERG * (1 / (m * m) - 1 / (nearest * nearest))) * 1e9;
+      const label = m === 1 ? 'Lyman' : m === 2 ? 'Balmer' : 'Paschen';
+      result.textContent = label + ': n ≈ ' + fmtDec(n, 2) + ' (nächste ganze Zahl ' + nearest +
+        ', Linie ' + nearest + ' → ' + m + ', λ ≈ ' + fmtDec(expected, 1) + ' nm).';
+  }
+
+  function updateRydbergExample() {
+      const input = els.root.querySelector('#h-ryd-n');
+      const n = Math.round(Number(input.value));
+      els.root.querySelector('#h-ryd-n-value').textContent = String(n);
+      const radius = A0 * n * n;
+      const deltaEv = E_ION * (1 / (n * n) - 1 / ((n + 1) * (n + 1)));
+      const frequency = deltaEv * 1.602176634e-19 / 6.62607015e-34;
+      const radiusText = radius >= 0.01
+        ? fmtDec(radius * 100, 2) + ' cm'
+        : radius >= 1e-3 ? fmtDec(radius * 1e3, 2) + ' mm'
+          : fmtDec(radius * 1e6, 2) + ' µm';
+      els.root.querySelector('#h-ryd-radius').textContent = radiusText;
+      els.root.querySelector('#h-ryd-frequency').textContent = fmtSciC(frequency, 3) + ' Hz';
   }
 
   /* ── Energieniveauschema ────────────────────────────────────── */
@@ -830,6 +940,12 @@
     els.specNoteDefault = els.specNote.innerHTML;
 
     buildBalmerTable();
+    drawCoulombGraphs();
+    root.querySelector('#h-check-button').addEventListener('click', checkWavelength);
+    root.querySelector('#h-check-series').addEventListener('change', checkWavelength);
+    root.querySelector('#h-check-lambda').addEventListener('input', checkWavelength);
+    root.querySelector('#h-ryd-n').addEventListener('input', updateRydbergExample);
+    updateRydbergExample();
 
     els.segBtns.forEach(btn => {
       btn.addEventListener('click', () => {

@@ -18,3 +18,35 @@
 @media (max-width: 640px) {
   .h-spec-wrap canvas { height: 270px; }
 }
+.h-coulomb-card { margin-top: 16px; }
+.h-coulomb-graphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.h-coulomb-graphs > div {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--inset);
+}
+.h-coulomb-graphs svg { display: block; width: 100%; height: auto; overflow: visible; }
+.h-coulomb-graphs text { fill: var(--muted); font: 11px var(--sans); }
+.h-series-check { margin-top: 16px; }
+.h-check-controls {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  align-items: end;
+}
+.h-check-controls select,
+.h-check-controls input {
+  width: 100%;
+  min-height: 42px;
+}
+.h-ryd-controls { margin: 12px 0; }
+.h-ryd-controls input { width: 100%; }
+@media (max-width: 760px) {
+  .h-coulomb-graphs { grid-template-columns: minmax(0, 1fr); }
+  .h-check-controls { grid-template-columns: minmax(0, 1fr); }
+}

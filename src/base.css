@@ -510,6 +510,15 @@ select, .btn, .seg-btn {
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease, color .15s ease;
 }
+input[type="number"] {
+  font: inherit;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 8px 10px;
+  min-width: 0;
+}
 select { font-size: 13px; }
 .btn { font-size: 13px; font-weight: 600; }
 select:hover, .btn:hover, .seg-btn:hover { border-color: rgba(56, 189, 248, 0.55); }

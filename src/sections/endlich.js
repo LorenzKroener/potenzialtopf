@@ -108,7 +108,7 @@ window.BoxSections = window.BoxSections || {};
 
   /* ── Zustand ─────────────────────────────────────────────── */
   let els = null;
-  let L = 1, V0 = 10, mode = 'psi', selected = 0;
+  let L = 1, V0 = 10, mode = 'psi', basis = 'bottom', selected = 0;
   let data = null;
   let geo = null;
   let updL = null, updV = null;
@@ -124,23 +124,26 @@ window.BoxSections = window.BoxSections || {};
     const plotW = Math.max(20, w - padL - padR);
     const plotH = Math.max(20, h - padT - padB);
     const plotBottom = padT + plotH;
-    const ymax = V0 * 1.12;
+    const shift = basis === 'book' ? -V0 : 0;
+    const emin = basis === 'book' ? -V0 * 1.12 : 0;
+    const emax = basis === 'book' ? V0 * 0.12 : V0 * 1.12;
+    const ymax = emax - emin;
     const xmin = -0.26 * L, xmax = 1.26 * L;
     const X = x => padL + (x - xmin) / (xmax - xmin) * plotW;
-    const Y = e => plotBottom - (e / ymax) * plotH;
-    geo = { padL, padT, plotW, plotH, plotBottom, ymax, X, Y };
+    const Y = e => plotBottom - ((e - emin) / ymax) * plotH;
+    geo = { padL, padT, plotW, plotH, plotBottom, emin, emax, ymax, X, Y };
 
     const states = data.states;
-    const x0 = X(0), xL = X(L), y0 = Y(0), yV = Y(V0);
+    const x0 = X(0), xL = X(L), y0 = Y(shift), yV = Y(V0 + shift);
 
     /* 1 ─ Gitter */
     const step = niceStep(ymax, 5);
     ctx.save();
     ctx.font = MONO;
     ctx.textBaseline = 'middle';
-    for (let e = 0; e <= ymax + 1e-9; e += step) {
+    for (let e = Math.ceil(emin / step) * step; e <= emax + 1e-9; e += step) {
       const y = Y(e);
-      if (e > 0) {
+      if (Math.abs(e) > 1e-9) {
         ctx.strokeStyle = 'rgba(148,163,184,0.09)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -158,8 +161,9 @@ window.BoxSections = window.BoxSections || {};
     /* 2 ─ klassisch verbotene Bereiche (außerhalb des Topfs, unterhalb V0) */
     ctx.save();
     ctx.beginPath();
-    ctx.rect(X(xmin), yV, x0 - X(xmin), y0 - yV);
-    ctx.rect(xL, yV, X(xmax) - xL, y0 - yV);
+    const shadeTop = Math.min(yV, y0), shadeHeight = Math.abs(y0 - yV);
+    ctx.rect(X(xmin), shadeTop, x0 - X(xmin), shadeHeight);
+    ctx.rect(xL, shadeTop, X(xmax) - xL, shadeHeight);
     ctx.fillStyle = 'rgba(251,191,36,0.05)';
     ctx.fill();
     ctx.clip();
@@ -189,7 +193,7 @@ window.BoxSections = window.BoxSections || {};
     ctx.clip();
 
     states.forEach((st, i) => {
-      const yE = Y(st.E);
+      const yE = Y(st.E + shift);
       const sel = i === selected;
 
       // Niveau-Linie
@@ -257,8 +261,8 @@ window.BoxSections = window.BoxSections || {};
     let lastY = Infinity;
     states.forEach((st, i) => {
       const sel = i === selected;
-      const txt = 'n=' + st.n + ' · ' + fmtE(st.E) + ' eV';
-      let y = Y(st.E);
+      const txt = 'n=' + st.n + ' · ' + fmtE(st.E + shift) + ' eV';
+      let y = Y(st.E + shift);
       if (lastY - y < 12.5 && !sel) return;
       if (lastY - y < 12.5) y = lastY - 12.5;
       lastY = y;
@@ -277,7 +281,7 @@ window.BoxSections = window.BoxSections || {};
     ctx.font = MONO;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#34d399';
-    ctx.fillText('V₀ = ' + num(V0, 1) + ' eV', padL + 6, yV - 12);
+    ctx.fillText(basis === 'book' ? 'außen: 0 eV' : 'V₀ = ' + num(V0, 1) + ' eV', padL + 6, yV - 12);
 
     // Achsentitel
     ctx.font = MONO;
@@ -322,7 +326,7 @@ window.BoxSections = window.BoxSections || {};
     const rows = data.states.map((st, i) => (
       '<tr class="selectable' + (i === selected ? ' selected' : '') + '" data-i="' + i + '">' +
       '<td>' + st.n + '</td>' +
-      '<td class="num">' + fmtE(st.E) + '</td>' +
+      '<td class="num">' + fmtE(st.E + (basis === 'book' ? -V0 : 0)) + '</td>' +
       '<td class="num">' + num(st.E / V0, 3) + '</td>' +
       '</tr>'
     )).join('');
@@ -332,9 +336,16 @@ window.BoxSections = window.BoxSections || {};
   function renderMetrics() {
     const st = data.states;
     els.count.textContent = String(st.length);
-    els.E1.textContent = st.length ? fmtE(st[0].E) : '–';
-    els.E2.textContent = st.length > 1 ? fmtE(st[1].E) : '–';
+    const shift = basis === 'book' ? -V0 : 0;
+    els.E1.textContent = st.length ? fmtE(st[0].E + shift) : '–';
+    els.E2.textContent = st.length > 1 ? fmtE(st[1].E + shift) : '–';
     els.V0m.textContent = num(V0, 1);
+    els.basisNote.textContent = basis === 'book'
+      ? 'E_Buch = E_Seite − V₀ · Außen = 0 eV'
+      : '0 < Eₙ < V₀ · Topfboden = 0 eV';
+    els.energyHeading.innerHTML = basis === 'book'
+      ? 'E<sub>n</sub><sup>Buch</sup> in eV'
+      : 'E<sub>n</sub> in eV';
     els.LVal.textContent = num(L, 2) + ' nm';
     els.VVal.textContent = num(V0, 1) + ' eV';
   }
@@ -468,11 +479,14 @@ window.BoxSections = window.BoxSections || {};
       LVal: root.querySelector('#enLVal'),
       VVal: root.querySelector('#enVVal'),
       mode: root.querySelector('#enMode'),
+      basis: root.querySelector('#enBasis'),
       high: root.querySelector('#enHigh'),
       count: root.querySelector('#enCount'),
       E1: root.querySelector('#enE1'),
       E2: root.querySelector('#enE2'),
       V0m: root.querySelector('#enV0'),
+      basisNote: root.querySelector('#en-basis-note'),
+      energyHeading: root.querySelector('#en-energy-heading'),
       tbody: root.querySelector('#enTbody'),
       calcFig: root.querySelector('#en-calc-fig'),
       calcFoot: root.querySelector('#en-k-foot')
@@ -487,6 +501,14 @@ window.BoxSections = window.BoxSections || {};
       mode = btn.dataset.mode === 'psi2' ? 'psi2' : 'psi';
       els.mode.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
       draw();
+    });
+
+    els.basis.addEventListener('click', ev => {
+      const btn = ev.target.closest('.seg-btn');
+      if (!btn) return;
+      basis = btn.dataset.basis === 'book' ? 'book' : 'bottom';
+      els.basis.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderAll();
     });
 
     els.high.addEventListener('click', () => {
@@ -509,8 +531,9 @@ window.BoxSections = window.BoxSections || {};
       if (!geo || !data || !data.states.length) return;
       const r = els.canvas.getBoundingClientRect();
       const y = ev.clientY - r.top;
-      const e = (geo.plotBottom - y) / geo.plotH * geo.ymax;
-      if (e < -0.1 * geo.ymax || e > 1.1 * geo.ymax) return;
+      const shownE = geo.emin + (geo.plotBottom - y) / geo.plotH * geo.ymax;
+      const e = shownE - (basis === 'book' ? -V0 : 0);
+      if (e < -0.1 * V0 || e > 1.1 * V0) return;
       let best = -1, bd = Infinity;
       data.states.forEach((st, i) => {
         const d = Math.abs(st.E - e);

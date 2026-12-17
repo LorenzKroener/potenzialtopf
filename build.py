@@ -16,6 +16,7 @@ SECTIONS = [
     ("tunnel", "Tunneleffekt"),
     ("wasserstoff", "Wasserstoffatom"),
     ("farbstoffe", "Farbstoffe & wasserstoffähnliche Ionen"),
+    ("uebungen", "Übungsaufgaben"),
 ]
 
 shell = (SRC / "shell.html").read_text(encoding="utf-8")

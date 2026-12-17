@@ -506,6 +506,8 @@
     setOut('un-k-EloPlug', Ph.fmtNum(Eto, 3) + ' eV');
     setOut('un-de-s', fmtSci(dE * Ph.eV, 3) + ' J');
     setOut('un-k-wlPlug', '1239,8 eV·nm / ' + Ph.fmtNum(dE, 3) + ' eV');
+    setOut('un-deriv-L', fmtL(L) + ' nm');
+    setOut('un-deriv-E1', Ph.fmtNum(E1, 3) + ' eV');
 
     /* ── Skizze im Rechenweg ── */
     const LY = [0, 208, 189, 156, 110, 51];

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Potenzialtopfmodell – Interaktive Visualisierung</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Interaktive Diagramme zum eindimensionalen Potenzialtopfmodell, Tunneleffekt, Wasserstoffspektrum und Farbstoffmolekülen.">
 <style>
 /* ══════════════════════════════════════════════════════════════════
@@ -517,6 +518,15 @@ select, .btn, .seg-btn {
   padding: 7px 11px;
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+input[type="number"] {
+  font: inherit;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 8px 10px;
+  min-width: 0;
 }
 select { font-size: 13px; }
 .btn { font-size: 13px; font-weight: 600; }
@@ -1809,6 +1819,38 @@ details.fold[open] .fold-hint { display: none; }
 @media (max-width: 640px) {
   .h-spec-wrap canvas { height: 270px; }
 }
+.h-coulomb-card { margin-top: 16px; }
+.h-coulomb-graphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.h-coulomb-graphs > div {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--inset);
+}
+.h-coulomb-graphs svg { display: block; width: 100%; height: auto; overflow: visible; }
+.h-coulomb-graphs text { fill: var(--muted); font: 11px var(--sans); }
+.h-series-check { margin-top: 16px; }
+.h-check-controls {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  align-items: end;
+}
+.h-check-controls select,
+.h-check-controls input {
+  width: 100%;
+  min-height: 42px;
+}
+.h-ryd-controls { margin: 12px 0; }
+.h-ryd-controls input { width: 100%; }
+@media (max-width: 760px) {
+  .h-coulomb-graphs { grid-template-columns: minmax(0, 1fr); }
+  .h-check-controls { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ── farbstoffe ── */
 /* Modul 5 · Farbstoffe & wasserstoffähnliche Ionen */
@@ -1859,7 +1901,7 @@ details.fold[open] .fold-hint { display: none; }
 .fs-swatch-list .color-line { gap: 12px; }
 .fs-swatch-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px 14px;
   align-items: start;
 }
@@ -1978,6 +2020,42 @@ table.data tr.selectable:focus-visible {
   .fs-seg { width: 100%; }
   .fs-seg .seg-btn { flex: 1; min-width: 0; }
 }
+.fs-bond-structures { margin-top: 16px; }
+.fs-bond-structures .grid-2 { align-items: start; }
+.fs-bond-structures figure { margin: 0; }
+.fs-bond-structures svg { display: block; width: 100%; max-height: 180px; }
+.fs-bond-structures .bond-label { fill: var(--text); font: 700 25px var(--sans); }
+.fs-bond-structures .bond-caption { fill: var(--muted); font: 600 12px var(--sans); }
+.fs-bond-structures .bond-line { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.fs-bond-structures .lone-pair { fill: var(--accent2); }
+
+/* ── uebungen ── */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.exercise-card { min-width: 0; }
+.exercise-card > p { color: var(--muted); }
+.exercise-card .controls { margin: 14px 0; }
+.exercise-card input[type="number"] { width: 100%; }
+.exercise-result {
+  padding: 10px 12px;
+  border: 1px solid var(--role-b-line);
+  border-radius: var(--radius-sm);
+  background: var(--role-b-bg);
+  color: var(--role-b);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.ex6-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.exercise-card .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .exercise-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .ex6-controls { grid-template-columns: minmax(0, 1fr); }
+}
 
 </style>
 </head>
@@ -1987,13 +2065,13 @@ table.data tr.selectable:focus-visible {
   <div class="eyebrow">Physik · Quantenphysik · Kapitel 2.1</div>
   <h1>Eindimensionales<br>Potenzialtopfmodell</h1>
   <p class="lede">
-    Worum es geht, wozu der Quantentopf da ist und wo er in der Technik steckt – dazu fünf
+    Worum es geht, wozu der Quantentopf da ist und wo er in der Technik steckt – dazu sechs
     interaktive Module vom unendlich hohen Kasten über den endlichen Topf und den Tunneleffekt
     bis zum Coulombpotenzial des Wasserstoffatoms und den Farbstoffen.
   </p>
   <div class="hero-meta">
     <span class="pill"><b>Überblick</b> &amp; Anwendungen</span>
-    <span class="pill"><b>5</b> interaktive Module</span>
+    <span class="pill"><b>6</b> interaktive Module</span>
     <span class="pill"><b>interaktive</b> Diagramme</span>
     <span class="pill"><b>Ψ &amp; |Ψ|²</b> live</span>
     <span class="pill"><b>Spektrallinien</b> in Farbe</span>
@@ -2009,6 +2087,7 @@ table.data tr.selectable:focus-visible {
     <button class="tab-btn" data-tab="tunnel"><span class="tab-num">03</span> Tunneleffekt</button>
     <button class="tab-btn" data-tab="wasserstoff"><span class="tab-num">04</span> Wasserstoffatom</button>
     <button class="tab-btn" data-tab="farbstoffe"><span class="tab-num">05</span> Farbstoffe &amp; Ionen</button>
+    <button class="tab-btn" data-tab="uebungen"><span class="tab-num">06</span> Übungsaufgaben</button>
   </div>
 </nav>
 
@@ -2513,6 +2592,45 @@ table.data tr.selectable:focus-visible {
     </p>
   </div>
 
+  <div class="card model-reminder">
+    <div class="card-title"><span class="dot amber"></span>Wiederholung</div>
+    <p><strong>Stehende Welle:</strong> Eine Welle und ihre Reflexion überlagern sich zu Knoten und Bäuchen. Der Abstand benachbarter Knoten (oder Bäuche) ist <span class="formula-inline">d = λ/2</span>.</p>
+    <p><strong>Atome und Licht:</strong> Die Elektronenhülle besitzt nur bestimmte Energiezustände E<sub>n</sub>. Ein Photon wird nur bei einem passenden Energiesprung absorbiert oder emittiert: <span class="formula-inline">ΔE = E<sub>n</sub> − E<sub>m</sub> = h·f</span>.</p>
+    <p><strong>Spektren:</strong> Angeregte Atome senden helle Emissionslinien aus. Weißes Licht durch ein Gas zeigt dunkle Absorptionslinien an denselben Wellenlängen.</p>
+  </div>
+
+  <div class="card model-reminder">
+    <div class="card-title"><span class="dot green"></span>Kugel in der Schüssel · klassisches Bild</div>
+    <div class="grid-2 reminder-grid">
+      <svg class="potential-bowl" viewBox="0 0 500 210" role="img" aria-label="Parabelförmiges Potenzial, Gesamtenergie und klassisch verbotener Bereich">
+        <defs><pattern id="bowl-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--amber)" stroke-opacity=".35" stroke-width="2"/></pattern></defs>
+        <rect x="25" y="35" width="92" height="77" fill="url(#bowl-hatch)"/>
+        <rect x="383" y="35" width="92" height="77" fill="url(#bowl-hatch)"/>
+        <path d="M25 35 Q250 300 475 35" fill="none" stroke="var(--green)" stroke-width="4"/>
+        <line x1="25" y1="112" x2="475" y2="112" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="117" y1="112" x2="117" y2="145" stroke="var(--muted)" stroke-dasharray="4 4"/>
+        <line x1="383" y1="112" x2="383" y2="145" stroke="var(--muted)" stroke-dasharray="4 4"/>
+        <line x1="250" y1="25" x2="250" y2="178" stroke="var(--border)" stroke-width="1"/>
+        <circle cx="250" cy="104" r="10" fill="var(--text)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="34" y="101" fill="var(--accent)">E<tspan baseline-shift="sub">ges</tspan></text>
+        <text x="335" y="62" fill="var(--amber)">klassisch nicht erreichbar</text>
+        <text x="366" y="154" fill="var(--green)">E<tspan baseline-shift="sub">pot</tspan>(x)</text>
+        <text x="256" y="196" fill="var(--muted)">Ort x →</text>
+      </svg>
+      <p class="note">Die Schüssel zeigt E<sub>pot</sub>(x), die waagrechte Linie E<sub>ges</sub>. Ihr Abstand ist die kinetische Energie E<sub>kin</sub>. Wo E<sub>pot</sub> &gt; E<sub>ges</sub>, kommt eine klassische Kugel nicht hin. Beim Elektron steht E<sub>pot</sub> für die Anziehung durch den Kern. Zuerst vereinfachen wir die Schüssel zum Kasten mit unendlich hohen Wänden.</p>
+    </div>
+  </div>
+
+  <div class="note model-limit">
+    <strong>Merksatz · die drei Vereinfachungen</strong>
+    <ol>
+      <li>nur eine Dimension: x = 0 bis x = L,</li>
+      <li>unendlich hohe Potenzialwände an den Rändern,</li>
+      <li>E<sub>pot</sub>(x) = 0 im Kasten, also E<sub>ges</sub> = E<sub>kin</sub>.</li>
+    </ol>
+    Der unendlich hohe lineare Potenzialtopf ist ein vereinfachtes Modell für ein gebundenes Elektron.
+  </div>
+
   <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
   <div class="sec-head">
     <span class="sec-no">1</span>
@@ -2807,6 +2925,37 @@ table.data tr.selectable:focus-visible {
       </p>
     </div>
   </details>
+
+  <details class="fold">
+    <summary>Woher kommt E<sub>n</sub>? Zwei Wege<span class="fold-hint">Herleitung</span></summary>
+    <div class="fold-body derivation">
+      <div class="card">
+        <h4>Weg 1 · Stehende Wellen und de Broglie</h4>
+        <ol>
+          <li>An den Wänden ist die Nachweiswahrscheinlichkeit null: Ψ(0) = Ψ(L) = 0. Dort liegen Knoten.</li>
+          <li>In die Länge L passen ganze Halbwellen: L = n·λ<sub>n</sub>/2, also λ<sub>n</sub> = 2L/n.</li>
+          <li>de Broglie: p = h/λ, daher p<sub>n</sub> = n·h/(2L).</li>
+          <li>Im Topf ist E<sub>pot</sub> = 0 und E = E<sub>kin</sub> = p²/(2m<sub>e</sub>).</li>
+          <li>Einsetzen ergibt E<sub>n</sub> = (n·h/(2L))²/(2m<sub>e</sub>) = n²h²/(8m<sub>e</sub>L²) = E<sub>1</sub>n².</li>
+        </ol>
+        <div class="formula">L = <b id="un-deriv-L">1,00 nm</b> → E<sub>1</sub> = <b id="un-deriv-E1">0,376 eV</b></div>
+        <p class="note"><strong>Merke:</strong> „Kinetische Energie“ ist hier der Name für E<sub>ges</sub> − E<sub>pot</sub>, keine klassische Beschreibung, dass sich das Elektron wie eine Kugel bewegt (Kap. 1.4/1.5).</p>
+      </div>
+      <div class="card">
+        <h4>Weg 2 · Schrödingergleichung (Variante 1)</h4>
+        <ol>
+          <li>−(h²/(8π²m))·Ψ″(x) + E<sub>pot</sub>(x)·Ψ(x) = E·Ψ(x), also Ψ″ = (8π²m/h²)(E<sub>pot</sub> − E)Ψ.</li>
+          <li>Im Topf ist E<sub>pot</sub> = 0: Ψ″ = −(8π²mE/h²)Ψ. Die Lösungen sind Sinus oder Kosinus.</li>
+          <li>Ψ(0) = 0 schließt Kosinus aus, denn cos(0) = 1. Ansatz: Ψ<sub>n</sub>(x) = A<sub>n</sub>sin(B<sub>n</sub>x).</li>
+          <li>Ψ(L) = 0 fordert sin(B<sub>n</sub>L) = 0. Daher B<sub>n</sub>L = nπ und B<sub>n</sub> = nπ/L.</li>
+          <li>Ψ″<sub>n</sub> = −B<sub>n</sub>²Ψ<sub>n</sub>. Gleichsetzen liefert n²π²/L² = 8π²mE/h².</li>
+          <li>Damit E<sub>n</sub> = n²h²/(8mL²) – dasselbe Ergebnis wie in Weg 1.</li>
+        </ol>
+        <p class="note"><strong>Zusatz (nicht im Buch):</strong> Normierung ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
+      </div>
+      <p>Beide Wege liefern dasselbe Ergebnis. Die Schrödingergleichung lässt sich nur in wenigen Fällen mit Schulmathematik lösen. Deshalb gibt es Simulationen – Variante 3, wie auf dieser Seite.</p>
+    </div>
+  </details>
 </section>
 
 
@@ -2861,7 +3010,7 @@ table.data tr.selectable:focus-visible {
         <div class="metric">
           <div class="k">Gebundene Zustände</div>
           <div class="v green" id="enCount">–</div>
-          <div class="s">0 &lt; Eₙ &lt; V₀</div>
+          <div class="s" id="en-basis-note">0 &lt; Eₙ &lt; V₀</div>
         </div>
         <div class="metric">
           <div class="k">Grundenergie E₁</div>
@@ -2899,6 +3048,10 @@ table.data tr.selectable:focus-visible {
               <button type="button" class="seg-btn active" data-mode="psi">Ψ</button>
               <button type="button" class="seg-btn" data-mode="psi2">|Ψ|²</button>
             </div>
+            <div class="seg" id="enBasis" role="group" aria-label="Energienullpunkt">
+              <button type="button" class="seg-btn active" data-basis="bottom">Topfboden: 0 eV</button>
+              <button type="button" class="seg-btn" data-basis="book">Buch: Außen = 0 eV</button>
+            </div>
             <button type="button" class="btn" id="enHigh" title="Grenzfall: sehr hohe Wand">V₀ → 20 eV</button>
           </div>
         </div>
@@ -2911,7 +3064,7 @@ table.data tr.selectable:focus-visible {
             <thead>
               <tr>
                 <th>n</th>
-                <th class="num">E<sub>n</sub> in eV</th>
+                <th class="num" id="en-energy-heading">E<sub>n</sub> in eV</th>
                 <th class="num">E<sub>n</sub>/V<sub>0</sub></th>
               </tr>
             </thead>
@@ -3103,7 +3256,7 @@ table.data tr.selectable:focus-visible {
           Ein Quantenobjekt kann eine Barriere durchdringen, obwohl seine Energie kleiner ist als
           die Barrierenhöhe (E &lt; V<sub>0</sub>). Die Wahrscheinlichkeit dafür sinkt exponentiell
           mit der Barrierenbreite a und der Höhe V<sub>0</sub> – und steigt mit der Energie E.
-          Genau dieser Effekt ermöglicht die Ionisation von Atomen und die kovalente Bindung.
+          Der Tunneleffekt spielt unter anderem bei der Atombindung, im Rastertunnelmikroskop und in Flash-Speichern eine Rolle.
         </p>
       </div>
     </details>
@@ -3298,47 +3451,51 @@ table.data tr.selectable:focus-visible {
     <div>
       <div class="sb-kicker">Sachtext 2 · Atombindung</div>
       <h3>Sachtext 2: Atombindung – warum Atome zusammenhalten</h3>
-      <p>Derselbe Tunneleffekt erklärt, warum sich Atome zu Molekülen verbinden – und warum die sogenannte Atombindung entsteht.</p>
+      <p>Die quantenmechanische Wellenfunktion kann sich über mehrere Atomkerne erstrecken. Ihre Überlappung ist ein wichtiger Teil der Erklärung für Atombindungen.</p>
     </div>
   </div>
 
   <div class="card sb-card">
     <div class="sb-prose">
       <p>
-        Bei bestimmten Konstellationen von Elektronen in der Hülle sind Atome besonders stabil. Bei bestimmten
-        Konstellationen können Atome Elektronen <strong>„gemeinsam nutzen“</strong>.
+        Atome können besonders stabil werden, wenn ihre Elektronen eine gemeinsame Struktur bilden. Bei einer
+        kovalenten Bindung teilen sich zwei Atome Elektronendichte: Die gebundenen Elektronen gehören nicht mehr
+        eindeutig nur zu einem einzelnen Atom.
       </p>
       <p>
-        Beschrieben wird das mit dem <strong>Tunneleffekt</strong>: Zwei Elektronen, die sich je in einem
-        Potenzialtopf befinden, werden durch eine gemeinsame Wellenfunktion beschrieben. Ist Ψ im Zwischenbereich
-        ungleich null, können die Elektronen zwischen den beiden Atomen wechseln – auch wenn ihre Energie nicht
-        ausreicht, um die Potenzialbarriere zwischen den Atomen zu überwinden. Dadurch entsteht die sogenannte
-        <strong>Atombindung (kovalente Bindung)</strong>.
+        Ein vereinfachtes Modell stellt die Kerne als zwei benachbarte Potenzialtöpfe dar. Die Wellenfunktion eines
+        Elektrons klingt an einer endlichen Barriere nicht sofort auf null ab, sondern reicht mit einem exponentiell
+        kleiner werdenden Anteil hindurch. Die Atomorbitale können sich deshalb überlappen und zu gemeinsamen
+        Molekülorbitalen verbinden. In der bindenden, symmetrischen Kombination liegt die Elektronendichte zwischen
+        den Kernen; dadurch kann die Energie gegenüber getrennten Atomen sinken. So lässt sich die
+        <strong>kovalente Atombindung</strong> anschaulich verstehen.
       </p>
       <p class="note ok">
-        <strong>Merksatz:</strong> Elektronen benachbarter Atome können durch den Tunneleffekt in den Einflussbereich
-        des jeweils anderen Atoms gelangen. Dadurch entsteht die sogenannte Atombindung (kovalente Bindung).
+        <strong>Merksatz:</strong> Die ausklingenden Wellenfunktionen benachbarter Atome können überlappen.
+        Eine besetzte bindende Molekülorbitalkombination erhöht die Elektronendichte zwischen den Kernen und kann
+        so die Gesamtenergie senken. Der Tunneleffekt ist dabei ein hilfreiches Modellbild, nicht die vollständige
+        quantenchemische Theorie der Bindung.
       </p>
       <p class="note sb-hint">
-        <strong>Hinweis:</strong> Die Aufenthaltswahrscheinlichkeit außerhalb des Topfes wächst beim Tunneleffekt mit
-        zunehmender Gesamtenergie.
+        <strong>Hinweis:</strong> Wenn sich die Energie der Wandhöhe nähert, fällt die Wellenfunktion außerhalb des
+        Topfes langsamer ab – die Eindringtiefe nimmt zu. Die Gesamtwahrscheinlichkeit außerhalb hängt zusätzlich
+        von Normierung und Parametern ab.
       </p>
 
       <div class="analogy">
-        <span class="analogy-kicker">Analogie</span><strong>Hund an der Mauer:</strong> Klassisch prallt der Hund an
-        der Mauer ab, weil seine Energie nicht reicht. Quantenphysikalisch kann er mit kleiner Wahrscheinlichkeit
-        durch die Mauer tunneln – so wie in Abbildung B2.
+        <span class="analogy-kicker">Analogie</span><strong>Hund an der Mauer:</strong> Als rein bildliche Analogie
+        prallt ein klassischer Hund an der Mauer ab, wenn seine Energie nicht reicht. Abbildung B2 zeigt das
+        quantenmechanische Modell des Tunnelns – ein echter Hund tunnelt nicht messbar durch eine Mauer.
       </div>
       <div class="analogy">
-        <span class="analogy-kicker">Analogie</span><strong>Zwei Zimmer, ein Hund:</strong> Steht zwischen zwei
-        Zimmern nur eine dünne Wand, ist der Hund nicht wirklich in einem Zimmer eingesperrt. Seine
-        Aufenthaltswahrscheinlichkeit reicht durch die Wand in beide Zimmer – ähnlich wie die gemeinsame
-        Wellenfunktion zweier benachbarter Atome.
+        <span class="analogy-kicker">Analogie</span><strong>Zwei Zimmer, ein Hund:</strong> Die Zimmer stehen für
+        zwei Potenzialtöpfe; eine dünne Trennwand veranschaulicht, dass die Wellenfunktion in beide Bereiche reichen
+        kann. Das Bild ist keine Beschreibung eines realen Hundes.
       </div>
       <div class="analogy">
         <span class="analogy-kicker">Analogie</span><strong>Zwei Teiche, ein schmaler Kanal:</strong> Der Wasserspiegel
         kann auf beiden Seiten fast gleich hoch sein; trotzdem tauschen die Teiche durch den schmalen Kanal Wasser aus.
-        Genauso „teilen“ sich benachbarte Atome ihre Elektronen durch die Barriere hindurch.
+        Ähnlich kann die Elektronendichte bei benachbarten Atomen zwischen beiden Kernen verteilt sein.
       </div>
     </div>
   </div>
@@ -3515,9 +3672,9 @@ table.data tr.selectable:focus-visible {
         <p class="tu-bond-p">
           Nähern sich zwei Wasserstoffatome, bilden ihre Potenziale zwei benachbarte Töpfe, getrennt durch einen
           schmalen Wall. Reicht die Energie der Elektronen nicht über den Wall, tunneln sie dennoch hindurch:
-          Die beiden Wellenfunktionen überlappen und verschmelzen zu einer <strong>gemeinsamen, symmetrischen
-          Wellenfunktion</strong> über beide Kerne. Diese Überlappung senkt die Energie – daraus entsteht die
-          kovalente Bindung.
+          Die Atomorbitale überlappen und bilden Molekülorbitale. Die symmetrische, bindende Kombination kann die
+          Elektronendichte zwischen den Kernen erhöhen und die Energie senken. Das Doppelmuldenbild veranschaulicht
+          dies, ersetzt aber keine vollständige Berechnung der Bindung.
         </p>
         <div class="legend">
           <span><i class="green"></i>Potenzial der beiden Atomkerne</span>
@@ -3685,6 +3842,37 @@ table.data tr.selectable:focus-visible {
       Jede senkrechte Linie entspricht einem Übergang der Serie. Der Regenbogenbalken markiert den
       sichtbaren Bereich 380–750 nm; außerhalb liegen UV (λ &lt; 380 nm) und IR (λ &gt; 750 nm).
     </p>
+  </div>
+
+  <div class="card h-coulomb-card">
+    <div class="card-title"><span class="dot violet"></span>Coulombpotenzial und s-Wahrscheinlichkeit</div>
+    <p class="note">Das Proton zieht das Elektron mit V(r) = −e²/(4πε₀r) an. Für die s-Zustände markieren die Schnittpunkte von V(r) und E<sub>n</sub> die klassischen Umkehrpunkte: in Bohr-Radien bei x = 2, 8 und 18 für n = 1, 2 und 3.</p>
+    <div class="h-coulomb-graphs">
+      <div id="h-coulomb-potential" aria-label="Coulombpotenzial mit Energieniveaus und Umkehrpunkten"></div>
+      <div id="h-coulomb-probability" aria-label="Radiale Aufenthaltswahrscheinlichkeit der s-Zustände"></div>
+    </div>
+    <p class="note">Die s-Wahrscheinlichkeitsdichten zeigen für n = 2 einen radialen Knoten bei x = 2 und für n = 3 zwei Knoten bei x ≈ 1,90 und 7,10. x = r/a₀ ist der Abstand in Bohr-Radien. Es handelt sich um radiale Wahrscheinlichkeitsdichte, nicht um eine klassische Bahn.</p>
+  </div>
+
+  <div class="card h-series-check">
+    <div class="card-title"><span class="dot amber"></span>Wellenlängen-Prüfer · zu welcher Serie gehört die Linie?</div>
+    <div class="controls h-check-controls">
+      <div class="control">
+        <label for="h-check-series">Serie</label>
+        <select id="h-check-series">
+          <option value="1">Lyman (m = 1)</option>
+          <option value="2">Balmer (m = 2)</option>
+          <option value="3">Paschen (m = 3)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="h-check-lambda">Gemessene Wellenlänge λ (nm)</label>
+        <input id="h-check-lambda" type="number" min="1" step="0.1" value="93.8">
+      </div>
+      <button type="button" class="btn primary" id="h-check-button">Prüfen</button>
+    </div>
+    <p class="note" id="h-check-result" aria-live="polite">Für Lyman mit λ = 93,8 nm ergibt sich n ≈ 5,97 – also ungefähr der Übergang 6 → 1.</p>
+    <p class="note">Umkehrung der Rydberg-Formel: n = [1/m² − 1/(R<sub>H</sub>λ)]<sup>−1/2</sup>, R<sub>H</sub> = 1,097·10⁷ m⁻¹. Eine Serie ist nur möglich, wenn n &gt; m und der Ausdruck unter der Wurzel positiv ist. Die Paschen-Serie liegt zwischen rund 820 nm (Seriengrenze) und 1875 nm (4 → 3).</p>
   </div>
 
   <!-- ── 2 · So wird gerechnet ────────────────────────────────── -->
@@ -3859,6 +4047,34 @@ table.data tr.selectable:focus-visible {
         von m nach n. Serien: Lyman (m = 1, UV), Balmer (m = 2, sichtbar), Paschen (m = 3, IR).
         R<sub>H</sub>·h·c ≈ 13,6 eV.
       </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Rydberg-Konstante aus dem Bohr-Modell herleiten<span class="fold-hint">Herleitung</span></summary>
+    <div class="fold-body derivation">
+      <div class="card">
+        <ol>
+          <li>Coulombkraft liefert die Zentripetalkraft: mv²/r = e²/(4πε₀r²).</li>
+          <li>Bohr-Bedingung: mvr = nħ. Damit r<sub>n</sub> = 4πε₀ħ²n²/(me²) = a₀n².</li>
+          <li>Einsetzen in E = ½mv² − e²/(4πε₀r) ergibt E<sub>n</sub> = −me⁴/[2(4πε₀)²ħ²]·1/n² = −13,6 eV/n².</li>
+          <li>Für einen Übergang n → m gilt ΔE = 13,6 eV·(1/m² − 1/n²) = hc/λ.</li>
+          <li>Also 1/λ = R<sub>H</sub>(1/m² − 1/n²), mit R<sub>H</sub> = 13,6 eV/(hc) ≈ 1,097·10⁷ m⁻¹.</li>
+        </ol>
+        <p>Die Spektrallinien messen somit die Energiedifferenzen. Eine gemeinsame Konstante R<sub>H</sub> beschreibt die Lyman-, Balmer- und Paschen-Serien.</p>
+      </div>
+      <div class="card">
+        <h4>Rydbergatom: Radius und benachbarte Linien</h4>
+        <p>Für hohe n wird r<sub>n</sub> = a₀n² groß. Benachbarte Niveaus liegen nahe beieinander; ν = (E<sub>n+1</sub> − E<sub>n</sub>)/h kann dadurch in den Radiofrequenzbereich fallen.</p>
+        <div class="controls h-ryd-controls">
+          <div class="control"><label for="h-ryd-n">Hauptquantenzahl n <span class="val" id="h-ryd-n-value">1105</span></label><input id="h-ryd-n" type="range" min="100" max="40000" step="1" value="1105"></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><div class="k">Radius rₙ</div><div class="v accent" id="h-ryd-radius">–</div></div>
+          <div class="metric"><div class="k">Frequenz n → n+1</div><div class="v amber" id="h-ryd-frequency">–</div></div>
+        </div>
+        <p class="note">Radius und Frequenz werden für denselben n berechnet. Deshalb kann eine einzelne Wahl von n nicht zugleich beliebige Referenzwerte für beide Größen reproduzieren.</p>
+      </div>
     </div>
   </details>
 </section>
@@ -4071,6 +4287,7 @@ table.data tr.selectable:focus-visible {
               <div class="eq-line">= <span class="n" id="fs-a-k-Lplug">11 · 0,25 nm</span></div>
               <div class="eq-res">L = <b id="fs-a-k-L2">2,75 nm</b></div>
             </div>
+            <p class="step-hint">Das Aufgabenmodell setzt pro konjugierter Doppelbindung 250 pm an: L = k·250 pm. Das ist eine Modellvorgabe für die wirksame Kastenlänge, nicht die exakte Ausdehnung des ganzen Moleküls.</p>
           </div>
         </li>
 
@@ -4226,8 +4443,9 @@ table.data tr.selectable:focus-visible {
       </p>
       <p class="intro-analogy">
         <strong>Stell dir vor:</strong> Wir nehmen die Energieleiter des Wasserstoffs und ziehen sie bei einem Ion
-        mit Kernladung Z um den Faktor Z² in die Länge. Schon bei He⁺ ändert sich die Farbe deutlich: Die rote
-        Wasserstofflinie bei 656 nm hat bei He⁺ eine blaue Partnerlinie bei 469 nm.
+        mit Kernladung Z um den Faktor Z² in die Länge. Schon bei He⁺ ändert sich die Farbe deutlich: Der
+        Übergang 3→2, der beim Wasserstoff als rote Linie bei 656 nm erscheint, liegt bei He⁺ bei 164 nm im UV –
+        Z² = 4-mal kürzer. Sichtbares Licht liefert He⁺ dafür bei anderen Übergängen, z. B. 4→3 bei etwa 469 nm (blau).
       </p>
     </div>
     <details class="deep">
@@ -4509,11 +4727,102 @@ table.data tr.selectable:focus-visible {
         <li><strong>Z²-Skalierung:</strong> Höhere Kernladung zieht das Elektron stärker an – alle Energien und Übergangsenergien werden Z²-mal größer, die Wellenlängen Z²-mal kleiner.</li>
         <li><strong>Grenze des Modells:</strong> Bei hohem Z werden relativistische Effekte und die endliche Kernausdehnung messbar; außerdem gilt die Formel nicht für Atome mit mehreren Elektronen (Abschirmung).</li>
         <li><strong>Rydbergatome:</strong> Zustände mit sehr großem n sind riesig und langlebig (Radius ∼ n²); die Linien liegen dicht an der Ionisationsgrenze und teilweise im Mikrowellen-/Radiobereich.</li>
+        <li><strong>Übungsaufgabe 6b:</strong> Das Lehrbuch bezeichnet die Strahlung als Infrarot. Die Rechnung für Rydbergatome ergibt dagegen Mikrowellen- bis Radiobereich; diesen Widerspruch bitte mit der Lehrkraft klären.</li>
         <li><strong>Absorption und Emission:</strong> Der Pfeil m → n beschreibt die Absorption; die umgekehrte Emission n → m hat dieselbe Energie und Wellenlänge.</li>
       </ul>
     </div>
   </details>
 
+  <div class="card fs-bond-structures">
+    <div class="card-title"><span class="dot green"></span>Valenzstrichbilder · Lewis-Schreibweise</div>
+    <p class="note">Bindende Elektronenpaare sind als Striche dargestellt, freie Elektronenpaare als Punkte. Das sind schematische Lewis-Bilder, keine räumlichen Elektronenbahnen.</p>
+    <div class="grid-2">
+      <figure class="card tight">
+        <svg viewBox="0 0 360 150" role="img" aria-label="Lewis-Struktur des Sauerstoffmoleküls mit einer Doppelbindung und zwei freien Elektronenpaaren an jedem Sauerstoffatom">
+          <text x="180" y="82" text-anchor="middle" class="bond-label">O</text>
+          <text x="90" y="82" text-anchor="middle" class="bond-label">O</text>
+          <line x1="113" y1="66" x2="157" y2="66" class="bond-line"/>
+          <line x1="113" y1="78" x2="157" y2="78" class="bond-line"/>
+          <g class="lone-pair"><circle cx="76" cy="50" r="3"/><circle cx="88" cy="50" r="3"/><circle cx="76" cy="98" r="3"/><circle cx="88" cy="98" r="3"/>
+            <circle cx="182" cy="50" r="3"/><circle cx="194" cy="50" r="3"/><circle cx="182" cy="98" r="3"/><circle cx="194" cy="98" r="3"/></g>
+          <text x="180" y="132" text-anchor="middle" class="bond-caption">O₂ · O=O</text>
+        </svg>
+        <figcaption>O₂ · Doppelbindung und je zwei freie Elektronenpaare</figcaption>
+      </figure>
+      <figure class="card tight">
+        <svg viewBox="0 0 360 150" role="img" aria-label="Lewis-Struktur des Wassermoleküls mit zwei O-H-Einfachbindungen und zwei freien Elektronenpaaren am Sauerstoff">
+          <text x="180" y="88" text-anchor="middle" class="bond-label">O</text>
+          <text x="92" y="119" text-anchor="middle" class="bond-label">H</text>
+          <text x="268" y="119" text-anchor="middle" class="bond-label">H</text>
+          <line x1="151" y1="88" x2="111" y2="106" class="bond-line"/>
+          <line x1="209" y1="88" x2="249" y2="106" class="bond-line"/>
+          <g class="lone-pair"><circle cx="164" cy="48" r="3"/><circle cx="176" cy="48" r="3"/><circle cx="184" cy="48" r="3"/><circle cx="196" cy="48" r="3"/></g>
+          <text x="180" y="145" text-anchor="middle" class="bond-caption">H₂O · gewinkeltes Molekül</text>
+        </svg>
+        <figcaption>H₂O · zwei O–H-Einfachbindungen und zwei freie Elektronenpaare</figcaption>
+      </figure>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════ uebungen ══════════ -->
+<section class="tab-panel" id="panel-uebungen">
+  <div class="panel-head">
+    <h2>Übungsaufgaben · Quantenphysik</h2>
+    <div class="intro">
+      <div class="intro-kicker">Selbst prüfen · mit Lösungen</div>
+      <p class="intro-lead">Sechs Aufgaben führen vom unendlichen Potenzialtopf über Spektrallinien und Tunneleffekt bis zum Rydbergatom. Rechne zuerst selbst und klappe dann den Lösungsweg auf.</p>
+      <p class="intro-analogy"><strong>Arbeitsweise:</strong> Skizziere zuerst das Modell, notiere die passende Formel mit Einheiten und setze erst danach Zahlen ein. Die Rechner sind Plausibilitätskontrollen, kein Ersatz für den Rechenweg.</p>
+    </div>
+  </div>
+
+  <div class="exercise-grid">
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot"></span>01 · Unendlicher Topf</div>
+      <p>Ein Elektron ist in einem eindimensionalen Topf der Länge L = 1,00 nm eingeschlossen. Bestimme E₁ und E₂. Wie viele Knoten besitzt Ψ₂ im Inneren?</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>E₁ = 0,376 eV·nm²/(1,00 nm)² = <strong>0,376 eV</strong>. E₂ = 2²E₁ = <strong>1,504 eV</strong>. Ψ₂ = √(2/L) sin(2πx/L) hat einen inneren Knoten bei x = L/2 = 0,50 nm.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot amber"></span>02 · Spektrallinie zuordnen</div>
+      <p>Eine Linie hat λ = 93,8 nm. Prüfe, ob sie zur Lyman-Serie gehört, und schätze das obere Niveau n. Ändere m, um Balmer und Paschen zu vergleichen.</p>
+      <div class="controls">
+        <div class="control"><label for="ex2-m">Serie (unteres Niveau m)</label><select id="ex2-m"><option value="1">Lyman · m = 1</option><option value="2">Balmer · m = 2</option><option value="3">Paschen · m = 3</option></select></div>
+        <div class="control"><label for="ex2-lambda">Wellenlänge λ (nm)</label><input id="ex2-lambda" type="number" min="1" step="0.1" value="93.8"></div>
+      </div>
+      <p class="exercise-result" id="ex2-result" aria-live="polite">Lyman: n ≈ 5,97, also ungefähr 6 → 1.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>1/λ = R<sub>H</sub>(1/m² − 1/n²). Umgestellt ist n = [1/m² − 1/(R<sub>H</sub>λ)]<sup>−1/2</sup>. Für m = 1 und 93,8 nm folgt n ≈ <strong>5,97</strong>; die nächstliegende Linie ist 6 → 1. Paschen-Linien liegen ungefähr zwischen 820 nm (Seriengrenze) und 1875 nm (4 → 3).</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot green"></span>03 · Endlicher Topf und Nullniveau</div>
+      <p>Ein Elektron hat E<sub>Seite</sub> = 2,0 eV über dem Topfboden; die Wandhöhe beträgt V₀ = 8,0 eV. Bestimme die Energie im Buchsystem mit E<sub>außen</sub> = 0.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>Das Nullniveau wird um V₀ verschoben: E<sub>Buch</sub> = E<sub>Seite</sub> − V₀ = 2,0 eV − 8,0 eV = <strong>−6,0 eV</strong>. Die Physik und die Energieabstände bleiben unverändert; alle Werte werden gemeinsam verschoben.</p><p>Im Tab „Endlicher Potenzialtopf“ lässt sich zwischen „Topfboden: 0 eV“ und „Buch: Außen = 0 eV“ umschalten.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot violet"></span>04 · Tunneleffekt</div>
+      <p>Warum kann ein Elektron eine Potenzialbarriere durchdringen, obwohl seine Energie kleiner als die Barrierenhöhe ist? Nenne zwei Größen, die die Transmission beeinflussen.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Erklärung</span></summary><div class="fold-body"><p>Die Wellenfunktion endet an der Barriere nicht abrupt, sondern fällt im klassisch verbotenen Bereich exponentiell ab. Ist die Barriere endlich breit, bleibt hinter ihr eine von null verschiedene Amplitude und damit eine Durchgangswahrscheinlichkeit. Eine kleinere Breite und eine kleinere Barrierenhöhe erhöhen typischerweise die Transmission.</p><p>Beim B1/B2/B3-Modell der Atombindung veranschaulichen überlappende Wellenfunktionen, wie eine gemeinsame Bindung entstehen kann.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot red"></span>05 · Wasserstoffähnliches Ion He⁺</div>
+      <p>Berechne für He⁺ den Übergang 3 → 2. Nutze E<sub>n</sub> = −13,6 eV·Z²/n² mit Z = 2 und bestimme anschließend λ.</p>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>E₃ = −54,4/9 eV = −6,044 eV und E₂ = −54,4/4 eV = −13,6 eV. ΔE = 7,556 eV. Daher λ = 1239,84 eV·nm/7,556 eV ≈ <strong>164 nm</strong> (UV). Der He⁺-Übergang 4 → 3 liegt bei etwa <strong>469 nm</strong> im sichtbaren Bereich.</p></div></details>
+    </article>
+    <article class="card exercise-card">
+      <div class="card-title"><span class="dot amber"></span>06 · Rydbergatom</div>
+      <p>Der Radius wächst wie rₙ = a₀n². Berechne separat (a) den Radius bei n = 34 100 und (b) die Frequenz des benachbarten Übergangs 110 → 111.</p>
+      <div class="controls ex6-controls">
+        <div class="control"><label for="ex6-radius-n">n für den Radius</label><input id="ex6-radius-n" type="number" min="1" max="100000" value="34100"></div>
+        <div class="control"><label for="ex6-frequency-n">n → n+1 für die Frequenz</label><input id="ex6-frequency-n" type="number" min="1" max="100000" value="110"></div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><div class="k">Radius rₙ</div><div class="v accent" id="ex6-radius-result">–</div></div>
+        <div class="metric"><div class="k">Frequenz f</div><div class="v amber" id="ex6-frequency-result">–</div></div>
+      </div>
+      <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>(a) r₃₄₁₀₀ = a₀·34100² ≈ <strong>6,15 cm</strong>. (b) ΔE = 13,6 eV(1/110² − 1/111²); f = ΔE/h ≈ <strong>4,88 GHz</strong>. Das sind zwei unabhängige Beispielzustände – Radius und Frequenz werden nicht aus demselben n berechnet.</p><p>Der Radius wächst quadratisch mit n; die Frequenz benachbarter Übergänge nimmt für große n stark ab. Die Frequenz kann damit im Mikrowellen- oder Radiobereich liegen.</p></div></details>
+    </article>
+  </div>
 </section>
 
 </main>
@@ -5244,6 +5553,8 @@ window.Ph = (() => {
     setOut('un-k-EloPlug', Ph.fmtNum(Eto, 3) + ' eV');
     setOut('un-de-s', fmtSci(dE * Ph.eV, 3) + ' J');
     setOut('un-k-wlPlug', '1239,8 eV·nm / ' + Ph.fmtNum(dE, 3) + ' eV');
+    setOut('un-deriv-L', fmtL(L) + ' nm');
+    setOut('un-deriv-E1', Ph.fmtNum(E1, 3) + ' eV');
 
     /* ── Skizze im Rechenweg ── */
     const LY = [0, 208, 189, 156, 110, 51];
@@ -5484,7 +5795,7 @@ window.BoxSections = window.BoxSections || {};
 
   /* ── Zustand ─────────────────────────────────────────────── */
   let els = null;
-  let L = 1, V0 = 10, mode = 'psi', selected = 0;
+  let L = 1, V0 = 10, mode = 'psi', basis = 'bottom', selected = 0;
   let data = null;
   let geo = null;
   let updL = null, updV = null;
@@ -5500,23 +5811,26 @@ window.BoxSections = window.BoxSections || {};
     const plotW = Math.max(20, w - padL - padR);
     const plotH = Math.max(20, h - padT - padB);
     const plotBottom = padT + plotH;
-    const ymax = V0 * 1.12;
+    const shift = basis === 'book' ? -V0 : 0;
+    const emin = basis === 'book' ? -V0 * 1.12 : 0;
+    const emax = basis === 'book' ? V0 * 0.12 : V0 * 1.12;
+    const ymax = emax - emin;
     const xmin = -0.26 * L, xmax = 1.26 * L;
     const X = x => padL + (x - xmin) / (xmax - xmin) * plotW;
-    const Y = e => plotBottom - (e / ymax) * plotH;
-    geo = { padL, padT, plotW, plotH, plotBottom, ymax, X, Y };
+    const Y = e => plotBottom - ((e - emin) / ymax) * plotH;
+    geo = { padL, padT, plotW, plotH, plotBottom, emin, emax, ymax, X, Y };
 
     const states = data.states;
-    const x0 = X(0), xL = X(L), y0 = Y(0), yV = Y(V0);
+    const x0 = X(0), xL = X(L), y0 = Y(shift), yV = Y(V0 + shift);
 
     /* 1 ─ Gitter */
     const step = niceStep(ymax, 5);
     ctx.save();
     ctx.font = MONO;
     ctx.textBaseline = 'middle';
-    for (let e = 0; e <= ymax + 1e-9; e += step) {
+    for (let e = Math.ceil(emin / step) * step; e <= emax + 1e-9; e += step) {
       const y = Y(e);
-      if (e > 0) {
+      if (Math.abs(e) > 1e-9) {
         ctx.strokeStyle = 'rgba(148,163,184,0.09)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -5534,8 +5848,9 @@ window.BoxSections = window.BoxSections || {};
     /* 2 ─ klassisch verbotene Bereiche (außerhalb des Topfs, unterhalb V0) */
     ctx.save();
     ctx.beginPath();
-    ctx.rect(X(xmin), yV, x0 - X(xmin), y0 - yV);
-    ctx.rect(xL, yV, X(xmax) - xL, y0 - yV);
+    const shadeTop = Math.min(yV, y0), shadeHeight = Math.abs(y0 - yV);
+    ctx.rect(X(xmin), shadeTop, x0 - X(xmin), shadeHeight);
+    ctx.rect(xL, shadeTop, X(xmax) - xL, shadeHeight);
     ctx.fillStyle = 'rgba(251,191,36,0.05)';
     ctx.fill();
     ctx.clip();
@@ -5565,7 +5880,7 @@ window.BoxSections = window.BoxSections || {};
     ctx.clip();
 
     states.forEach((st, i) => {
-      const yE = Y(st.E);
+      const yE = Y(st.E + shift);
       const sel = i === selected;
 
       // Niveau-Linie
@@ -5633,8 +5948,8 @@ window.BoxSections = window.BoxSections || {};
     let lastY = Infinity;
     states.forEach((st, i) => {
       const sel = i === selected;
-      const txt = 'n=' + st.n + ' · ' + fmtE(st.E) + ' eV';
-      let y = Y(st.E);
+      const txt = 'n=' + st.n + ' · ' + fmtE(st.E + shift) + ' eV';
+      let y = Y(st.E + shift);
       if (lastY - y < 12.5 && !sel) return;
       if (lastY - y < 12.5) y = lastY - 12.5;
       lastY = y;
@@ -5653,7 +5968,7 @@ window.BoxSections = window.BoxSections || {};
     ctx.font = MONO;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#34d399';
-    ctx.fillText('V₀ = ' + num(V0, 1) + ' eV', padL + 6, yV - 12);
+    ctx.fillText(basis === 'book' ? 'außen: 0 eV' : 'V₀ = ' + num(V0, 1) + ' eV', padL + 6, yV - 12);
 
     // Achsentitel
     ctx.font = MONO;
@@ -5698,7 +6013,7 @@ window.BoxSections = window.BoxSections || {};
     const rows = data.states.map((st, i) => (
       '<tr class="selectable' + (i === selected ? ' selected' : '') + '" data-i="' + i + '">' +
       '<td>' + st.n + '</td>' +
-      '<td class="num">' + fmtE(st.E) + '</td>' +
+      '<td class="num">' + fmtE(st.E + (basis === 'book' ? -V0 : 0)) + '</td>' +
       '<td class="num">' + num(st.E / V0, 3) + '</td>' +
       '</tr>'
     )).join('');
@@ -5708,9 +6023,16 @@ window.BoxSections = window.BoxSections || {};
   function renderMetrics() {
     const st = data.states;
     els.count.textContent = String(st.length);
-    els.E1.textContent = st.length ? fmtE(st[0].E) : '–';
-    els.E2.textContent = st.length > 1 ? fmtE(st[1].E) : '–';
+    const shift = basis === 'book' ? -V0 : 0;
+    els.E1.textContent = st.length ? fmtE(st[0].E + shift) : '–';
+    els.E2.textContent = st.length > 1 ? fmtE(st[1].E + shift) : '–';
     els.V0m.textContent = num(V0, 1);
+    els.basisNote.textContent = basis === 'book'
+      ? 'E_Buch = E_Seite − V₀ · Außen = 0 eV'
+      : '0 < Eₙ < V₀ · Topfboden = 0 eV';
+    els.energyHeading.innerHTML = basis === 'book'
+      ? 'E<sub>n</sub><sup>Buch</sup> in eV'
+      : 'E<sub>n</sub> in eV';
     els.LVal.textContent = num(L, 2) + ' nm';
     els.VVal.textContent = num(V0, 1) + ' eV';
   }
@@ -5844,11 +6166,14 @@ window.BoxSections = window.BoxSections || {};
       LVal: root.querySelector('#enLVal'),
       VVal: root.querySelector('#enVVal'),
       mode: root.querySelector('#enMode'),
+      basis: root.querySelector('#enBasis'),
       high: root.querySelector('#enHigh'),
       count: root.querySelector('#enCount'),
       E1: root.querySelector('#enE1'),
       E2: root.querySelector('#enE2'),
       V0m: root.querySelector('#enV0'),
+      basisNote: root.querySelector('#en-basis-note'),
+      energyHeading: root.querySelector('#en-energy-heading'),
       tbody: root.querySelector('#enTbody'),
       calcFig: root.querySelector('#en-calc-fig'),
       calcFoot: root.querySelector('#en-k-foot')
@@ -5863,6 +6188,14 @@ window.BoxSections = window.BoxSections || {};
       mode = btn.dataset.mode === 'psi2' ? 'psi2' : 'psi';
       els.mode.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
       draw();
+    });
+
+    els.basis.addEventListener('click', ev => {
+      const btn = ev.target.closest('.seg-btn');
+      if (!btn) return;
+      basis = btn.dataset.basis === 'book' ? 'book' : 'bottom';
+      els.basis.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderAll();
     });
 
     els.high.addEventListener('click', () => {
@@ -5885,8 +6218,9 @@ window.BoxSections = window.BoxSections || {};
       if (!geo || !data || !data.states.length) return;
       const r = els.canvas.getBoundingClientRect();
       const y = ev.clientY - r.top;
-      const e = (geo.plotBottom - y) / geo.plotH * geo.ymax;
-      if (e < -0.1 * geo.ymax || e > 1.1 * geo.ymax) return;
+      const shownE = geo.emin + (geo.plotBottom - y) / geo.plotH * geo.ymax;
+      const e = shownE - (basis === 'book' ? -V0 : 0);
+      if (e < -0.1 * V0 || e > 1.1 * V0) return;
       let best = -1, bd = Infinity;
       data.states.forEach((st, i) => {
         const d = Math.abs(st.E - e);
@@ -6547,6 +6881,8 @@ window.BoxSections = window.BoxSections || {};
 
   const state = { series: 'balmer', nHigh: 3, ion: false };
   let els = null;
+  const RYDBERG = 1.097e7;
+  const A0 = 5.29177210903e-11;
 
   /* ── Zahlen- und Farbhelfer ─────────────────────────────────── */
   function fmtDec(v, d) {
@@ -6619,6 +6955,114 @@ window.BoxSections = window.BoxSections || {};
       ion: false, s: s, m: s.m, n: n,
       dE: deltaE(n, s.m), lam: lambdaOf(n, s.m), color: s.color, selN: n
     };
+  }
+
+  function drawCoulombGraphs() {
+      const potential = els.root.querySelector('#h-coulomb-potential');
+      const probability = els.root.querySelector('#h-coulomb-probability');
+      if (!potential || !probability) return;
+      const W = 500, H = 260, left = 48, right = 18, top = 20, bottom = 40;
+      const x = value => left + value / 20 * (W - left - right);
+      const y = value => top + (1 - (value + 14) / 15) * (H - top - bottom);
+      const levels = [1, 2, 3].map(n => ({ n, E: -13.6 / (n * n), turn: 2 * n * n }));
+      let path = '';
+      for (let i = 0; i <= 160; i++) {
+        const r = 0.6 + i * (19.4 / 160);
+        path += (i ? ' L' : 'M') + x(r).toFixed(1) + ' ' + y(-27.2 / r).toFixed(1);
+      }
+      let marks = '';
+      levels.forEach(({ n, E, turn }) => {
+        marks += '<line x1="' + x(0).toFixed(1) + '" y1="' + y(E).toFixed(1) +
+          '" x2="' + x(20).toFixed(1) + '" y2="' + y(E).toFixed(1) +
+          '" stroke="' + ['#38bdf8','#fbbf24','#a78bfa'][n - 1] + '" stroke-dasharray="5 4"/>' +
+          '<line x1="' + x(turn).toFixed(1) + '" y1="' + y(E).toFixed(1) +
+          '" x2="' + x(turn).toFixed(1) + '" y2="' + y(0).toFixed(1) +
+          '" stroke="#94a3b8" stroke-dasharray="3 4"/>' +
+          '<circle cx="' + x(turn).toFixed(1) + '" cy="' + y(E).toFixed(1) +
+          '" r="4" fill="' + ['#38bdf8','#fbbf24','#a78bfa'][n - 1] + '"/>' +
+          '<text x="' + x(turn).toFixed(1) + '" y="' + (y(0) + 17).toFixed(1) +
+          '" text-anchor="middle">x=' + turn + '</text>' +
+          '<text x="' + (x(20) - 3).toFixed(1) + '" y="' + (y(E) - 5).toFixed(1) +
+          '" text-anchor="end">E' + n + '</text>';
+      });
+      let ticks = '';
+      [0, 5, 10, 15, 20].forEach(t => {
+        ticks += '<line x1="' + x(t) + '" y1="' + y(-14) + '" x2="' + x(t) +
+          '" y2="' + (y(-14) + 4) + '" stroke="#94a3b8"/><text x="' + x(t) +
+          '" y="' + (H - 12) + '" text-anchor="middle">' + t + '</text>';
+      });
+      potential.innerHTML = '<svg viewBox="0 0 500 260" role="img" aria-label="Coulombpotenzial, drei Energieniveaus und Umkehrpunkte">' +
+        '<line x1="' + left + '" y1="' + y(-14) + '" x2="' + x(20) + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
+        '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
+        '<text x="8" y="16">E / eV</text><text x="480" y="250" text-anchor="end">r/a₀</text>' +
+        '<path d="' + path + '" fill="none" stroke="#34d399" stroke-width="2.5"/>' + marks + ticks + '</svg>';
+
+      const PW = 500, PH = 220, pl = 42, pr = 14, pt = 18, pb = 36;
+      const px = v => pl + v / 25 * (PW - pl - pr);
+      const py = v => pt + (1 - v / 0.65) * (PH - pt - pb);
+      const densities = [
+        { n: 1, color: '#38bdf8', p: r => 4 * r * r * Math.exp(-2 * r) },
+        { n: 2, color: '#fbbf24', p: r => r * r * (2 - r) * (2 - r) * Math.exp(-r) / 8 },
+        { n: 3, color: '#a78bfa', p: r => 4 * r * r * Math.pow(27 - 18 * r + 2 * r * r, 2) * Math.exp(-2 * r / 3) / 19683 }
+      ];
+      let densityPaths = '';
+      densities.forEach(d => {
+        let dpath = '';
+        for (let i = 0; i <= 250; i++) {
+          const r = i / 10;
+          dpath += (i ? ' L' : 'M') + px(r).toFixed(1) + ' ' + py(d.p(r)).toFixed(1);
+        }
+        densityPaths += '<path d="' + dpath + '" fill="none" stroke="' + d.color + '" stroke-width="2"/>';
+      });
+      probability.innerHTML = '<svg viewBox="0 0 500 220" role="img" aria-label="Radiale Wahrscheinlichkeitsdichten der 1s-, 2s- und 3s-Zustände mit radialen Knoten">' +
+        '<line x1="' + pl + '" y1="' + py(0) + '" x2="' + px(25) + '" y2="' + py(0) + '" stroke="#64748b"/>' +
+        '<line x1="' + pl + '" y1="' + pt + '" x2="' + pl + '" y2="' + py(0) + '" stroke="#64748b"/>' +
+        '<text x="7" y="15">P(x)</text><text x="480" y="210" text-anchor="end">x = r/a₀</text>' +
+        densityPaths +
+        '<line x1="' + px(2) + '" y1="' + pt + '" x2="' + px(2) + '" y2="' + py(0) + '" stroke="#fbbf24" stroke-dasharray="3 4"/>' +
+        '<line x1="' + px(1.90) + '" y1="' + pt + '" x2="' + px(1.90) + '" y2="' + py(0) + '" stroke="#a78bfa" stroke-dasharray="3 4"/>' +
+        '<line x1="' + px(7.10) + '" y1="' + pt + '" x2="' + px(7.10) + '" y2="' + py(0) + '" stroke="#a78bfa" stroke-dasharray="3 4"/>' +
+        '<text x="' + (pl + 64) + '" y="15" fill="#38bdf8">1s</text><text x="' + (pl + 94) + '" y="15" fill="#fbbf24">2s</text><text x="' + (pl + 124) + '" y="15" fill="#a78bfa">3s</text></svg>';
+  }
+
+  function checkWavelength() {
+      const m = Number(els.root.querySelector('#h-check-series').value);
+      const lambdaNm = Number(els.root.querySelector('#h-check-lambda').value);
+      const result = els.root.querySelector('#h-check-result');
+      if (!Number.isFinite(lambdaNm) || lambdaNm <= 0) {
+        result.textContent = 'Bitte eine positive Wellenlänge in nm eingeben.';
+        return;
+      }
+      const invN2 = 1 / (m * m) - 1 / (RYDBERG * lambdaNm * 1e-9);
+      if (invN2 <= 0) {
+        result.textContent = 'Diese Wellenlänge liegt außerhalb der möglichen Linien dieser Serie.';
+        return;
+      }
+      const n = 1 / Math.sqrt(invN2);
+      if (!Number.isFinite(n) || n <= m) {
+        result.textContent = 'Diese Wellenlänge ergibt kein oberes Niveau n > m.';
+        return;
+      }
+      const nearest = Math.round(n);
+      const expected = 1 / (RYDBERG * (1 / (m * m) - 1 / (nearest * nearest))) * 1e9;
+      const label = m === 1 ? 'Lyman' : m === 2 ? 'Balmer' : 'Paschen';
+      result.textContent = label + ': n ≈ ' + fmtDec(n, 2) + ' (nächste ganze Zahl ' + nearest +
+        ', Linie ' + nearest + ' → ' + m + ', λ ≈ ' + fmtDec(expected, 1) + ' nm).';
+  }
+
+  function updateRydbergExample() {
+      const input = els.root.querySelector('#h-ryd-n');
+      const n = Math.round(Number(input.value));
+      els.root.querySelector('#h-ryd-n-value').textContent = String(n);
+      const radius = A0 * n * n;
+      const deltaEv = E_ION * (1 / (n * n) - 1 / ((n + 1) * (n + 1)));
+      const frequency = deltaEv * 1.602176634e-19 / 6.62607015e-34;
+      const radiusText = radius >= 0.01
+        ? fmtDec(radius * 100, 2) + ' cm'
+        : radius >= 1e-3 ? fmtDec(radius * 1e3, 2) + ' mm'
+          : fmtDec(radius * 1e6, 2) + ' µm';
+      els.root.querySelector('#h-ryd-radius').textContent = radiusText;
+      els.root.querySelector('#h-ryd-frequency').textContent = fmtSciC(frequency, 3) + ' Hz';
   }
 
   /* ── Energieniveauschema ────────────────────────────────────── */
@@ -7347,6 +7791,12 @@ window.BoxSections = window.BoxSections || {};
     els.specNoteDefault = els.specNote.innerHTML;
 
     buildBalmerTable();
+    drawCoulombGraphs();
+    root.querySelector('#h-check-button').addEventListener('click', checkWavelength);
+    root.querySelector('#h-check-series').addEventListener('change', checkWavelength);
+    root.querySelector('#h-check-lambda').addEventListener('input', checkWavelength);
+    root.querySelector('#h-ryd-n').addEventListener('input', updateRydbergExample);
+    updateRydbergExample();
 
     els.segBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -8305,6 +8755,84 @@ window.BoxSections = window.BoxSections || {};
       updateB();
     }
   };
+})();
+
+
+
+/* ══════════ uebungen.js ══════════ */
+/* Modul 06: Übungsaufgaben und Ergebnisprüfer */
+(function () {
+  'use strict';
+  const R = 1.097e7;
+  const A0 = 5.29177210903e-11;
+  const EION = 13.605693;
+  const EV = 1.602176634e-19;
+  const H = 6.62607015e-34;
+  let root = null;
+
+  function fmt(value, digits) {
+    return value.toLocaleString('de-DE', { maximumFractionDigits: digits });
+  }
+
+  function updateTask2() {
+    const m = Number(root.querySelector('#ex2-m').value);
+    const lambda = Number(root.querySelector('#ex2-lambda').value);
+    const output = root.querySelector('#ex2-result');
+    if (!Number.isFinite(lambda) || lambda <= 0) {
+      output.textContent = 'Bitte eine positive Wellenlänge in nm eingeben.';
+      return;
+    }
+    const invN2 = 1 / (m * m) - 1 / (R * lambda * 1e-9);
+    if (invN2 <= 0) {
+      output.textContent = 'Diese Wellenlänge ist für die gewählte Serie nicht möglich.';
+      return;
+    }
+    const n = 1 / Math.sqrt(invN2);
+    if (!Number.isFinite(n) || n <= m) {
+      output.textContent = 'Die Wellenlänge ergibt kein oberes Niveau n > m.';
+      return;
+    }
+    const nearest = Math.round(n);
+    output.textContent = (m === 1 ? 'Lyman' : m === 2 ? 'Balmer' : 'Paschen') +
+      ': n ≈ ' + fmt(n, 2) + ', nächstes ganzzahliges Niveau ' + nearest +
+      ' → ' + m + '.';
+  }
+
+  function updateTask6() {
+    const radiusN = Number(root.querySelector('#ex6-radius-n').value);
+    const frequencyN = Number(root.querySelector('#ex6-frequency-n').value);
+    const radiusOut = root.querySelector('#ex6-radius-result');
+    const frequencyOut = root.querySelector('#ex6-frequency-result');
+    if (!Number.isInteger(radiusN) || radiusN < 1 || radiusN > 100000 ||
+        !Number.isInteger(frequencyN) || frequencyN < 1 || frequencyN > 100000) {
+      radiusOut.textContent = 'n muss 1 bis 100 000 sein';
+      frequencyOut.textContent = 'n muss 1 bis 100 000 sein';
+      return;
+    }
+    const radius = A0 * radiusN * radiusN;
+    const deltaE = EION * (1 / (frequencyN * frequencyN) -
+      1 / ((frequencyN + 1) * (frequencyN + 1)));
+    const frequency = deltaE * EV / H;
+    radiusOut.textContent = radius >= 0.01
+      ? fmt(radius * 100, 2) + ' cm'
+      : radius >= 0.001 ? fmt(radius * 1000, 2) + ' mm' : fmt(radius * 1e6, 2) + ' µm';
+    frequencyOut.textContent = frequency >= 1e9
+      ? fmt(frequency / 1e9 + 1e-10, 2) + ' GHz'
+      : frequency >= 1e6 ? fmt(frequency / 1e6, 2) + ' MHz' : fmt(frequency / 1e3, 2) + ' kHz';
+  }
+
+  function init(panel) {
+    root = panel;
+    root.querySelector('#ex2-m').addEventListener('change', updateTask2);
+    root.querySelector('#ex2-lambda').addEventListener('input', updateTask2);
+    root.querySelector('#ex6-radius-n').addEventListener('input', updateTask6);
+    root.querySelector('#ex6-frequency-n').addEventListener('input', updateTask6);
+    updateTask2();
+    updateTask6();
+  }
+
+  window.BoxSections = window.BoxSections || {};
+  window.BoxSections.uebungen = { init, show: function () {} };
 })();
 
 </script>

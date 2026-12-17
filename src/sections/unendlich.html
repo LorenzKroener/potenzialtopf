@@ -38,6 +38,45 @@
     </p>
   </div>
 
+  <div class="card model-reminder">
+    <div class="card-title"><span class="dot amber"></span>Wiederholung</div>
+    <p><strong>Stehende Welle:</strong> Eine Welle und ihre Reflexion überlagern sich zu Knoten und Bäuchen. Der Abstand benachbarter Knoten (oder Bäuche) ist <span class="formula-inline">d = λ/2</span>.</p>
+    <p><strong>Atome und Licht:</strong> Die Elektronenhülle besitzt nur bestimmte Energiezustände E<sub>n</sub>. Ein Photon wird nur bei einem passenden Energiesprung absorbiert oder emittiert: <span class="formula-inline">ΔE = E<sub>n</sub> − E<sub>m</sub> = h·f</span>.</p>
+    <p><strong>Spektren:</strong> Angeregte Atome senden helle Emissionslinien aus. Weißes Licht durch ein Gas zeigt dunkle Absorptionslinien an denselben Wellenlängen.</p>
+  </div>
+
+  <div class="card model-reminder">
+    <div class="card-title"><span class="dot green"></span>Kugel in der Schüssel · klassisches Bild</div>
+    <div class="grid-2 reminder-grid">
+      <svg class="potential-bowl" viewBox="0 0 500 210" role="img" aria-label="Parabelförmiges Potenzial, Gesamtenergie und klassisch verbotener Bereich">
+        <defs><pattern id="bowl-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--amber)" stroke-opacity=".35" stroke-width="2"/></pattern></defs>
+        <rect x="25" y="35" width="92" height="77" fill="url(#bowl-hatch)"/>
+        <rect x="383" y="35" width="92" height="77" fill="url(#bowl-hatch)"/>
+        <path d="M25 35 Q250 300 475 35" fill="none" stroke="var(--green)" stroke-width="4"/>
+        <line x1="25" y1="112" x2="475" y2="112" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="117" y1="112" x2="117" y2="145" stroke="var(--muted)" stroke-dasharray="4 4"/>
+        <line x1="383" y1="112" x2="383" y2="145" stroke="var(--muted)" stroke-dasharray="4 4"/>
+        <line x1="250" y1="25" x2="250" y2="178" stroke="var(--border)" stroke-width="1"/>
+        <circle cx="250" cy="104" r="10" fill="var(--text)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="34" y="101" fill="var(--accent)">E<tspan baseline-shift="sub">ges</tspan></text>
+        <text x="335" y="62" fill="var(--amber)">klassisch nicht erreichbar</text>
+        <text x="366" y="154" fill="var(--green)">E<tspan baseline-shift="sub">pot</tspan>(x)</text>
+        <text x="256" y="196" fill="var(--muted)">Ort x →</text>
+      </svg>
+      <p class="note">Die Schüssel zeigt E<sub>pot</sub>(x), die waagrechte Linie E<sub>ges</sub>. Ihr Abstand ist die kinetische Energie E<sub>kin</sub>. Wo E<sub>pot</sub> &gt; E<sub>ges</sub>, kommt eine klassische Kugel nicht hin. Beim Elektron steht E<sub>pot</sub> für die Anziehung durch den Kern. Zuerst vereinfachen wir die Schüssel zum Kasten mit unendlich hohen Wänden.</p>
+    </div>
+  </div>
+
+  <div class="note model-limit">
+    <strong>Merksatz · die drei Vereinfachungen</strong>
+    <ol>
+      <li>nur eine Dimension: x = 0 bis x = L,</li>
+      <li>unendlich hohe Potenzialwände an den Rändern,</li>
+      <li>E<sub>pot</sub>(x) = 0 im Kasten, also E<sub>ges</sub> = E<sub>kin</sub>.</li>
+    </ol>
+    Der unendlich hohe lineare Potenzialtopf ist ein vereinfachtes Modell für ein gebundenes Elektron.
+  </div>
+
   <!-- ── 1 · Ausprobieren ─────────────────────────────────────── -->
   <div class="sec-head">
     <span class="sec-no">1</span>
@@ -330,6 +369,37 @@
         λ<sub>n</sub> = 2L/n. Ein Zustand mit Hauptquantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
         Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte.
       </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Woher kommt E<sub>n</sub>? Zwei Wege<span class="fold-hint">Herleitung</span></summary>
+    <div class="fold-body derivation">
+      <div class="card">
+        <h4>Weg 1 · Stehende Wellen und de Broglie</h4>
+        <ol>
+          <li>An den Wänden ist die Nachweiswahrscheinlichkeit null: Ψ(0) = Ψ(L) = 0. Dort liegen Knoten.</li>
+          <li>In die Länge L passen ganze Halbwellen: L = n·λ<sub>n</sub>/2, also λ<sub>n</sub> = 2L/n.</li>
+          <li>de Broglie: p = h/λ, daher p<sub>n</sub> = n·h/(2L).</li>
+          <li>Im Topf ist E<sub>pot</sub> = 0 und E = E<sub>kin</sub> = p²/(2m<sub>e</sub>).</li>
+          <li>Einsetzen ergibt E<sub>n</sub> = (n·h/(2L))²/(2m<sub>e</sub>) = n²h²/(8m<sub>e</sub>L²) = E<sub>1</sub>n².</li>
+        </ol>
+        <div class="formula">L = <b id="un-deriv-L">1,00 nm</b> → E<sub>1</sub> = <b id="un-deriv-E1">0,376 eV</b></div>
+        <p class="note"><strong>Merke:</strong> „Kinetische Energie“ ist hier der Name für E<sub>ges</sub> − E<sub>pot</sub>, keine klassische Beschreibung, dass sich das Elektron wie eine Kugel bewegt (Kap. 1.4/1.5).</p>
+      </div>
+      <div class="card">
+        <h4>Weg 2 · Schrödingergleichung (Variante 1)</h4>
+        <ol>
+          <li>−(h²/(8π²m))·Ψ″(x) + E<sub>pot</sub>(x)·Ψ(x) = E·Ψ(x), also Ψ″ = (8π²m/h²)(E<sub>pot</sub> − E)Ψ.</li>
+          <li>Im Topf ist E<sub>pot</sub> = 0: Ψ″ = −(8π²mE/h²)Ψ. Die Lösungen sind Sinus oder Kosinus.</li>
+          <li>Ψ(0) = 0 schließt Kosinus aus, denn cos(0) = 1. Ansatz: Ψ<sub>n</sub>(x) = A<sub>n</sub>sin(B<sub>n</sub>x).</li>
+          <li>Ψ(L) = 0 fordert sin(B<sub>n</sub>L) = 0. Daher B<sub>n</sub>L = nπ und B<sub>n</sub> = nπ/L.</li>
+          <li>Ψ″<sub>n</sub> = −B<sub>n</sub>²Ψ<sub>n</sub>. Gleichsetzen liefert n²π²/L² = 8π²mE/h².</li>
+          <li>Damit E<sub>n</sub> = n²h²/(8mL²) – dasselbe Ergebnis wie in Weg 1.</li>
+        </ol>
+        <p class="note"><strong>Zusatz (nicht im Buch):</strong> Normierung ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
+      </div>
+      <p>Beide Wege liefern dasselbe Ergebnis. Die Schrödingergleichung lässt sich nur in wenigen Fällen mit Schulmathematik lösen. Deshalb gibt es Simulationen – Variante 3, wie auf dieser Seite.</p>
     </div>
   </details>
 </section>

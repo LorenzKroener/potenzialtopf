@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const E_ION = 13.6; // eV, Näherung des Lehrbuchs
+  const E_ION = 13.6; // eV, Näherung
   const ION_COLOR = '#fbbf24';
   const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';

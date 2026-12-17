@@ -2586,7 +2586,7 @@ table.data tr.selectable:focus-visible {
       <div class="deep-body">
         <p>
           Ein Elektron der Masse m<sub>e</sub> ist zwischen zwei unendlich hohen Wänden bei x = 0 und x = L gefangen.
-          Seine Energien wachsen mit dem Quadrat der Hauptquantenzahl: E<sub>n</sub> = E<sub>1</sub>·n².
+          Seine Energien wachsen mit dem Quadrat der Quantenzahl n: E<sub>n</sub> = E<sub>1</sub>·n².
           Die Wellenfunktionen sind stehende Wellen mit festen Knoten und Bäuchen. Variiere Topflänge, Zustand
           und Darstellung – und untersuche die Photonenübergänge zwischen den Niveaus.
         </p>
@@ -2677,7 +2677,7 @@ table.data tr.selectable:focus-visible {
             <input type="range" id="un-L" min="0.2" max="3" step="0.01" value="1">
           </div>
           <div class="control">
-            <label id="un-n-label">Hauptquantenzahl n</label>
+            <label id="un-n-label">Quantenzahl n</label>
             <div class="seg un-seg" id="un-n-seg" role="group" aria-labelledby="un-n-label">
               <button type="button" class="seg-btn active" data-n="1">1</button>
               <button type="button" class="seg-btn" data-n="2">2</button>
@@ -2868,7 +2868,7 @@ table.data tr.selectable:focus-visible {
         <li class="step">
           <span class="step-no">5</span>
           <div class="step-main">
-            <h4>Energiesprung des Übergangs n → m</h4>
+            <h4>Energieabstand zwischen den Niveaus m und n</h4>
             <div class="eq">
               <div class="eq-line">ΔE = E<sub>n</sub> − E<sub>m</sub> = E₁ · (n² − m²)</div>
               <div class="eq-line">= <span class="n" id="un-k-dEplug">0,376 eV · (5² − 2²)</span> = <span class="n" id="un-k-EhiPlug">9,395 eV</span> − <span class="n" id="un-k-EloPlug">1,505 eV</span></div>
@@ -2932,7 +2932,7 @@ table.data tr.selectable:focus-visible {
       <p class="note">
         <strong>Stehende Welle &amp; Randbedingung:</strong> An den unendlich hohen Wänden muss Ψ(0) = Ψ(L) = 0 gelten.
         In die Topflänge L passt daher nur ein ganzzahliges Vielfaches einer Halbwelle: L = n·λ<sub>n</sub>/2, also
-        λ<sub>n</sub> = 2L/n. Ein Zustand mit Hauptquantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
+        λ<sub>n</sub> = 2L/n. Ein Zustand mit Quantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
         Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte.
       </p>
     </div>
@@ -3802,7 +3802,7 @@ table.data tr.selectable:focus-visible {
         <div class="card-title"><span class="dot amber"></span>Kennwerte</div>
         <div class="metric-grid">
           <div class="metric">
-            <div class="k">Übergang n → m</div>
+            <div class="k">Emission n → m</div>
             <div class="v accent" id="h-m-trans">3 → 2</div>
             <div class="s" id="h-m-trans-sub">Emission (Elektron fällt nach unten)</div>
           </div>
@@ -4028,7 +4028,7 @@ table.data tr.selectable:focus-visible {
         <table class="data h-balmer-table">
           <thead>
             <tr>
-              <th>Übergang n → 2</th>
+              <th>Emission n → 2</th>
               <th class="num">ΔE (eV)</th>
               <th class="num">λ Theorie (nm)</th>
               <th class="num">λ Grafik (nm)</th>
@@ -4489,7 +4489,7 @@ table.data tr.selectable:focus-visible {
 
   <div class="grid-2">
     <div class="card tight">
-      <div class="card-title"><span><span class="dot violet"></span>&nbsp; Energieniveaus &amp; Übergang m → n</span><span class="tag violet" id="fs-b-canvas-tag">He⁺</span></div>
+      <div class="card-title"><span><span class="dot violet"></span>&nbsp; Energieniveaus &amp; Absorption m → n</span><span class="tag violet" id="fs-b-canvas-tag">He⁺</span></div>
       <div class="canvas-wrap tall">
         <canvas id="fs-b-canvas" role="img" aria-label="Energieniveauschema eines wasserstoffähnlichen Ions mit Übergang"></canvas>
       </div>
@@ -4562,7 +4562,7 @@ table.data tr.selectable:focus-visible {
   <div class="card fs-gap-top">
     <div class="card-title"><span><span class="dot green"></span>&nbsp; Sichtbare Linien erkennen</span><span class="tag green" id="fs-b-vis-count">–</span></div>
     <p class="note fs-note-flush">
-      Alle Übergänge n → m mit 1 ≤ m &lt; n ≤ 8, deren Wellenlänge im sichtbaren Bereich
+      Alle Emissionsübergänge n → m mit 1 ≤ m &lt; n ≤ 8, deren Wellenlänge im sichtbaren Bereich
       380–750 nm liegt. Die Liste zeigt damit unmittelbar, welche Übergänge sichtbares Licht erzeugen.
     </p>
     <div id="fs-b-vis"></div>
@@ -4713,7 +4713,7 @@ table.data tr.selectable:focus-visible {
         <table class="data" id="fs-b-he-table">
           <thead>
             <tr>
-              <th>Übergang n → m</th>
+              <th>Emission n → m</th>
               <th class="num">λ Theorie (nm)</th>
               <th class="num">λ Experiment (nm)</th>
               <th class="num">Abweichung (nm)</th>

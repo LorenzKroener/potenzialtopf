@@ -31,7 +31,7 @@
   border-radius: var(--radius-md);
   background: var(--inset);
 }
-.h-coulomb-graphs svg { display: block; width: 100%; height: auto; overflow: visible; }
+.h-coulomb-graphs svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .h-coulomb-graphs text { fill: var(--muted); font: 11px var(--sans); }
 .h-series-check { margin-top: 16px; }
 .h-check-controls {

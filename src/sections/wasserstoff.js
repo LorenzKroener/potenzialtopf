@@ -116,7 +116,7 @@
       const levels = [1, 2, 3].map(n => ({ n, E: -13.6 / (n * n), turn: 2 * n * n }));
       let path = '';
       for (let i = 0; i <= 160; i++) {
-        const r = 0.6 + i * (19.4 / 160);
+        const r = 2 + i * (18 / 160);
         path += (i ? ' L' : 'M') + x(r).toFixed(1) + ' ' + y(-27.2 / r).toFixed(1);
       }
       let marks = '';
@@ -143,7 +143,7 @@
       potential.innerHTML = '<svg viewBox="0 0 500 260" role="img" aria-label="Coulombpotenzial, drei Energieniveaus und Umkehrpunkte">' +
         '<line x1="' + left + '" y1="' + y(-14) + '" x2="' + x(20) + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
         '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + y(-14) + '" stroke="#64748b"/>' +
-        '<text x="8" y="16">E / eV</text><text x="480" y="250" text-anchor="end">r/a₀</text>' +
+        '<text x="8" y="16">E / eV</text><text x="490" y="234" text-anchor="end">r/a₀</text>' +
         '<path d="' + path + '" fill="none" stroke="#34d399" stroke-width="2.5"/>' + marks + ticks + '</svg>';
 
       const PW = 500, PH = 220, pl = 42, pr = 14, pt = 18, pb = 36;

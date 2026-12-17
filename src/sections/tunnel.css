@@ -122,6 +122,7 @@
   border-radius: 10px;
   font-family: var(--sans);
 }
+#panel-tunnel .sb-fig .b2-mobile { display: none; }
 #panel-tunnel .sb-fig figcaption {
   margin-top: 10px;
   padding-left: 10px;
@@ -158,4 +159,8 @@
 @media (max-width: 700px) {
   #panel-tunnel .sb-figs { grid-template-columns: 1fr; }
   #panel-tunnel .sb-fig.wide { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  #panel-tunnel .sb-fig .b2-desktop { display: none; }
+  #panel-tunnel .sb-fig .b2-mobile { display: block; }
 }

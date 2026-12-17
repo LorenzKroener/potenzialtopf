@@ -3000,7 +3000,10 @@ table.data tr.selectable:focus-visible {
           verbotenen Bereich ein und fällt dort exponentiell ab. Deshalb liegen alle gebundenen
           Energien unter den Werten des unendlich hohen Topfs – je näher ein Niveau an V<sub>0</sub>
           liegt, desto weiter reicht sein Ausläufer. Hier liegt der Energienullpunkt am Topfboden; beim
-          Wasserstoff liegt er an der Ionisationsgrenze.
+          Wasserstoff liegt er an der Ionisationsgrenze. Mit diesem Nullpunkt gilt lokal
+          E<sub>kin</sub> = E − E<sub>pot</sub>; im Wall ist E<sub>kin</sub> &lt; 0, also ist der Bereich klassisch
+          verboten. Das beschreibt dort das exponentielle Abklingen der Materiewelle, keine klassische
+          Bewegung mit negativer kinetischer Energie.
         </p>
       </div>
     </details>
@@ -4423,9 +4426,10 @@ table.data tr.selectable:focus-visible {
       </div>
       <p class="note warn">
         <strong>Das Modell überschätzt bei den Polyenen die Wellenlänge deutlich</strong>
-        (β-Carotin: 1084 nm statt ca. 450–480 nm). Bei Cy7 liegt der Modellwert dagegen
-        viel zu kurz. Die Zahlen sind keine Vorhersage, sondern zeigen die Grenzen des
-        einfachen Kastens.
+        (β-Carotin: 1084 nm statt ca. 450–480 nm). Für Cy7 liefert es etwa 468 nm statt real
+        740–750 nm: Das Modell setzt k = 5, also N = 2k = 10 Elektronen in einen 1,25 nm langen
+        Kasten und erfasst die ausgedehnte Delokalisierung bis in die Indolringe nicht. Die Zahlen
+        sind keine Vorhersage, sondern zeigen die Grenzen des einfachen Kastens.
       </p>
       <ul class="list-clean">
         <li><strong>L = k · 250 pm</strong> ist eine grobe mittlere Länge – reale Bindungslängen wechseln zwischen Einfach- und Doppelbindungen (Bindungslängenalternanz).</li>
@@ -4847,8 +4851,7 @@ table.data tr.selectable:focus-visible {
 <footer class="site-footer">
   <strong>Didaktischer Hinweis:</strong> Die Simulationen verwenden das Elektron als Quantenobjekt
   (m<sub>e</sub> = 9,109·10<sup>−31</sup> kg, h = 6,626·10<sup>−34</sup> J·s, c = 2,998·10<sup>8</sup> m/s)
-  und die in Kapitel 2.1 beschriebenen Modelle. Kinetische Energie ist hier kein klassischer
-  Bewegungsbegriff, sondern die Differenz aus Gesamtenergie und potenzieller Energie.
+  und die in Kapitel 2.1 beschriebenen Modelle.
 </footer>
 
 <script>

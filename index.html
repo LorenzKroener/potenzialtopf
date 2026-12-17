@@ -1965,7 +1965,7 @@ details.fold[open] .fold-hint { display: none; }
   flex: none;
 }
 
-/* Sichtbare Spektrallinien (Teil B) */
+/* Sichtbare Spektrallinien */
 .fs-vis-list {
   display: flex;
   flex-wrap: wrap;
@@ -2554,7 +2554,7 @@ table.data tr.selectable:focus-visible {
         <li><strong>Nur eine Dimension:</strong> Reale Materialien sind dreidimensional. Ein Quantenfilm sperrt Teilchen in einer Richtung ein, ein Quantendraht in zwei und ein Quantenpunkt in allen drei Richtungen.</li>
         <li><strong>Ideale Wände:</strong> Echte Potenziale sind nicht rechteckig und nicht unendlich hoch; Ladungen wechselwirken (Exzitonen), Störstellen und Wärme verbreitern die Niveaus.</li>
         <li><strong>Farbstoffe:</strong> β-Carotin landet im Modell bei 1084 nm (IR), obwohl es real bei 450–480 nm (blau) absorbiert. Der Trend „längerer Kasten → langwelliger“ stimmt, die absoluten Zahlen nicht.</li>
-        <li><strong>Atome:</strong> E<sub>n</sub> = −13,6 eV·Z²/n² liefert Näherungswerte. Ein Teil der Abweichung zu Referenzdaten entsteht, weil diese meist Wellenlängen in Luft angeben, die Rechnung aber Vakuumwerte liefert; reduzierte Masse und Feinstruktur korrigieren zusätzlich, wobei relativistische Beiträge von etwa 10⁻⁵ nicht die Hauptursache sind.</li>
+        <li><strong>Atome:</strong> E<sub>n</sub> = −13,6 eV·Z²/n² liefert Näherungswerte. Ein Teil der Abweichung zu Referenzdaten entsteht, weil diese meist Wellenlängen in Luft angeben, die Rechnung aber Vakuumwerte liefert; reduzierte Masse und Feinstruktur korrigieren zusätzlich, wobei relativistische Beiträge von etwa 10⁻⁵ nicht die Hauptursache sind. Das Wasserstoffdiagramm zeigt nur den Radialverlauf des dreidimensionalen Zentralpotenzials.</li>
         <li><strong>Tunneleffekt:</strong> Die einfache Formel gilt für eine rechteckige Barriere und ein Teilchen mit scharfer Energie; in echten Bauteilen gibt es Streuung und Wechselwirkungen.</li>
       </ul>
     </div>
@@ -2805,15 +2805,6 @@ table.data tr.selectable:focus-visible {
           <strong>Faustregel:</strong> E₁ ≈ 0,376 eV / (L in nm)². Ein doppelt so breiter Kasten viertelt die
           Grundenergie – und ein doppelt so großer Sprung halbiert die Wellenlänge des Photons.
         </div>
-        <div class="analogy">
-          <p>
-            <span class="analogy-kicker">Bildlich gesprochen</span>
-            Denk an ein Seil, das an beiden Enden festgehalten wird: Du kannst es nur so schwingen lassen, dass
-            an den Griffen ein Knoten sitzt. Deshalb passen in die Länge L nur ganze Halbwellen (λₙ/2) – beim
-            Grundzustand eine, beim Zustand n genau n Stück. Alles dazwischen würde an den Wänden nicht auf
-            null enden und ist nicht erlaubt.
-          </p>
-        </div>
       </div>
 
       <ol class="steps">
@@ -2902,16 +2893,6 @@ table.data tr.selectable:focus-visible {
       </ol>
     </div>
 
-    <div class="analogy">
-      <p>
-        <span class="analogy-kicker">Bildlich gesprochen</span>
-        Die erlaubten Energien sind wie die Sprossen einer Leiter – das Teilchen kann nur auf einer Sprosse
-        stehen, nicht zwischen zwei Sprossen. Springt es von einer höheren Sprosse n auf eine tiefere m, wird
-        die Differenz ΔE als einzelner Lichtblitz (Photon) frei. Je größer der Sprung, desto energiereicher der
-        Blitz: Ein kleiner Sprung liegt eher im sichtbaren Bereich, ein großer Sprung liefert blaues oder
-        UV-Licht mit kürzerer Wellenlänge.
-      </p>
-    </div>
   </div>
 
   <!-- ── Vertiefung: Formeln ──────────────────────────────────── -->
@@ -2923,7 +2904,7 @@ table.data tr.selectable:focus-visible {
           E<sub>n</sub> = <span class="accent">h² / (8 m<sub>e</sub> L²)</span> · n² = E<sub>1</sub> · n²
         </div>
         <div class="formula">
-          Ψ<sub>n</sub>(x) = A<sub>n</sub> · sin(nπx / L) &nbsp; für 0 ≤ x ≤ L, &nbsp; Ψ<sub>n</sub> = 0 außerhalb
+          Ψ<sub>n</sub>(x) = A<sub>n</sub> · sin(nπx / L), &nbsp; A<sub>n</sub> = √(2/L) &nbsp; für 0 ≤ x ≤ L, &nbsp; Ψ<sub>n</sub> = 0 außerhalb
         </div>
         <div class="formula">
           λ<sub>n</sub> = 2L / n &nbsp;·&nbsp; ΔE<sub>ph</sub> = |E<sub>n</sub> − E<sub>m</sub>| = h·f = h·c / λ<sub>ph</sub>
@@ -2933,7 +2914,9 @@ table.data tr.selectable:focus-visible {
         <strong>Stehende Welle &amp; Randbedingung:</strong> An den unendlich hohen Wänden muss Ψ(0) = Ψ(L) = 0 gelten.
         In die Topflänge L passt daher nur ein ganzzahliges Vielfaches einer Halbwelle: L = n·λ<sub>n</sub>/2, also
         λ<sub>n</sub> = 2L/n. Ein Zustand mit Quantenzahl n hat n − 1 Knoten im Inneren und n Bäuche.
-        Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte.
+        Bei |Ψ|² entspricht die Fläche der Aufenthaltswahrscheinlichkeitsdichte. Die Grundenergie E<sub>1</sub>
+        ist größer als null: Wegen der räumlichen Begrenzung ist Δx endlich, daher erzwingt
+        Δx·Δp ≥ ħ/2 eine Impulsunschärfe und damit eine Nullpunktsenergie.
       </p>
     </div>
   </details>
@@ -2963,9 +2946,20 @@ table.data tr.selectable:focus-visible {
           <li>Ψ″<sub>n</sub> = −B<sub>n</sub>²Ψ<sub>n</sub>. Gleichsetzen liefert n²π²/L² = 8π²mE/h².</li>
           <li>Damit E<sub>n</sub> = n²h²/(8mL²) – dasselbe Ergebnis wie in Weg 1.</li>
         </ol>
-        <p class="note"><strong>Zusatz (nicht im Buch):</strong> Normierung ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
+        <p class="note"><strong>Normierung:</strong> ∫₀ᴸ|Ψ<sub>n</sub>|²dx = 1 ergibt A<sub>n</sub> = √(2/L).</p>
       </div>
       <p>Beide Wege liefern dasselbe Ergebnis. Die Schrödingergleichung lässt sich nur in wenigen Fällen mit Schulmathematik lösen. Deshalb gibt es Simulationen – Variante 3, wie auf dieser Seite.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 01 · Unendlicher Topf<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was geschieht mit E<sub>1</sub>, wenn L verdoppelt wird?<p class="note"><strong>Lösung:</strong> E<sub>1</sub> ∝ 1/L², daher sinkt E<sub>1</sub> auf ein Viertel.</p></li>
+        <li>Warum ist die Grundenergie nicht null?<p class="note"><strong>Lösung:</strong> Die Begrenzung des Teilchens führt nach Δx·Δp ≥ ħ/2 zu einer nicht verschwindenden Impulsunschärfe und damit zu positiver kinetischer Energie.</p></li>
+        <li>Wie berechnet man die Aufenthaltswahrscheinlichkeit im Intervall [a,b]?<p class="note"><strong>Lösung:</strong> P[a,b] = ∫<sub>a</sub><sup>b</sup>|Ψ<sub>n</sub>(x)|² dx; bei Ψ<sub>n</sub> = √(2/L) sin(nπx/L) wird die Dichte über das Intervall integriert.</p></li>
+      </ol>
     </div>
   </details>
 </section>
@@ -3174,7 +3168,7 @@ table.data tr.selectable:focus-visible {
         <li class="step">
           <span class="step-no">4</span>
           <div class="step-main">
-            <h4>Gleichung lösen → Grundenergie E₁</h4>
+            <h4>Gleichung lösen → Grundenergie E₁ <span class="tag violet">Vertiefung</span></h4>
             <p class="step-hint">Für den Grundzustand (gerade Symmetrie) gilt <strong>z · tan z = √(z₀² − z²)</strong>. Die Lösung ist der Schnittpunkt links im Schaubild.</p>
             <div class="eq">
               <div class="eq-line">z₁ = <span class="n" id="en-k-z1plug">1,397</span></div>
@@ -3223,6 +3217,17 @@ table.data tr.selectable:focus-visible {
         1/κ. Im Grenzfall V<sub>0</sub> → ∞ verschwinden die Ausläufer und es ergibt sich wieder
         E<sub>n</sub> = E<sub>1</sub>·n² mit E<sub>1</sub> = h²/(8 m<sub>e</sub> L²).
       </p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 02 · Endlicher Topf<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was bedeutet es, wenn z₀ ein weiteres Vielfaches von π/2 überschreitet?<p class="note"><strong>Lösung:</strong> Dann kommt ein gebundener Zustand hinzu; in einem eindimensionalen endlichen Topf gibt es mindestens einen.</p></li>
+        <li>Wie groß ist die Ionisierungsenergie des Grundzustands bei V₀ = 10,0 eV und E₁ = 0,298 eV?<p class="note"><strong>Lösung:</strong> V₀ − E₁ = 10,0 eV − 0,298 eV = 9,702 eV ≈ 9,70 eV.</p></li>
+        <li>Wie verändert sich die Wellenfunktion außerhalb des Topfs, und was bewirkt eine breitere Barriere?<p class="note"><strong>Lösung:</strong> Sie fällt exponentiell ab; eine breitere Barriere lässt die Amplitude weiter abklingen und senkt die Transmission.</p></li>
+      </ol>
     </div>
   </details>
 </section>
@@ -3423,7 +3428,7 @@ table.data tr.selectable:focus-visible {
         <li class="step">
           <span class="step-no">4</span>
           <div class="step-main">
-            <h4>In die Transmissionsformel einsetzen</h4>
+            <h4>In die Transmissionsformel einsetzen <span class="tag violet">Vertiefung</span></h4>
             <div class="eq">
               <div class="eq-line">T = [ 1 + V₀² · sinh²(κa) / (4 · E · (V₀ − E)) ]<sup>−1</sup></div>
               <div class="eq-line">sinh(<span id="tu-k-sinharg">2,56</span>) = <span class="n" id="tu-k-sinh">6,42</span></div>
@@ -3718,6 +3723,17 @@ table.data tr.selectable:focus-visible {
       </p>
     </div>
   </details>
+
+  <details class="fold">
+    <summary>Selbsttest 03 · Tunneleffekt<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was geschieht typischerweise mit T, wenn die Breite a der Barriere zunimmt?<p class="note"><strong>Lösung:</strong> T sinkt stark, näherungsweise exponentiell mit e<sup>−2κa</sup>.</p></li>
+        <li>Für welche Werte gilt die gezeigte Rechteckbarrierenformel?<p class="note"><strong>Lösung:</strong> Für E &lt; V₀, eine rechteckige Barriere und ein Teilchen mit festgelegter Energie.</p></li>
+        <li>Warum tunnelt ein 20-kg-Hund in der Analogie praktisch nicht durch eine 10-cm-Wand mit V₀ − E = 1 J?<p class="note"><strong>Lösung:</strong> κa liegt bei etwa 10³³; deshalb ist T praktisch null. Der Hund ist nur ein Bild, kein quantenmechanisches Modell eines echten Hundes.</p></li>
+      </ol>
+    </div>
+  </details>
 </section>
 
 
@@ -3847,10 +3863,6 @@ table.data tr.selectable:focus-visible {
     </div>
   </div>
 
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Die negative Energie ist wie ein Ball in einer Grube: Je tiefer er liegt (je negativer E), desto mehr Energie muss man aufwenden, um ihn bis an den Rand (E = 0) zu heben. Dort ist das Elektron frei – die Ionisationsgrenze. Noch bildlicher: ein Konto im Minus, das erst auf null gebracht werden muss, bevor man etwas ausgeben kann.</p>
-  </div>
-
   <div class="card h-spec-card">
     <div class="card-title"><span class="dot green"></span>Emissionsspektrum</div>
     <div class="canvas-wrap h-spec-wrap">
@@ -3939,9 +3951,6 @@ table.data tr.selectable:focus-visible {
           Ionisationsgrenze – dort ist das Elektron frei. Je tiefer der Sprung (kleineres m), desto größer ΔE
           und desto kürzer die Wellenlänge.
         </div>
-        <div class="analogy">
-          <p><strong>Bildlich gesprochen:</strong> Die Energieleiter E<sub>n</sub> = −13,6 eV/n² ist wie eine Treppe, deren Stufen nach oben immer schmaler werden. Die höchsten Sprossen liegen so dicht beieinander, dass sie sich der obersten Grenze – frei bei E = 0 – immer mehr annähern.</p>
-        </div>
       </div>
 
       <ol class="steps">
@@ -4019,13 +4028,9 @@ table.data tr.selectable:focus-visible {
     </div>
   </div>
 
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Ein Energiesprung ist wie eine Tonhöhe: Großer Sprung = hohe Frequenz = kurze Wellenlänge (blau bis UV), kleiner Sprung = tiefe Frequenz = lange Wellenlänge (rot bis IR). Und die Spektrallinien sind wie ein Fingerabdruck oder Barcode – daran erkennt man das Element, weil jedes Atom nur seine eigenen Sprünge zulässt.</p>
-  </div>
-
   <!-- ── Vertiefung: Balmer-Tabelle & Formeln ─────────────────── -->
   <details class="fold">
-    <summary>Balmer-Serie: Theorie &amp; Lehrbuch<span class="fold-hint">aufklappen</span></summary>
+    <summary>Balmer-Serie: Formel &amp; Referenzwerte<span class="fold-hint">aufklappen</span></summary>
     <div class="fold-body">
       <div class="table-wrap">
         <table class="data h-balmer-table">
@@ -4095,6 +4100,17 @@ table.data tr.selectable:focus-visible {
         </div>
         <p class="note">Radius und Frequenz werden für denselben n berechnet. Deshalb kann eine einzelne Wahl von n nicht zugleich beliebige Referenzwerte für beide Größen reproduzieren.</p>
       </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Selbsttest 04 · Wasserstoffatom<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Bei n = 3 → m = 2: Ist das Absorption oder Emission, und wie groß ist ΔE ungefähr?<p class="note"><strong>Lösung:</strong> Es ist Emission. ΔE = 13,6 eV·(1/2² − 1/3²) ≈ 1,89 eV.</p></li>
+        <li>Warum zeigt das Potenzialdiagramm nur einen Ausschnitt der dreidimensionalen Physik?<p class="note"><strong>Lösung:</strong> Es zeigt V(r) entlang des Abstands vom Kern, also den Radialverlauf, nicht die vollständige räumliche Elektronenverteilung.</p></li>
+        <li>Wie viele räumliche Zustände gehören im idealen Wasserstoffmodell zur Schale n = 3?<p class="note"><strong>Lösung:</strong> n² = 9 Zustände, ohne Berücksichtigung des Elektronenspins.</p></li>
+      </ol>
     </div>
   </details>
 </section>
@@ -4221,13 +4237,6 @@ table.data tr.selectable:focus-visible {
     </div>
   </div>
 
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Die Energieniveaus sind wie Hotelzimmer mit Doppelbetten: In jedes besetzte Zimmer passen genau 2 Elektronen. Das HOMO ist das letzte noch voll belegte Zimmer, das LUMO das nächste freie Zimmer direkt darüber – der Sprung dorthin ist die Absorption.</p>
-  </div>
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Ein Farbstoff wirkt wie ein Schwamm, der aus weißem Licht die blaue Farbe heraussaugt – übrig bleibt Orange. Oder wie ein Farbfilter vor einer weißen Leinwand: Was er herausfiltert, fehlt am Ende und die Komplementärfarbe wird sichtbar.</p>
-  </div>
-
   <!-- ── A2 · So wird gerechnet ───────────────────────────────── -->
   <div class="sec-head">
     <span class="sec-no">2</span>
@@ -4291,9 +4300,6 @@ table.data tr.selectable:focus-visible {
           <strong>Ehrlich vergleichen:</strong> Das Modell trifft den Trend (längeres k → kleinere Anregung →
           längere Wellenlänge), aber nicht die absoluten Farben. Deshalb stehen hier Modell-Farbe und echte
           Farbe nebeneinander.
-        </div>
-        <div class="analogy">
-          <p><strong>Bildlich gesprochen:</strong> Das Kastenmodell ist wie eine Skizze oder ein U-Bahn-Plan im Vergleich zum echten Stadtplan: Die Richtung und der Trend stimmen, die genauen Meterzahlen aber nicht. Deshalb prüfen wir die Modellfarbe ehrlich gegen die reale Farbe.</p>
         </div>
       </div>
 
@@ -4556,13 +4562,6 @@ table.data tr.selectable:focus-visible {
     </div>
   </div>
 
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Ein wasserstoffähnliches Ion ist wie eine Klasse, in der alle Mitschüler – also die anderen Elektronen – gegangen sind. Nur ein Elektron ist übrig; niemand schirmt es ab, es spürt die volle Kernladung Z.</p>
-  </div>
-  <div class="analogy">
-    <p><strong>Bildlich gesprochen:</strong> Die Spektrallinien werden mit steigender Kernladung kurzwelliger (meist UV). Bei He⁺ liegt der Übergang 3→2 im UV; die sichtbare Linie bei 468,8 nm ist der Übergang 4→3.</p>
-  </div>
-
   <div class="card fs-gap-top">
     <div class="card-title"><span><span class="dot green"></span>&nbsp; Sichtbare Linien erkennen</span><span class="tag green" id="fs-b-vis-count">–</span></div>
     <p class="note fs-note-flush">
@@ -4576,7 +4575,7 @@ table.data tr.selectable:focus-visible {
   <div class="sec-head">
     <span class="sec-no">2</span>
     <div>
-      <h3>So wird gerechnet · von Z und den Niveaus zur Linie</h3>
+      <h3>So wird gerechnet · von Z und den Niveaus zur Linie <span class="tag violet">Vertiefung</span></h3>
       <p>Die Z²-Skalierung Schritt für Schritt mit den aktuellen Zahlen. Wähle oben Ion und Übergang, dann rechnet sich alles mit.</p>
     </div>
   </div>
@@ -4617,9 +4616,6 @@ table.data tr.selectable:focus-visible {
           <strong>Z²-Regel:</strong> Höhere Kernladung Z zieht das Elektron stärker an – alle Energien werden
           mit Z² multipliziert, alle Wellenlängen durch Z² geteilt. Bei He⁺ (Z = 2) ist die Linie also
           4-mal energiereicher und 4-mal kurzwelliger als beim Wasserstoff.
-        </div>
-        <div class="analogy">
-          <p><strong>Bildlich gesprochen:</strong> Die Z²-Skalierung ist wie dieselbe Energieleiter mit einer stärkeren Feder – oder einer straffer gespannten Gitarrensaite: Höhere Kernladung Z zieht alle Stufen tiefer und vergrößert die Sprünge zwischen ihnen.</p>
         </div>
         <div class="un-swatch-row color-line">
           <div class="swatch" id="fs-b-k-swatch" aria-label="Farbe der Spektrallinie">UV</div>
@@ -4785,6 +4781,17 @@ table.data tr.selectable:focus-visible {
     </div>
   </div>
 
+  <details class="fold">
+    <summary>Selbsttest 05 · Farbstoffe und Ionen<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Wie verändert ein größeres k im Kastenmodell die Modell-Wellenlänge?<p class="note"><strong>Lösung:</strong> Die Kastenlänge wächst, ΔE sinkt und λ = hc/ΔE wird länger.</p></li>
+        <li>Warum ist die β-Carotin-Modellwellenlänge keine realistische Vorhersage?<p class="note"><strong>Lösung:</strong> Das einfache Kastenmodell liefert 1084 nm statt der realen Absorption bei etwa 450–480 nm; es ignoriert unter anderem Molekülgeometrie und Wechselwirkungen.</p></li>
+        <li>Welche Linie gehört bei He⁺ zu 3→2, und wie zeigt sich die Z²-Regel?<p class="note"><strong>Lösung:</strong> 3→2 liegt bei 164,1 nm im UV; die sichtbare Linie bei 468,8 nm gehört zu 4→3. Bei gleicher Übergangspaarung wird λ gegenüber Wasserstoff durch Z² geteilt.</p></li>
+      </ol>
+    </div>
+  </details>
+
 </section>
 
 
@@ -4844,6 +4851,17 @@ table.data tr.selectable:focus-visible {
       <details class="fold"><summary>Lösung<span class="fold-hint">Rechenweg</span></summary><div class="fold-body"><p>(a) r₃₄₁₀₀ = a₀·34100² ≈ <strong>6,15 cm</strong>. (b) ΔE = 13,6 eV(1/110² − 1/111²); f = ΔE/h ≈ <strong>4,88 GHz</strong>. Das sind zwei unabhängige Beispielzustände – Radius und Frequenz werden nicht aus demselben n berechnet.</p><p>Der Radius wächst quadratisch mit n; die Frequenz benachbarter Übergänge nimmt für große n stark ab. Die Frequenz kann damit im Mikrowellen- oder Radiobereich liegen.</p></div></details>
     </article>
   </div>
+
+  <details class="fold">
+    <summary>Selbsttest 06 · Rechenwege<span class="fold-hint">3 Fragen mit Lösungen</span></summary>
+    <div class="fold-body">
+      <ol>
+        <li>Was ist der Unterschied zwischen der Energie im Topfboden-Nullniveau und im Außen-Nullniveau?<p class="note"><strong>Lösung:</strong> Die Nullpunkte unterscheiden sich um V₀; alle Energien werden gemeinsam verschoben, Energieabstände bleiben gleich.</p></li>
+        <li>Für ein He⁺-Ion: Welche Wellenlänge gehört zum Übergang 3→2?<p class="note"><strong>Lösung:</strong> Etwa 164,1 nm, also UV; die sichtbare Linie um 468,8 nm gehört zu 4→3.</p></li>
+        <li>Was geschieht mit der Transmission, wenn eine Rechteckbarriere breiter wird?<p class="note"><strong>Lösung:</strong> Sie nimmt stark ab, näherungsweise exponentiell mit der Breite.</p></li>
+      </ol>
+    </div>
+  </details>
 </section>
 
 </main>
@@ -6873,7 +6891,7 @@ window.BoxSections = window.BoxSections || {};
 (function () {
   'use strict';
 
-  const E_ION = 13.6; // eV, Näherung des Lehrbuchs
+  const E_ION = 13.6; // eV, Näherung
   const ION_COLOR = '#fbbf24';
   const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -7891,9 +7909,9 @@ window.BoxSections = window.BoxSections || {};
 
   const VIS_MIN = 380;
   const VIS_MAX = 750;
-  const E_ION = 13.6;          // eV · Z²  (Lehrbuchwert)
+  const E_ION = 13.6;          // eV · Z² (Näherung)
 
-  /* ── Datenbasis Farbstoffe (Lehrbuch) ─────────────────────────── */
+  /* ── Datenbasis Farbstoffe ───────────────────────────────────── */
   const DYES = [
     {
       id: 'carotin', name: 'β-Carotin', k: 11,
